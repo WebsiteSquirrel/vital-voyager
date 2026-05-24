@@ -5,6 +5,14 @@
     "deployment_type": "ssr",
     "project_id": "61751181-5d4d-4593-aa38-eb255b3d41be"
   },
+  "devlink": {
+    "rootDir": "./src/webflow",
+    "components": ".*",
+    "componentGroups": ".*",
+    "ts": true,
+    "cssScopes": true,
+    "relativeHrefRoot": "/"
+  },
   "devlink-export": {
     "rootDir": "./src/webflow",
     "components": ".*",
