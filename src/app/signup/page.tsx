@@ -92,17 +92,18 @@ export default function SignupPage() {
                     </select>
                   </div>
 
-                  {/* Terms & Conditions Checkbox */}
+                  {/* Terms & Conditions Checkbox - Native Webflow Custom Checkbox Styling */}
                   <div className="form_field-wrapper is-flex">
-                    <label className="w-checkbox form_checkbox flex items-center space-x-2">
+                    <label className="w-checkbox form_checkbox">
+                      <div className="w-checkbox-input w-checkbox-input--inputType-custom form_checkbox-icon white"></div>
                       <input 
                         type="checkbox" 
                         id="accept-Terms-of-Service" 
                         name="accept-Terms-of-Service" 
                         required
-                        className="h-4 w-4 rounded-none bg-[#132238] border-slate-700 checked:bg-[#c9a84c] cursor-pointer"
+                        style={{ opacity: 0, position: 'absolute', zIndex: -1 }}
                       />
-                      <span className="form_checkbox-label w-form-label cursor-pointer text-slate-300">
+                      <span className="form_checkbox-label w-form-label cursor-pointer" style={{ marginLeft: '8px' }}>
                         I accept the Terms of Service
                       </span>
                     </label>
@@ -123,8 +124,8 @@ export default function SignupPage() {
                   </div>
 
                   {/* Redirect link helper */}
-                  <div className="form_field-wrapper text-center pt-2">
-                    <div className="text-xs text-slate-400">
+                  <div className="form_field-wrapper" style={{ textAlign: 'center', paddingTop: '8px' }}>
+                    <div style={{ fontSize: '12px', color: 'rgba(255, 255, 255, 0.45)' }}>
                       Already have an account?{' '}
                       <Link href="/login" className="hover:underline" style={{ color: 'var(--_primitives---colors--gold)' }}>
                         Sign In

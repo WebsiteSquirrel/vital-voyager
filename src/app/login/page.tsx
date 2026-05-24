@@ -89,8 +89,8 @@ export default function LoginPage() {
                   </div>
 
                   {/* Redirect link helper */}
-                  <div className="form_field-wrapper text-center pt-2">
-                    <div className="text-xs text-slate-400">
+                  <div className="form_field-wrapper" style={{ textAlign: 'center', paddingTop: '8px' }}>
+                    <div style={{ fontSize: '12px', color: 'rgba(255, 255, 255, 0.45)' }}>
                       Don't have an account?{' '}
                       <Link href="/signup" className="hover:underline" style={{ color: 'var(--_primitives---colors--gold)' }}>
                         Register Now
