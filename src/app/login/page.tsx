@@ -1,0 +1,110 @@
+'use client'
+
+import { useActionState } from 'react'
+import { login } from '@/app/auth/actions'
+import { DEVLINK_SCOPE_CLASS } from '@/webflow/devlinkScope'
+import Link from 'next/link'
+
+export default function LoginPage() {
+  const [state, formAction, isPending] = useActionState(
+    async (prevState: any, formData: FormData) => {
+      return await login(formData)
+    },
+    null
+  )
+
+  return (
+    <div className={`${DEVLINK_SCOPE_CLASS} page-wrapper`}>
+      <header className="section_registration">
+        <div className="padding-global padding-section-large">
+          <div className="container-small">
+            <div className="registration_form">
+              <div className="form_block w-form">
+                
+                <form action={formAction} className="form_form">
+                  
+                  {/* Title & Description matching Webflow */}
+                  <div className="form_field-wrapper">
+                    <div className="margin-bottom margin-xxsmall">
+                      <h3 className="text-size-xlarge text-white">Access your dossier</h3>
+                    </div>
+                    <div className="text-color-whitegrey">
+                      Sign in to your secure travel dossier account to view your medical briefs.
+                    </div>
+                  </div>
+
+                  {/* Dynamic Error Banner using Webflow's error block styling */}
+                  {state?.error && (
+                    <div className="form_field-wrapper">
+                      <div className="w-form-fail" style={{ display: 'block', borderRadius: '4px' }}>
+                        <div>{state.error}</div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Email Field */}
+                  <div className="form_field-wrapper">
+                    <label htmlFor="Email" className="text-style-tagline is-form-label">
+                      Email Address
+                    </label>
+                    <input 
+                      className="form_input w-input" 
+                      maxLength={256} 
+                      name="email" 
+                      placeholder="Email Address" 
+                      type="email" 
+                      id="Email" 
+                      required
+                    />
+                  </div>
+
+                  {/* Password Field */}
+                  <div className="form_field-wrapper">
+                    <label htmlFor="Password" className="text-style-tagline is-form-label">
+                      Password
+                    </label>
+                    <input 
+                      className="form_input w-input" 
+                      maxLength={256} 
+                      name="password" 
+                      placeholder="••••••••" 
+                      type="password" 
+                      id="Password" 
+                      required
+                    />
+                  </div>
+
+                  {/* Submit Button */}
+                  <div className="form_field-wrapper position-relative">
+                    <div className="full-width">
+                      <button 
+                        type="submit" 
+                        disabled={isPending}
+                        className="button w-button w-full"
+                        style={{ display: 'block', textAlign: 'center' }}
+                      >
+                        {isPending ? 'Please wait...' : 'Sign In'}
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Redirect link helper */}
+                  <div className="form_field-wrapper text-center pt-2">
+                    <div className="text-xs text-slate-400">
+                      Don't have an account?{' '}
+                      <Link href="/signup" className="hover:underline" style={{ color: 'var(--_primitives---colors--gold)' }}>
+                        Register Now
+                      </Link>
+                    </div>
+                  </div>
+
+                </form>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+    </div>
+  )
+}
