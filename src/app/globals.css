@@ -508,3 +508,112 @@ select.form_input option {
   text-decoration: none !important;
 }
 
+/* -----------------------------------------
+   Finsweet Client-First Spacing Combos Restore
+   ----------------------------------------- */
+
+/* Margin Bottom Combos */
+.margin-bottom.margin-tiny { margin-bottom: 0.25rem !important; }
+.margin-bottom.margin-xxsmall { margin-bottom: 0.5rem !important; }
+.margin-bottom.margin-xsmall { margin-bottom: 1rem !important; }
+.margin-bottom.margin-small { margin-bottom: 1.5rem !important; }
+.margin-bottom.margin-medium { margin-bottom: 2rem !important; }
+.margin-bottom.margin-large { margin-bottom: 3rem !important; }
+.margin-bottom.margin-xlarge { margin-bottom: 4rem !important; }
+.margin-bottom.margin-xxlarge { margin-bottom: 5rem !important; }
+.margin-bottom.margin-huge { margin-bottom: 6rem !important; }
+.margin-bottom.margin-xhuge { margin-bottom: 8rem !important; }
+.margin-bottom.margin-xxhuge { margin-bottom: 10rem !important; }
+
+/* Margin Top Combos */
+.margin-top.margin-tiny { margin-top: 0.25rem !important; }
+.margin-top.margin-xxsmall { margin-top: 0.5rem !important; }
+.margin-top.margin-xsmall { margin-top: 1rem !important; }
+.margin-top.margin-small { margin-top: 1.5rem !important; }
+.margin-top.margin-medium { margin-top: 2rem !important; }
+.margin-top.margin-large { margin-top: 3rem !important; }
+.margin-top.margin-xlarge { margin-top: 4rem !important; }
+.margin-top.margin-xxlarge { margin-top: 5rem !important; }
+.margin-top.margin-huge { margin-top: 6rem !important; }
+.margin-top.margin-xhuge { margin-top: 8rem !important; }
+.margin-top.margin-xxhuge { margin-top: 10rem !important; }
+
+/* Margin Left Combos */
+.margin-left.margin-tiny { margin-left: 0.25rem !important; }
+.margin-left.margin-xxsmall { margin-left: 0.5rem !important; }
+.margin-left.margin-xsmall { margin-left: 1rem !important; }
+.margin-left.margin-small { margin-left: 1.5rem !important; }
+.margin-left.margin-medium { margin-left: 2rem !important; }
+.margin-left.margin-large { margin-left: 3rem !important; }
+.margin-left.margin-xlarge { margin-left: 4rem !important; }
+.margin-left.margin-xxlarge { margin-left: 5rem !important; }
+.margin-left.margin-huge { margin-left: 6rem !important; }
+.margin-left.margin-xhuge { margin-left: 8rem !important; }
+.margin-left.margin-xxhuge { margin-left: 10rem !important; }
+
+/* Margin Right Combos */
+.margin-right.margin-tiny { margin-right: 0.25rem !important; }
+.margin-right.margin-xxsmall { margin-right: 0.5rem !important; }
+.margin-right.margin-xsmall { margin-right: 1rem !important; }
+.margin-right.margin-small { margin-right: 1.5rem !important; }
+.margin-right.margin-medium { margin-right: 2rem !important; }
+.margin-right.margin-large { margin-right: 3rem !important; }
+.margin-right.margin-xlarge { margin-right: 4rem !important; }
+.margin-right.margin-xxlarge { margin-right: 5rem !important; }
+.margin-right.margin-huge { margin-right: 6rem !important; }
+.margin-right.margin-xhuge { margin-right: 8rem !important; }
+.margin-right.margin-xxhuge { margin-right: 10rem !important; }
+
+/* Padding Bottom Combos */
+.padding-bottom.padding-tiny { padding-bottom: 0.25rem !important; }
+.padding-bottom.padding-xxsmall { padding-bottom: 0.5rem !important; }
+.padding-bottom.padding-xsmall { padding-bottom: 1rem !important; }
+.padding-bottom.padding-small { padding-bottom: 1.5rem !important; }
+.padding-bottom.padding-medium { padding-bottom: 2rem !important; }
+.padding-bottom.padding-large { padding-bottom: 3rem !important; }
+.padding-bottom.padding-xlarge { padding-bottom: 4rem !important; }
+.padding-bottom.padding-xxlarge { padding-bottom: 5rem !important; }
+.padding-bottom.padding-huge { padding-bottom: 6rem !important; }
+.padding-bottom.padding-xhuge { padding-bottom: 8rem !important; }
+.padding-bottom.padding-xxhuge { padding-bottom: 10rem !important; }
+
+/* Padding Top Combos */
+.padding-top.padding-tiny { padding-top: 0.25rem !important; }
+.padding-top.padding-xxsmall { padding-top: 0.5rem !important; }
+.padding-top.padding-xsmall { padding-top: 1rem !important; }
+.padding-top.padding-small { padding-top: 1.5rem !important; }
+.padding-top.padding-medium { padding-top: 2rem !important; }
+.padding-top.padding-large { padding-top: 3rem !important; }
+.padding-top.padding-xlarge { padding-top: 4rem !important; }
+.padding-top.padding-xxlarge { padding-top: 5rem !important; }
+.padding-top.padding-huge { padding-top: 6rem !important; }
+.padding-top.padding-xhuge { padding-top: 8rem !important; }
+.padding-top.padding-xxhuge { padding-top: 10rem !important; }
+
+/* Padding Left Combos */
+.padding-left.padding-tiny { padding-left: 0.25rem !important; }
+.padding-left.padding-xxsmall { padding-left: 0.5rem !important; }
+.padding-left.padding-xsmall { padding-left: 1rem !important; }
+.padding-left.padding-small { padding-left: 1.5rem !important; }
+.padding-left.padding-medium { padding-left: 2rem !important; }
+.padding-left.padding-large { padding-left: 3rem !important; }
+.padding-left.padding-xlarge { padding-left: 4rem !important; }
+.padding-left.padding-xxlarge { padding-left: 5rem !important; }
+.padding-left.padding-huge { padding-left: 6rem !important; }
+.padding-left.padding-xhuge { padding-left: 8rem !important; }
+.padding-left.padding-xxhuge { padding-left: 10rem !important; }
+
+/* Padding Right Combos */
+.padding-right.padding-tiny { padding-right: 0.25rem !important; }
+.padding-right.padding-xxsmall { padding-right: 0.5rem !important; }
+.padding-right.padding-xsmall { padding-right: 1rem !important; }
+.padding-right.padding-small { padding-right: 1.5rem !important; }
+.padding-right.padding-medium { padding-right: 2rem !important; }
+.padding-right.padding-large { padding-right: 3rem !important; }
+.padding-right.padding-xlarge { padding-right: 4rem !important; }
+.padding-right.padding-xxlarge { padding-right: 5rem !important; }
+.padding-right.padding-huge { padding-right: 6rem !important; }
+.padding-right.padding-xhuge { padding-right: 8rem !important; }
+.padding-right.padding-xxhuge { padding-right: 10rem !important; }
+
+
