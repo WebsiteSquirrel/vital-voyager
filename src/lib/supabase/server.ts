@@ -2,6 +2,10 @@ import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 
 export async function createClient() {
+  // Call cookies() at the absolute top so Next.js static analysis
+  // immediately marks the execution context as dynamic, skipping build-time static extraction.
+  const cookieStore = await cookies()
+
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 
@@ -10,8 +14,6 @@ export async function createClient() {
       'Supabase environment variables are missing! Please configure NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in your Webflow Cloud Environment Variables tab.'
     )
   }
-
-  const cookieStore = await cookies()
 
   return createServerClient(
     supabaseUrl,

@@ -5,6 +5,8 @@ import { DEVLINK_SCOPE_CLASS } from '@/webflow/devlinkScope'
 import { Navbar } from '@/webflow/Navbar'
 import { Footer } from '@/webflow/Footer'
 
+export const dynamic = 'force-dynamic'
+
 export default async function DashboardPage() {
   const supabase = await createClient()
 
