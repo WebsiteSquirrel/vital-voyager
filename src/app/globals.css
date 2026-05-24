@@ -14,21 +14,75 @@ a {
   text-decoration: none;
 }
 
-.navbar2_link {
-  color: rgba(255, 255, 255, 0.8) !important;
-}
-
-.navbar2_link:hover {
-  color: var(--gold) !important;
-}
-
 body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: Jost, Arial, sans-serif;
   margin: 0;
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+/* -----------------------------------------
+   Custom Refined Navbar Styles (Premium Webflow Align)
+   ----------------------------------------- */
+
+.navbar2_link {
+  font-family: Jost, Arial, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 300 !important; /* Lighter font weight */
+  letter-spacing: 0.18em !important; /* Elegant compact tracking */
+  color: rgba(255, 255, 255, 0.8) !important;
+  padding: 0.5rem 0.65rem !important; /* Tighter horizontal spacing between items */
+  text-transform: uppercase !important;
+  transition: color 0.3s ease !important;
+}
+
+.navbar2_link:hover {
+  color: var(--gold) !important;
+}
+
+/* Make sure the Coming Soon wrapper handles spacing and typography elegantly */
+.coming-soon_link {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 0.15rem !important;
+}
+
+.coming-soon_tag {
+  font-family: Jost, Arial, sans-serif !important;
+  font-size: 8px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.15em !important;
+  color: var(--gold) !important;
+  text-transform: uppercase !important;
+  margin-top: -6px !important;
+}
+
+/* Refined Start Free Button */
+.button.is-small {
+  font-family: Jost, Arial, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 400 !important; /* Refined, elegant weight */
+  letter-spacing: 0.15em !important;
+  padding: 10px 22px !important;
+  border-radius: 4px !important; /* Elegant rounded corner */
+  border: 1px solid var(--gold) !important;
+  background-color: var(--gold) !important;
+  color: #0f1e35 !important;
+  text-transform: uppercase !important;
+  transition: all 0.3s ease !important;
+}
+
+.button.is-small:hover {
+  background-color: var(--gold-light) !important;
+  border-color: var(--gold-light) !important;
+  transform: translateY(-1px) !important;
+}
+
 
 /* -----------------------------------------
    Custom Premium Webflow Form Styles
@@ -361,3 +415,96 @@ select.form_input option {
   border-color: #e8c96a;
   transform: translateY(-2px);
 }
+
+/* -----------------------------------------
+   Custom Refined Footer Styles (Premium Webflow Align)
+   ----------------------------------------- */
+
+.footer {
+  border-top: 1px solid rgba(201, 168, 76, 0.12) !important;
+  background-color: #07111f !important;
+  padding-top: 4.5rem !important; /* Fixed critical Webflow padding bug */
+  padding-bottom: 2.5rem !important;
+}
+
+.footer_component {
+  display: grid !important;
+  grid-template-columns: 2fr 1fr 1fr 1fr !important;
+  grid-column-gap: 3.5rem !important;
+  grid-row-gap: 2rem !important;
+  padding-bottom: 3.5rem !important;
+}
+
+.footer_title-wrap .text-style-tagline.is-gold {
+  font-family: Jost, Arial, sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 400 !important; /* Refined weight matching original */
+  letter-spacing: 0.25em !important;
+  color: var(--gold) !important;
+  text-transform: uppercase !important;
+  margin-bottom: 1.25rem !important;
+  display: block !important;
+}
+
+.footer_link {
+  font-family: Jost, Arial, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 300 !important; /* Elegant light weight */
+  color: rgba(255, 255, 255, 0.6) !important; /* High contrast readability */
+  letter-spacing: 0.02em !important;
+  text-decoration: none !important;
+  transition: color 0.2s ease !important;
+  margin-bottom: 0.5rem !important;
+  display: inline-block !important;
+}
+
+.footer_link:hover {
+  color: #ffffff !important;
+}
+
+.coming-soon_tag.is_footer {
+  font-size: 7.5px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.1em !important;
+  color: var(--gold) !important;
+  opacity: 0.8 !important;
+  margin-top: 2px !important;
+  text-transform: uppercase !important;
+}
+
+.footer_col .navbar2_logo {
+  max-width: 100px !important; /* Elegant logo sizing */
+  height: auto !important;
+}
+
+.footer_logo-credit .text-size-small {
+  color: rgba(255, 255, 255, 0.5) !important; /* Refined opacity */
+  font-size: 13px !important;
+  font-weight: 300 !important;
+  line-height: 1.65 !important;
+  margin-top: 12px !important;
+  font-family: Jost, Arial, sans-serif !important;
+}
+
+.footer_bottom {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding-top: 2rem !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+.footer_copyright-text {
+  color: rgba(255, 255, 255, 0.35) !important;
+  font-size: 11px !important;
+  font-weight: 300 !important;
+  letter-spacing: 0.04em !important;
+}
+
+/* Explicit handle styling */
+.footer_bottom .footer_copyright-text:last-child {
+  color: rgba(255, 255, 255, 0.35) !important;
+  font-weight: 300 !important;
+  text-decoration: none !important;
+}
+
