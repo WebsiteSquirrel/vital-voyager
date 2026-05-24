@@ -1,0 +1,26 @@
+/* Fonts */
+
+@font-face {
+  font-family: "Jost";
+  src: url("https://cdn.prod.website-files.com/69c58f1c9feb0fd10e618599/69c5917e826b17def012fd66_Jost-VariableFont_wght.ttf")
+    format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("https://cdn.prod.website-files.com/69c58f1c9feb0fd10e618599/69c5917e2157944b7551290d_CormorantGaramond-VariableFont_wght.ttf")
+    format("truetype");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("https://cdn.prod.website-files.com/69c58f1c9feb0fd10e618599/69d52303eeaefd416ac9dd0d_CormorantGaramond-Italic-VariableFont_wght.ttf")
+    format("truetype");
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
