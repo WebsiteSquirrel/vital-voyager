@@ -102,7 +102,7 @@ export default function SignupPage() {
                         required
                         className="h-4 w-4 rounded-none bg-[#132238] border-slate-700 checked:bg-[#c9a84c] cursor-pointer"
                       />
-                      <span className="form_checkbox-label w-form-label cursor-pointer text-slate-300" htmlFor="accept-Terms-of-Service">
+                      <span className="form_checkbox-label w-form-label cursor-pointer text-slate-300">
                         I accept the Terms of Service
                       </span>
                     </label>

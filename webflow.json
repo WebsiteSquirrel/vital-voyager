@@ -1,9 +1,9 @@
 {
   "cloud": {
     "framework": "nextjs",
-    "project_id": "61751181-5d4d-4593-aa38-eb255b3d41be",
+    "entrypoint_path": "./worker.js",
     "deployment_type": "ssr",
-    "entrypoint_path": "./worker.js"
+    "project_id": "61751181-5d4d-4593-aa38-eb255b3d41be"
   },
   "devlink-export": {
     "rootDir": "./src/webflow",
