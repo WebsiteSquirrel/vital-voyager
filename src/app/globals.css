@@ -423,8 +423,6 @@ select.form_input option {
 .footer {
   border-top: 1px solid rgba(201, 168, 76, 0.12) !important;
   background-color: #07111f !important;
-  padding-top: 4.5rem !important; /* Fixed critical Webflow padding bug */
-  padding-bottom: 2.5rem !important;
 }
 
 .footer_component {
