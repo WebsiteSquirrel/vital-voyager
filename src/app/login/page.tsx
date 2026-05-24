@@ -92,7 +92,7 @@ export default function LoginPage() {
                   <div className="form_field-wrapper" style={{ textAlign: 'center', paddingTop: '8px' }}>
                     <div style={{ fontSize: '12px', color: 'rgba(255, 255, 255, 0.45)' }}>
                       Don't have an account?{' '}
-                      <Link href="/signup" className="hover:underline" style={{ color: 'var(--_primitives---colors--gold)' }}>
+                      <Link href="/signup" style={{ color: 'var(--gold)', textDecoration: 'underline' }}>
                         Register Now
                       </Link>
                     </div>

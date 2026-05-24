@@ -30,12 +30,14 @@ export default function VerifyPage() {
 
               {/* Heading in Webflow Serif */}
               <h2 
-                className="text-white text-3xl font-light"
+                className="text-white"
                 style={{ 
                   fontFamily: 'var(--_typography---font-styles--heading)',
                   letterSpacing: '0.02em',
                   fontSize: '32px',
-                  marginBottom: '16px'
+                  fontWeight: 300,
+                  marginBottom: '16px',
+                  marginTop: '0px'
                 }}
               >
                 Verify your email

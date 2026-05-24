@@ -19,74 +19,46 @@ export default async function DashboardPage() {
   }
 
   return (
-    <div className={`${DEVLINK_SCOPE_CLASS} min-h-screen bg-[#faf7f2] flex flex-col`}>
+    <div className={`${DEVLINK_SCOPE_CLASS} dashboard-wrapper`}>
       
       {/* 3. Render your actual Webflow-designed Navbar at the top of the page */}
       <Navbar />
 
       {/* Main Dashboard Space */}
-      <main className="flex-grow flex items-center justify-center p-8 pt-28 pb-16">
-        <div 
-          className="w-full max-w-3xl bg-[#0f1e35] p-12 text-center shadow-2xl border border-[rgba(201,168,76,0.15)]"
-          style={{
-            fontFamily: 'var(--_typography---font-styles--body)',
-            borderRadius: '0px',
-          }}
-        >
-          <div 
-            className="w-16 h-16 rounded-full mx-auto flex items-center justify-center mb-6"
-            style={{ 
-              backgroundColor: 'rgba(201, 168, 76, 0.1)',
-              border: '1px solid rgba(201, 168, 76, 0.2)' 
-            }}
-          >
+      <main className="dashboard-main">
+        <div className="dashboard-card">
+          <div className="dashboard-icon-wrap">
             <span style={{ color: 'var(--_primitives---colors--gold)', fontSize: '24px' }}>🛡️</span>
           </div>
 
-          <span 
-            className="text-xs uppercase tracking-widest block mb-2"
-            style={{ color: 'var(--_primitives---colors--gold)' }}
-          >
+          <span className="dashboard-tagline">
             SECURE ACCESS AUTHORIZED
           </span>
 
-          <h2 
-            className="text-white text-4xl font-light mb-6"
-            style={{ 
-              fontFamily: 'var(--_typography---font-styles--heading)',
-              letterSpacing: '0.02em'
-            }}
-          >
+          <h2 className="dashboard-title">
             Welcome to your Dossier
           </h2>
 
           {/* Display Dynamic Authenticated User Details */}
-          <div className="bg-[#132238] p-6 max-w-md mx-auto mb-8 border border-[rgba(255,255,255,0.05)]">
-            <span className="text-xs uppercase tracking-wider block text-slate-400 mb-1">
+          <div className="dashboard-user-box">
+            <span className="dashboard-user-title">
               AUTHENTICATED USER
             </span>
-            <span className="text-md text-white font-medium">
+            <span className="dashboard-user-email">
               {user.email}
             </span>
           </div>
 
-          <p className="text-sm text-slate-300 font-light leading-relaxed max-w-xl mx-auto mb-8">
+          <p className="dashboard-description">
             Your destination health dossiers are locked. In the next phases, we will configure membership tiers, restrict pages based on active plans, and sync Stripe subscriptions to open full dossiers dynamically.
           </p>
 
           {/* Secure Logout Action Button */}
-          <div className="pt-4 border-t border-[rgba(255,255,255,0.05)]">
+          <div className="dashboard-divider">
             <form action={signout}>
               <button 
                 type="submit" 
-                className="button w-button uppercase tracking-widest text-xs font-bold py-4 px-8 cursor-pointer"
-                style={{
-                  backgroundColor: 'var(--_primitives---colors--gold)',
-                  color: 'var(--_primitives---colors--navy)',
-                  borderRadius: '0px',
-                  letterSpacing: '0.15em',
-                  display: 'inline-block'
-                }}
+                className="button-dashboard-signout"
               >
                 Sign Out from Vault
               </button>

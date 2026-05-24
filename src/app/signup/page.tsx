@@ -92,18 +92,17 @@ export default function SignupPage() {
                     </select>
                   </div>
 
-                  {/* Terms & Conditions Checkbox - Native Webflow Custom Checkbox Styling */}
+                  {/* Terms & Conditions Checkbox - Styled Custom Checkbox */}
                   <div className="form_field-wrapper is-flex">
-                    <label className="w-checkbox form_checkbox">
-                      <div className="w-checkbox-input w-checkbox-input--inputType-custom form_checkbox-icon white"></div>
+                    <label className="form_checkbox">
                       <input 
                         type="checkbox" 
                         id="accept-Terms-of-Service" 
                         name="accept-Terms-of-Service" 
                         required
-                        style={{ opacity: 0, position: 'absolute', zIndex: -1 }}
                       />
-                      <span className="form_checkbox-label w-form-label cursor-pointer" style={{ marginLeft: '8px' }}>
+                      <div className="form_checkbox-icon"></div>
+                      <span className="form_checkbox-label cursor-pointer">
                         I accept the Terms of Service
                       </span>
                     </label>
@@ -127,7 +126,7 @@ export default function SignupPage() {
                   <div className="form_field-wrapper" style={{ textAlign: 'center', paddingTop: '8px' }}>
                     <div style={{ fontSize: '12px', color: 'rgba(255, 255, 255, 0.45)' }}>
                       Already have an account?{' '}
-                      <Link href="/login" className="hover:underline" style={{ color: 'var(--_primitives---colors--gold)' }}>
+                      <Link href="/login" style={{ color: 'var(--gold)', textDecoration: 'underline' }}>
                         Sign In
                       </Link>
                     </div>
@@ -143,3 +142,4 @@ export default function SignupPage() {
     </div>
   )
 }
+
