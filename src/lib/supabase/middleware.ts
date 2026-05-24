@@ -7,9 +7,19 @@ export async function updateSession(request: NextRequest) {
     request,
   })
 
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+
+  // If environment variables are missing during edge routing, log a warning 
+  // and skip session checks to prevent fatal server crashes on static loads.
+  if (!supabaseUrl || !supabaseAnonKey) {
+    console.warn('Supabase environment variables are missing in Middleware!')
+    return supabaseResponse
+  }
+
   const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    supabaseUrl,
+    supabaseAnonKey,
     {
       cookies: {
         getAll() {
@@ -30,6 +40,7 @@ export async function updateSession(request: NextRequest) {
       },
     }
   )
+
 
   // IMPORTANT: Avoid using supabase.auth.getSession() here.
   // Using getUser() is security-hardened as it fetches the user object 
