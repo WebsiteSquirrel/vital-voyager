@@ -28,7 +28,8 @@ body {
    Custom Refined Navbar Styles (Premium Webflow Align)
    ----------------------------------------- */
 
-.navbar2_link {
+.navbar2_link,
+.navbar2_menu .w-nav-link {
   font-family: Jost, Arial, sans-serif !important;
   font-size: 11px !important;
   font-weight: 300 !important; /* Lighter font weight */
@@ -37,9 +38,12 @@ body {
   padding: 0.5rem 0.65rem !important; /* Tighter horizontal spacing between items */
   text-transform: uppercase !important;
   transition: color 0.3s ease !important;
+  margin-left: 0 !important;  /* CRITICAL: Fixes Webflow auto-margin stretching */
+  margin-right: 0 !important;
 }
 
-.navbar2_link:hover {
+.navbar2_link:hover,
+.navbar2_menu .w-nav-link:hover {
   color: var(--gold) !important;
 }
 
