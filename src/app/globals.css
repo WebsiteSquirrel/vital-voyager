@@ -87,6 +87,12 @@ body {
   transform: translateY(-1px) !important;
 }
 
+/* Ensure the button wrapper aligns all the way to the right side near the container end */
+.navbar2_button-wrapper {
+  justify-self: end !important;
+}
+
+
 
 /* -----------------------------------------
    Custom Premium Webflow Form Styles
