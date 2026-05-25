@@ -2,6 +2,8 @@
 
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
+import { revalidatePath } from 'next/cache'
+import { headers } from 'next/headers'
 
 /**
  * Handles user signup using Supabase SSR server client
@@ -18,12 +20,19 @@ export async function signup(formData: FormData) {
     return { error: 'Email and password are required.' }
   }
 
+  // Resolve the siteUrl dynamically from request headers.
+  // This automatically supports localhost for development and the Webflow domain for production.
+  const headersList = await headers()
+  const host = headersList.get('host')
+  const protocol = host?.startsWith('localhost') || host?.startsWith('127.0.0.1') ? 'http' : 'https'
+  const siteUrl = `${protocol}://${host}`
+
   const { error } = await supabase.auth.signUp({
     email,
     password,
     options: {
       // Exchange code via our secure backend callback route
-      emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/app/auth/callback`,
+      emailRedirectTo: `${siteUrl}/app/auth/callback`,
       data: {
         full_name: fullName || '',
         subscription_tier: subscriptionOption || 'explorer',
@@ -72,5 +81,52 @@ export async function signout() {
   const supabase = await createClient()
   await supabase.auth.signOut()
   redirect('/login')
+}
+
+/**
+ * Updates the user's travel profile in the database and metadata session.
+ */
+export async function updateProfile(formData: FormData) {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+
+  if (!user) {
+    return { error: 'You must be logged in to update your profile.' }
+  }
+
+  const fullName = formData.get('fullName') as string
+  const phone = formData.get('phone') as string
+  const emergencyContactName = formData.get('emergencyContactName') as string
+  const emergencyContactPhone = formData.get('emergencyContactPhone') as string
+
+  // Update profiles table in public database
+  const { error } = await supabase
+    .from('profiles')
+    .update({
+      full_name: fullName || '',
+      phone: phone || '',
+      emergency_contact_name: emergencyContactName || '',
+      emergency_contact_phone: emergencyContactPhone || '',
+      updated_at: new Date().toISOString(),
+    })
+    .eq('id', user.id)
+
+  if (error) {
+    console.error('Database profile update error:', error.message)
+    return { error: error.message }
+  }
+
+  // Also sync to auth metadata so user session stays fresh
+  await supabase.auth.updateUser({
+    data: {
+      full_name: fullName || '',
+      phone: phone || '',
+    }
+  })
+
+  // Trigger server-side revalidation of the dashboard layout
+  revalidatePath('/dashboard')
+
+  return { success: true }
 }
 

@@ -87,7 +87,7 @@ Here is the complete guide to every file in the authentication and page routing 
 
 ### 5. The Protected Dashboard (`/app/dashboard`)
 * **📁 File Location:** [src/app/dashboard/page.tsx](file:///Users/muhammadtoqeeriqbal/vital-voyager-app/vital-voyager/src/app/dashboard/page.tsx)
-* **💡 What it does:** The main user home page. It is locked down so that only logged-in users can view it. It fetches the user's custom traveler profile from the database and renders active memberships and custom names.
+* **💡 What it does:** The main user home page. It is locked down so that only logged-in users can view it. It fetches the user's custom traveler profile from the database and renders active memberships, emergency contacts, and an interactive Profile Form.
 * **⚙️ How the code works:**
   * Instantly checks for a session on the server; if not present, redirects the user back to the login page:
     ```typescript
@@ -100,28 +100,37 @@ Here is the complete guide to every file in the authentication and page routing 
     const fullName = profile?.full_name || user.user_metadata?.full_name || 'Valued Traveler'
     const tier = (profile?.subscription_tier || user.user_metadata?.subscription_tier || 'explorer').toLowerCase()
     ```
-  * Renders custom gold-embossed user badges depending on whether they are `explorer`, `voyager`, or `elite`.
-* **🔧 How to modify it:** This is the core place to display dynamic dossier features! You can fetch database records using Supabase under `const { data: profile } = ...` and render them in the template.
+  * Injects the dynamic client component `<ProfileEditForm />` inside the layout flow, passing down current database records:
+    ```tsx
+    <ProfileEditForm 
+      initialFullName={fullName} 
+      initialPhone={profile?.phone || ''}
+      initialEmergencyContactName={profile?.emergency_contact_name || ''}
+      initialEmergencyContactPhone={profile?.emergency_contact_phone || ''}
+    />
+    ```
+* **🔧 How to modify it:** You can fetch custom user dossiers and checklist downloads from the database and display them on the page.
 
 ---
 
 ### 6. Secure Server Actions (`/app/auth/actions.ts`)
 * **📁 File Location:** [src/app/auth/actions.ts](file:///Users/muhammadtoqeeriqbal/vital-voyager-app/vital-voyager/src/app/auth/actions.ts)
-* **💡 What it does:** These are secure functions that run exclusively on the server. They handle creating accounts, checking credentials, and clearing cookie sessions.
+* **💡 What it does:** These are secure functions that run exclusively on the server. They handle creating accounts, updating profiles, logging in, and logging out.
 * **⚙️ How the code works:**
-  * **`signup`:** Submits the email, password, and captures the traveler's **Full Name** and **selected Tier**, passing them as secure metadata in `options.data` when invoking `signUp()`:
+  * **`signup`:** Submits the email, password, and captures the traveler's **Full Name** and **selected Tier**, passing them as secure metadata in `options.data` when invoking `signUp()`.
+  * **`updateProfile`:** Updates the database table with the traveler's custom name, contact number, and emergency contact details:
     ```typescript
-    options: {
-      emailRedirectTo: '...',
-      data: {
-        full_name: fullName,
-        subscription_tier: subscriptionOption
-      }
-    }
+    const { error } = await supabase.from('profiles').update({
+      full_name: fullName,
+      phone: phone,
+      emergency_contact_name: emergencyContactName,
+      emergency_contact_phone: emergencyContactPhone,
+    }).eq('id', user.id)
     ```
+    Synchronizes the name to the auth session metadata, and calls `revalidatePath('/dashboard')` to refresh the user's viewport instantly.
   * **`login`:** Logs the user in with a password and updates browser cookies.
   * **`signout`:** Signs the user out of Supabase and clears all authentication session cookies.
-* **🔧 How to modify it:** If you want to customize where a user goes after logging out, look at the `signout()` function and change `redirect('/login')` to your desired destination.
+* **🔧 How to modify it:** If you add more traveler fields (like passport country or health parameters), add them to `updateProfile` here to save them to the database.
 
 ---
 

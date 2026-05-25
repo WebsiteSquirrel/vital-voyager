@@ -10,6 +10,8 @@ create table if not exists public.profiles (
   email text,
   full_name text,
   phone text,
+  emergency_contact_name text,
+  emergency_contact_phone text,
   subscription_tier text default 'explorer',
   updated_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
@@ -32,12 +34,14 @@ returns trigger
 security definer set search_path = public
 as $$
 begin
-  insert into public.profiles (id, email, full_name, phone, subscription_tier)
+  insert into public.profiles (id, email, full_name, phone, emergency_contact_name, emergency_contact_phone, subscription_tier)
   values (
     new.id,
     new.email,
     coalesce(new.raw_user_meta_data->>'full_name', ''),
     coalesce(new.raw_user_meta_data->>'phone', ''),
+    coalesce(new.raw_user_meta_data->>'emergency_contact_name', ''),
+    coalesce(new.raw_user_meta_data->>'emergency_contact_phone', ''),
     coalesce(new.raw_user_meta_data->>'subscription_tier', 'explorer')
   );
   return new;

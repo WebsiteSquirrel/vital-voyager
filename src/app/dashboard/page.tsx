@@ -4,6 +4,7 @@ import { signout } from '@/app/auth/actions'
 import { DEVLINK_SCOPE_CLASS } from '@/webflow/devlinkScope'
 import { Navbar } from '@/webflow/Navbar'
 import { Footer } from '@/webflow/Footer'
+import { ProfileEditForm } from './ProfileEditForm'
 
 export const dynamic = 'force-dynamic'
 
@@ -77,7 +78,14 @@ export default async function DashboardPage() {
             </span>
           </div>
 
-          <p className="dashboard-description">
+          <ProfileEditForm
+            initialFullName={fullName}
+            initialPhone={profile?.phone || ''}
+            initialEmergencyContactName={profile?.emergency_contact_name || ''}
+            initialEmergencyContactPhone={profile?.emergency_contact_phone || ''}
+          />
+
+          <p className="dashboard-description" style={{ marginTop: '24px' }}>
             Your destination health dossiers are locked. In the next phases, we will configure membership tiers, restrict pages based on active plans, and sync Stripe subscriptions to open full dossiers dynamically.
           </p>
 
