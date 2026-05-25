@@ -11,6 +11,8 @@ export async function signup(formData: FormData) {
 
   const email = formData.get('email') as string
   const password = formData.get('password') as string
+  const fullName = formData.get('fullName') as string
+  const subscriptionOption = formData.get('subscriptionOption') as string
 
   if (!email || !password) {
     return { error: 'Email and password are required.' }
@@ -22,6 +24,10 @@ export async function signup(formData: FormData) {
     options: {
       // Exchange code via our secure backend callback route
       emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/app/auth/callback`,
+      data: {
+        full_name: fullName || '',
+        subscription_tier: subscriptionOption || 'explorer',
+      }
     },
   })
 

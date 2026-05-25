@@ -36,6 +36,22 @@ function SignupFormFields() {
 
   return (
     <>
+      {/* Full Name Field */}
+      <div className="form_field-wrapper">
+        <label htmlFor="FullName" className="text-style-tagline is-form-label">
+          Full Name
+        </label>
+        <input 
+          className="form_input w-input" 
+          maxLength={256} 
+          name="fullName" 
+          placeholder="First and Last Name" 
+          type="text" 
+          id="FullName" 
+          required
+        />
+      </div>
+
       {/* Email Field */}
       <div className="form_field-wrapper">
         <label htmlFor="Email" className="text-style-tagline is-form-label">
@@ -97,6 +113,20 @@ function SignupFormFields() {
 function SignupFormFieldsFallback() {
   return (
     <>
+      {/* Full Name Field Placeholder */}
+      <div className="form_field-wrapper">
+        <label htmlFor="FullName" className="text-style-tagline is-form-label">
+          Full Name
+        </label>
+        <input 
+          className="form_input w-input" 
+          maxLength={256} 
+          placeholder="First and Last Name" 
+          type="text" 
+          disabled
+        />
+      </div>
+
       <div className="form_field-wrapper">
         <label htmlFor="Email" className="text-style-tagline is-form-label">
           Email Address

@@ -13,6 +13,7 @@ This project is a hybrid system combining the visual design power of **Webflow**
 * **Frontend Design:** Managed in Webflow and exported into Next.js using Webflow DevLink.
 * **App BasePath:** The entire application is hosted under `/app` (e.g. `/app/login`, `/app/signup`, `/app/dashboard`).
 * **Authentication:** Handled securely by Supabase SSR with encrypted cookies.
+* **Traveler Profiles:** Auto-synchronized into a dedicated `public.profiles` database table using secure PostgreSQL triggers.
 
 ---
 
@@ -40,7 +41,7 @@ Here is the complete guide to every file in the authentication and page routing 
 
 ### 2. The Signup Page with Auto-Prefilling (`/app/signup`)
 * **📁 File Location:** [src/app/signup/page.tsx](file:///Users/muhammadtoqeeriqbal/vital-voyager-app/vital-voyager/src/app/signup/page.tsx)
-* **💡 What it does:** Shows the signup form. It can read details like `email` or selected pricing `tier` from your Webflow homepage URLs and automatically pre-fill them for the user!
+* **💡 What it does:** Shows the signup form. It collects the user's **Full Name**, email, and password. It can read details like `email` or selected pricing `tier` from your Webflow homepage URLs and automatically pre-fill them for the user!
 * **⚙️ How the code works:**
   * Uses a `<Suspense>` wrapper to safely read URL query parameters without slowing down the application build.
   * In `SignupFormFields`, it extracts values like `?email=abc@test.com&tier=voyager` and pre-populates the input fields:
@@ -86,24 +87,38 @@ Here is the complete guide to every file in the authentication and page routing 
 
 ### 5. The Protected Dashboard (`/app/dashboard`)
 * **📁 File Location:** [src/app/dashboard/page.tsx](file:///Users/muhammadtoqeeriqbal/vital-voyager-app/vital-voyager/src/app/dashboard/page.tsx)
-* **💡 What it does:** The main user home page. It is locked down so that only logged-in users can view it.
+* **💡 What it does:** The main user home page. It is locked down so that only logged-in users can view it. It fetches the user's custom traveler profile from the database and renders active memberships and custom names.
 * **⚙️ How the code works:**
   * Instantly checks for a session on the server; if not present, redirects the user back to the login page:
     ```typescript
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) redirect('/login')
     ```
-  * Displays the logged-in user's email: `{user.email}`.
-  * Links a dynamic logout form to the secure sign-out action.
-* **🔧 How to modify it:** This is the core place to fetch your user data (such as profile details or purchased travel packages) from your database using Supabase and display it right inside the page template!
+  * Queries `public.profiles` corresponding to the user's ID, with a fail-safe fallback to standard metadata if the database is still being configured:
+    ```typescript
+    const { data: profile } = await supabase.from('profiles').select('*').eq('id', user.id).single()
+    const fullName = profile?.full_name || user.user_metadata?.full_name || 'Valued Traveler'
+    const tier = (profile?.subscription_tier || user.user_metadata?.subscription_tier || 'explorer').toLowerCase()
+    ```
+  * Renders custom gold-embossed user badges depending on whether they are `explorer`, `voyager`, or `elite`.
+* **🔧 How to modify it:** This is the core place to display dynamic dossier features! You can fetch database records using Supabase under `const { data: profile } = ...` and render them in the template.
 
 ---
 
 ### 6. Secure Server Actions (`/app/auth/actions.ts`)
 * **📁 File Location:** [src/app/auth/actions.ts](file:///Users/muhammadtoqeeriqbal/vital-voyager-app/vital-voyager/src/app/auth/actions.ts)
-* **💡 What it does:** These are secure functions that run exclusively on the server. They handle the hard work of creating accounts, checking passwords, and clearing cookie sessions.
+* **💡 What it does:** These are secure functions that run exclusively on the server. They handle creating accounts, checking credentials, and clearing cookie sessions.
 * **⚙️ How the code works:**
-  * **`signup`:** Submits email and password to Supabase and specifies a dynamic email redirect link (`/app/auth/callback`) to exchange confirmation codes.
+  * **`signup`:** Submits the email, password, and captures the traveler's **Full Name** and **selected Tier**, passing them as secure metadata in `options.data` when invoking `signUp()`:
+    ```typescript
+    options: {
+      emailRedirectTo: '...',
+      data: {
+        full_name: fullName,
+        subscription_tier: subscriptionOption
+      }
+    }
+    ```
   * **`login`:** Logs the user in with a password and updates browser cookies.
   * **`signout`:** Signs the user out of Supabase and clears all authentication session cookies.
 * **🔧 How to modify it:** If you want to customize where a user goes after logging out, look at the `signout()` function and change `redirect('/login')` to your desired destination.
@@ -151,6 +166,31 @@ Here is the complete guide to every file in the authentication and page routing 
 * **⚙️ How the code works:**
   * Reads environmental credentials (`NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`) to instantiate Supabase endpoints dynamically.
 * **🔧 How to modify it:** If you add custom cookie settings or security profiles, they are configured inside the `createServerClient` options in the `server.ts` file.
+
+---
+
+### 11. Database Schema Migrations (`setup_profiles.sql`)
+* **📁 File Location:** [setup_profiles.sql](file:///Users/muhammadtoqeeriqbal/vital-voyager-app/vital-voyager/setup_profiles.sql)
+* **💡 What it does:** Contains copy-pasteable PostgreSQL commands to configure your remote database. It creates the `public.profiles` table, enables strict Row Level Security (RLS) policies, and creates an automatic function/trigger to auto-sync registered users from `auth.users` immediately.
+* **⚙️ How the code works:**
+  ```sql
+  -- Postgres Trigger Function
+  create or replace function public.handle_new_user()
+  returns trigger as $$
+  begin
+    insert into public.profiles (id, email, full_name, phone, subscription_tier)
+    values (
+      new.id,
+      new.email,
+      coalesce(new.raw_user_meta_data->>'full_name', ''),
+      coalesce(new.raw_user_meta_data->>'phone', ''),
+      coalesce(new.raw_user_meta_data->>'subscription_tier', 'explorer')
+    );
+    return new;
+  end;
+  $$ language plpgsql;
+  ```
+* **🔧 How to modify it:** To run this script, navigate to the **SQL Editor** tab inside your **Supabase Dashboard**, paste the contents of `setup_profiles.sql`, and click **Run**.
 
 ---
 

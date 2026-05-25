@@ -18,21 +18,46 @@ export default async function DashboardPage() {
     redirect('/login')
   }
 
+  // 3. Query the custom traveler profile from database with high-resilience fallback
+  let profile = null
+  try {
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('*')
+      .eq('id', user.id)
+      .single()
+    
+    if (!error) {
+      profile = data
+    }
+  } catch (err) {
+    console.warn('Profile database query bypassed, using session metadata fallback:', err)
+  }
+
+  // 4. Resolve variables safely
+  const fullName = profile?.full_name || user.user_metadata?.full_name || 'Valued Traveler'
+  const email = profile?.email || user.email
+  const tier = (profile?.subscription_tier || user.user_metadata?.subscription_tier || 'explorer').toLowerCase()
+
+  // 5. Select visual badge and title based on subscription status
+  const badgeTitle = tier === 'elite' ? '👑 ELITE VIP ACCESS' : tier === 'voyager' ? '⛵ VOYAGER CHARTER' : '🛡️ EXPLORER PREVIEW'
+  const iconEmoji = tier === 'elite' ? '👑' : tier === 'voyager' ? '⛵' : '🛡️'
+
   return (
     <div className={`${DEVLINK_SCOPE_CLASS} dashboard-wrapper`}>
       
-      {/* 3. Render your actual Webflow-designed Navbar at the top of the page */}
+      {/* 6. Render your actual Webflow-designed Navbar at the top of the page */}
       <Navbar />
 
       {/* Main Dashboard Space */}
       <main className="dashboard-main">
         <div className="dashboard-card">
           <div className="dashboard-icon-wrap">
-            <span style={{ color: 'var(--_primitives---colors--gold)', fontSize: '24px' }}>🛡️</span>
+            <span style={{ color: 'var(--_primitives---colors--gold)', fontSize: '24px' }}>{iconEmoji}</span>
           </div>
 
-          <span className="dashboard-tagline">
-            SECURE ACCESS AUTHORIZED
+          <span className="dashboard-tagline" style={{ display: 'inline-block', padding: '4px 12px', border: '1px solid var(--_primitives---colors--gold)', borderRadius: '2px', fontSize: '9px', marginBottom: '16px', letterSpacing: '0.2em' }}>
+            {badgeTitle}
           </span>
 
           <h2 className="dashboard-title">
@@ -40,12 +65,15 @@ export default async function DashboardPage() {
           </h2>
 
           {/* Display Dynamic Authenticated User Details */}
-          <div className="dashboard-user-box">
+          <div className="dashboard-user-box" style={{ borderRadius: '4px' }}>
             <span className="dashboard-user-title">
-              AUTHENTICATED USER
+              Traveler Profile
             </span>
-            <span className="dashboard-user-email">
-              {user.email}
+            <span className="dashboard-user-name" style={{ fontSize: '20px', fontWeight: 300, display: 'block', letterSpacing: '0.05em', color: 'var(--_primitives---colors--gold)', marginBottom: '8px', marginTop: '4px' }}>
+              {fullName}
+            </span>
+            <span className="dashboard-user-email" style={{ fontSize: '13px', opacity: 0.7, color: '#ffffff' }}>
+              {email}
             </span>
           </div>
 
