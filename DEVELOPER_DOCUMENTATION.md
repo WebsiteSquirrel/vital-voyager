@@ -100,16 +100,16 @@ Here is the complete guide to every file in the authentication and page routing 
     const fullName = profile?.full_name || user.user_metadata?.full_name || 'Valued Traveler'
     const tier = (profile?.subscription_tier || user.user_metadata?.subscription_tier || 'explorer').toLowerCase()
     ```
-  * Injects the dynamic client component `<ProfileEditForm />` inside the layout flow, passing down current database records:
+  * Injects the premium, responsive split-pane client component `<DashboardLayout />` inside the layout flow, passing down user information, database records, and active plans:
     ```tsx
-    <ProfileEditForm 
-      initialFullName={fullName} 
-      initialPhone={profile?.phone || ''}
-      initialEmergencyContactName={profile?.emergency_contact_name || ''}
-      initialEmergencyContactPhone={profile?.emergency_contact_phone || ''}
+    <DashboardLayout 
+      fullName={fullName} 
+      email={email}
+      tier={tier}
+      profile={profile}
     />
     ```
-* **🔧 How to modify it:** You can fetch custom user dossiers and checklist downloads from the database and display them on the page.
+* **🔧 How to modify it:** To add a new tab to the sidebar navigation (e.g. "My Travel Medical Records"), add a new state node to the `activeTab` union inside `DashboardLayout.tsx` and design its dashboard panel!
 
 ---
 
