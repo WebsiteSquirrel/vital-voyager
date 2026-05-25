@@ -95,7 +95,9 @@ function Navbar({
   ...props
 }: NavbarProps) {
   const { root, collapse, setFocusedLink } = React.useContext(NavbarContext);
-  const [shouldExtractMenu, setShouldExtractMenu] = React.useState(true);
+  // Default shouldExtractMenu to false to prevent layout jerk on desktop load.
+  // The ResizeObserver will automatically toggle this to true on mobile/tablet mount.
+  const [shouldExtractMenu, setShouldExtractMenu] = React.useState(false);
   const extractMenuCallback = React.useCallback(
     (entry: ResizeObserverEntry) => {
       setShouldExtractMenu(entry.contentRect.width <= BREAKPOINTS[collapse]);
