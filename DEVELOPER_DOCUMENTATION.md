@@ -1,0 +1,178 @@
+# Vital Voyager — Application Developer Documentation
+
+Welcome to the **Vital Voyager** technical documentation. This guide is specifically written for developers, creators, and "vibe coders" to understand the architecture, page routing, and authentication flows of this application.
+
+All features are linked to their corresponding files with clean, easy-to-understand explanations of how the code works and how you can easily make changes.
+
+---
+
+## 🗺️ Project Architecture Overview
+
+This project is a hybrid system combining the visual design power of **Webflow** with the secure application logic of **Next.js (App Router)** and **Supabase (Backend / Authentication)**.
+
+* **Frontend Design:** Managed in Webflow and exported into Next.js using Webflow DevLink.
+* **App BasePath:** The entire application is hosted under `/app` (e.g. `/app/login`, `/app/signup`, `/app/dashboard`).
+* **Authentication:** Handled securely by Supabase SSR with encrypted cookies.
+
+---
+
+## 🔄 File-by-File Breakdown & Vibe Coding Guide
+
+Here is the complete guide to every file in the authentication and page routing system.
+
+### 1. The Smart Gateway Router (`/app`)
+* **📁 File Location:** [src/app/page.tsx](file:///Users/muhammadtoqeeriqbal/vital-voyager-app/vital-voyager/src/app/page.tsx)
+* **💡 What it does:** This is the entry point of your app. It instantly checks if a user is logged in on the server. If they are logged in, it sends them to their profile/dashboard. If not, it sends them to the login page.
+* **⚙️ How the code works:**
+  ```typescript
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+
+  if (user) {
+    redirect('/dashboard') // Redirects to /app/dashboard
+  } else {
+    redirect('/login')     // Redirects to /app/login
+  }
+  ```
+* **🔧 How to modify it:** If you want logged-out users to be redirected to the Signup page by default instead of the Login page, simply change `redirect('/login')` to `redirect('/signup')`.
+
+---
+
+### 2. The Signup Page with Auto-Prefilling (`/app/signup`)
+* **📁 File Location:** [src/app/signup/page.tsx](file:///Users/muhammadtoqeeriqbal/vital-voyager-app/vital-voyager/src/app/signup/page.tsx)
+* **💡 What it does:** Shows the signup form. It can read details like `email` or selected pricing `tier` from your Webflow homepage URLs and automatically pre-fill them for the user!
+* **⚙️ How the code works:**
+  * Uses a `<Suspense>` wrapper to safely read URL query parameters without slowing down the application build.
+  * In `SignupFormFields`, it extracts values like `?email=abc@test.com&tier=voyager` and pre-populates the input fields:
+    ```typescript
+    const emailParam = searchParams.get('email')
+    const tierParam = searchParams.get('tier') || searchParams.get('plan')
+    ```
+* **🔧 How to modify it:** If you add a new subscription tier (e.g., "VIP"), simply add a new select option `<option value="vip">VIP</option>` to the dropdown and update the mapping logic in the `useEffect` hook to select it if `?tier=vip` is passed.
+
+---
+
+### 3. The Signup Email Verification Page (`/app/signup/verify`)
+* **📁 File Location:** [src/app/signup/verify/page.tsx](file:///Users/muhammadtoqeeriqbal/vital-voyager-app/vital-voyager/src/app/signup/verify/page.tsx)
+* **💡 What it does:** The screen a user sees right after registering. It beautifully prompts them to check their inbox to click the email confirmation link.
+* **⚙️ How the code works:**
+  * Uses your beautiful Webflow dark-mode styling variables.
+  * Features a gold envelope icon (`✉️`) and a button to return to the Sign In screen:
+    ```tsx
+    <Link href="/login" className="button w-button w-full">
+      Return to Sign In
+    </Link>
+    ```
+* **🔧 How to modify it:** You can change the main heading text or instructions directly by editing the text inside the `<h2>` and `<p>` tags.
+
+---
+
+### 4. The Login Page (`/app/login`)
+* **📁 File Location:** [src/app/login/page.tsx](file:///Users/muhammadtoqeeriqbal/vital-voyager-app/vital-voyager/src/app/login/page.tsx)
+* **💡 What it does:** Renders the secure sign-in page, designed using your Webflow visual styling.
+* **⚙️ How the code works:**
+  * Connects standard email/password inputs to the secure server actions.
+  * If a login fails, it catches the error and displays a beautiful, red error alert matching your Webflow style guide:
+    ```tsx
+    {state?.error && (
+      <div className="w-form-fail" style={{ display: 'block' }}>
+        <div>{state.error}</div>
+      </div>
+    )}
+    ```
+* **🔧 How to modify it:** To change the placeholder text of the email or password fields, simply search for `placeholder="Email Address"` or `placeholder="••••••••"` and type your preferred text.
+
+---
+
+### 5. The Protected Dashboard (`/app/dashboard`)
+* **📁 File Location:** [src/app/dashboard/page.tsx](file:///Users/muhammadtoqeeriqbal/vital-voyager-app/vital-voyager/src/app/dashboard/page.tsx)
+* **💡 What it does:** The main user home page. It is locked down so that only logged-in users can view it.
+* **⚙️ How the code works:**
+  * Instantly checks for a session on the server; if not present, redirects the user back to the login page:
+    ```typescript
+    const { data: { user } } = await supabase.auth.getUser()
+    if (!user) redirect('/login')
+    ```
+  * Displays the logged-in user's email: `{user.email}`.
+  * Links a dynamic logout form to the secure sign-out action.
+* **🔧 How to modify it:** This is the core place to fetch your user data (such as profile details or purchased travel packages) from your database using Supabase and display it right inside the page template!
+
+---
+
+### 6. Secure Server Actions (`/app/auth/actions.ts`)
+* **📁 File Location:** [src/app/auth/actions.ts](file:///Users/muhammadtoqeeriqbal/vital-voyager-app/vital-voyager/src/app/auth/actions.ts)
+* **💡 What it does:** These are secure functions that run exclusively on the server. They handle the hard work of creating accounts, checking passwords, and clearing cookie sessions.
+* **⚙️ How the code works:**
+  * **`signup`:** Submits email and password to Supabase and specifies a dynamic email redirect link (`/app/auth/callback`) to exchange confirmation codes.
+  * **`login`:** Logs the user in with a password and updates browser cookies.
+  * **`signout`:** Signs the user out of Supabase and clears all authentication session cookies.
+* **🔧 How to modify it:** If you want to customize where a user goes after logging out, look at the `signout()` function and change `redirect('/login')` to your desired destination.
+
+---
+
+### 7. Email Verification Callback Handler (`/app/auth/callback`)
+* **📁 File Location:** [src/app/auth/callback/route.ts](file:///Users/muhammadtoqeeriqbal/vital-voyager-app/vital-voyager/src/app/auth/callback/route.ts)
+* **💡 What it does:** When a user clicks the verification link in their email, they land on this route. It swaps their one-time code for secure session cookies and routes them to their dashboard.
+* **⚙️ How the code works:**
+  ```typescript
+  const code = searchParams.get('code')
+  if (code) {
+    const supabase = await createClient()
+    await supabase.auth.exchangeCodeForSession(code) // Sets cookies
+  }
+  ```
+* **🔧 How to modify it:** If you want to send users to a custom onboarding screen instead of the dashboard after they verify their email, change `const next = searchParams.get('next') ?? '/app/dashboard'` to your new path.
+
+---
+
+### 8. Root Layout & Webflow DevLink Hook (`src/app/layout.tsx`)
+* **📁 File Location:** [src/app/layout.tsx](file:///Users/muhammadtoqeeriqbal/vital-voyager-app/vital-voyager/src/app/layout.tsx)
+* **💡 What it does:** The main layout template that wraps all pages. It loads Google fonts and integrates Webflow's CSS styles, variables, grid sheets, and animation configs globally.
+* **⚙️ How the code works:**
+  * `<DevLinkFontTags />` loads Webflow custom typography.
+  * `<GlobalStyles />` imports your Webflow responsive stylesheets.
+  * `<DevLinkProvider>` provides state rules to child components.
+* **🔧 How to modify it:** If you want to display a persistent footer or a header across every page in your app, place it directly above or below `{children}` in this file.
+
+---
+
+### 9. Global Session Keep-Alive Middleware (`src/middleware.ts`)
+* **📁 File Location:** [src/middleware.ts](file:///Users/muhammadtoqeeriqbal/vital-voyager-app/vital-voyager/src/middleware.ts) & [src/lib/supabase/middleware.ts](file:///Users/muhammadtoqeeriqbal/vital-voyager-app/vital-voyager/src/lib/supabase/middleware.ts)
+* **💡 What it does:** Runs quietly behind the scenes on every single page load. It refreshes expired authentication tokens automatically so users are never logged out unexpectedly while active.
+* **⚙️ How the code works:**
+  * Uses a highly secure `getUser()` method to verify the user session JWT signature is completely valid with the server on every request.
+* **🔧 How to modify it:** You shouldn't need to change this file often! The matcher config in `src/middleware.ts` allows you to customize which specific routes Next.js should intercept or ignore.
+
+---
+
+### 10. Supabase Client Factories (`src/lib/supabase`)
+* **📁 File Location:** [src/lib/supabase/client.ts](file:///Users/muhammadtoqeeriqbal/vital-voyager-app/vital-voyager/src/lib/supabase/client.ts) (Browser) & [src/lib/supabase/server.ts](file:///Users/muhammadtoqeeriqbal/vital-voyager-app/vital-voyager/src/lib/supabase/server.ts) (Server)
+* **💡 What it does:** Provides dynamic connections to your Supabase project. `client.ts` is used on interactive pages (like Signup), while `server.ts` is used for server-side security checks (like the Dashboard).
+* **⚙️ How the code works:**
+  * Reads environmental credentials (`NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`) to instantiate Supabase endpoints dynamically.
+* **🔧 How to modify it:** If you add custom cookie settings or security profiles, they are configured inside the `createServerClient` options in the `server.ts` file.
+
+---
+
+## 🛠️ Vibe Coding Cheat-Sheet: How to add new fields (e.g. "Phone Number")
+
+If you are expanding this app with an AI assistant, use this quick cheat sheet to add a new registration field in 3 easy steps:
+
+1. **Add input in Signup page:** Inside [src/app/signup/page.tsx](file:///Users/muhammadtoqeeriqbal/vital-voyager-app/vital-voyager/src/app/signup/page.tsx), add a text input for the phone number:
+   ```tsx
+   <input name="phone" placeholder="Phone Number" required className="form_input w-input" />
+   ```
+2. **Collect inside Server Action:** In [src/app/auth/actions.ts](file:///Users/muhammadtoqeeriqbal/vital-voyager-app/vital-voyager/src/app/auth/actions.ts), grab the new field in the `signup` function:
+   ```typescript
+   const phone = formData.get('phone') as string
+   ```
+3. **Save to Supabase:** Pass it inside `options.data` when calling `signUp()` to automatically save it in the user's account metadata:
+   ```typescript
+   options: {
+     data: { phone }
+   }
+   ```
+4. **Display on Dashboard:** In [src/app/dashboard/page.tsx](file:///Users/muhammadtoqeeriqbal/vital-voyager-app/vital-voyager/src/app/dashboard/page.tsx), read and render it:
+   ```tsx
+   <span>{user.user_metadata?.phone}</span>
+   ```
