@@ -45,7 +45,14 @@ export async function updateSession(request: NextRequest) {
   // IMPORTANT: Avoid using supabase.auth.getSession() here.
   // Using getUser() is security-hardened as it fetches the user object 
   // from Supabase to verify the session JWT is actually valid.
-  await supabase.auth.getUser()
+  const { data: { user } } = await supabase.auth.getUser()
+  const path = request.nextUrl.pathname
+
+  // If traveler is already logged in and attempts to access guest pages (/login or /signup),
+  // redirect them instantly to the secure dashboard.
+  if (user && (path === '/login' || path === '/signup')) {
+    return NextResponse.redirect(new URL('/dashboard', request.url))
+  }
 
   return supabaseResponse
 }
