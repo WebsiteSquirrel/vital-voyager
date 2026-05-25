@@ -1,28 +1,19 @@
-'use client'
+import { createClient } from '@/lib/supabase/server'
+import { redirect } from 'next/navigation'
 
-import { useEffect } from 'react'
-import { createClient } from '../lib/supabase/client'
+export const dynamic = 'force-dynamic'
 
-export default function Home() {
+export default async function HomePage() {
+  const supabase = await createClient()
 
-  useEffect(() => {
+  // 1. Get the current authenticated user on the server
+  const { data: { user } } = await supabase.auth.getUser()
 
-    const checkSession = async () => {
-      const supabase = createClient()
-      const { data, error } = await supabase.auth.getSession()
-
-      console.log('SESSION:', data)
-      console.log('ERROR:', error)
-
-    }
-
-    checkSession()
-
-  }, [])
-
-  return (
-    <main>
-      <h1>Vital Voyager Auth Test</h1>
-    </main>
-  )
+  // 2. If user is authenticated, redirect them to the secure dashboard
+  if (user) {
+    redirect('/dashboard')
+  } else {
+    // 3. Otherwise, redirect to login
+    redirect('/login')
+  }
 }

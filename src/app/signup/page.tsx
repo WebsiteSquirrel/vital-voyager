@@ -1,11 +1,143 @@
 'use client'
 
-import { useActionState } from 'react'
+import { useActionState, Suspense, useEffect, useState } from 'react'
 import { signup } from '@/app/auth/actions'
 import { DEVLINK_SCOPE_CLASS } from '@/webflow/devlinkScope'
 import { Navbar } from '@/webflow/Navbar'
 import { Footer } from '@/webflow/Footer'
 import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
+
+// 1. Separate component to parse search parameters safely under a Suspense boundary
+function SignupFormFields() {
+  const searchParams = useSearchParams()
+  const [email, setEmail] = useState('')
+  const [tier, setTier] = useState('')
+
+  useEffect(() => {
+    const emailParam = searchParams.get('email')
+    // Support various formats for tier query parameter (?tier=..., ?subscriptionOption=..., ?plan=...)
+    const tierParam = searchParams.get('tier') || searchParams.get('subscriptionOption') || searchParams.get('plan')
+    
+    if (emailParam) {
+      setEmail(emailParam)
+    }
+    if (tierParam) {
+      const lower = tierParam.toLowerCase()
+      if (lower.includes('explorer') || lower.includes('free')) {
+        setTier('explorer')
+      } else if (lower.includes('voyager') || lower.includes('monthly') || lower === 'monthly') {
+        setTier('voyager')
+      } else if (lower.includes('elite') || lower.includes('yearly') || lower === 'yearly') {
+        setTier('elite')
+      }
+    }
+  }, [searchParams])
+
+  return (
+    <>
+      {/* Email Field */}
+      <div className="form_field-wrapper">
+        <label htmlFor="Email" className="text-style-tagline is-form-label">
+          Email Address
+        </label>
+        <input 
+          className="form_input w-input" 
+          maxLength={256} 
+          name="email" 
+          placeholder="Email Address" 
+          type="email" 
+          id="Email" 
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          required
+        />
+      </div>
+
+      {/* Password Field */}
+      <div className="form_field-wrapper">
+        <label htmlFor="Password" className="text-style-tagline is-form-label">
+          Password
+        </label>
+        <input 
+          className="form_input w-input" 
+          maxLength={256} 
+          name="password" 
+          placeholder="••••••••" 
+          type="password" 
+          id="Password" 
+          required
+        />
+      </div>
+
+      {/* Subscription Option Dropdown */}
+      <div className="form_field-wrapper">
+        <label htmlFor="Subscription-option" className="text-style-tagline is-form-label">
+          Subscription option:
+        </label>
+        <select 
+          id="Subscription-option" 
+          name="subscriptionOption" 
+          required
+          className="form_input is-select-input w-select"
+          value={tier}
+          onChange={(e) => setTier(e.target.value)}
+        >
+          <option value="">Select a subscription tier</option>
+          <option value="explorer">Free (Explorer)</option>
+          <option value="voyager">Monthly (Voyager)</option>
+          <option value="elite">Yearly (Elite)</option>
+        </select>
+      </div>
+    </>
+  )
+}
+
+// 2. Loading state matching inputs while searchParams are resolved
+function SignupFormFieldsFallback() {
+  return (
+    <>
+      <div className="form_field-wrapper">
+        <label htmlFor="Email" className="text-style-tagline is-form-label">
+          Email Address
+        </label>
+        <input 
+          className="form_input w-input" 
+          maxLength={256} 
+          placeholder="Email Address" 
+          type="email" 
+          disabled
+        />
+      </div>
+
+      <div className="form_field-wrapper">
+        <label htmlFor="Password" className="text-style-tagline is-form-label">
+          Password
+        </label>
+        <input 
+          className="form_input w-input" 
+          maxLength={256} 
+          placeholder="••••••••" 
+          type="password" 
+          disabled
+        />
+      </div>
+
+      <div className="form_field-wrapper">
+        <label htmlFor="Subscription-option" className="text-style-tagline is-form-label">
+          Subscription option:
+        </label>
+        <select 
+          required
+          className="form_input is-select-input w-select"
+          disabled
+        >
+          <option value="">Select a subscription tier</option>
+        </select>
+      </div>
+    </>
+  )
+}
 
 export default function SignupPage() {
   const [state, formAction, isPending] = useActionState(
@@ -45,55 +177,10 @@ export default function SignupPage() {
                     </div>
                   )}
 
-                  {/* Email Field */}
-                  <div className="form_field-wrapper">
-                    <label htmlFor="Email" className="text-style-tagline is-form-label">
-                      Email Address
-                    </label>
-                    <input 
-                      className="form_input w-input" 
-                      maxLength={256} 
-                      name="email" 
-                      placeholder="Email Address" 
-                      type="email" 
-                      id="Email" 
-                      required
-                    />
-                  </div>
-
-                  {/* Password Field */}
-                  <div className="form_field-wrapper">
-                    <label htmlFor="Password" className="text-style-tagline is-form-label">
-                      Password
-                    </label>
-                    <input 
-                      className="form_input w-input" 
-                      maxLength={256} 
-                      name="password" 
-                      placeholder="••••••••" 
-                      type="password" 
-                      id="Password" 
-                      required
-                    />
-                  </div>
-
-                  {/* Subscription Option Dropdown */}
-                  <div className="form_field-wrapper">
-                    <label htmlFor="Subscription-option" className="text-style-tagline is-form-label">
-                      Subscription option:
-                    </label>
-                    <select 
-                      id="Subscription-option" 
-                      name="subscriptionOption" 
-                      required
-                      className="form_input is-select-input w-select"
-                    >
-                      <option value="">Select a subscription tier</option>
-                      <option value="explorer">Free (Explorer)</option>
-                      <option value="voyager">Monthly (Voyager)</option>
-                      <option value="elite">Yearly (Elite)</option>
-                    </select>
-                  </div>
+                  {/* Wrapped inside Suspense to avoid build-time static rendering de-optimization */}
+                  <Suspense fallback={<SignupFormFieldsFallback />}>
+                    <SignupFormFields />
+                  </Suspense>
 
                   {/* Terms & Conditions Checkbox - Styled Custom Checkbox */}
                   <div className="form_field-wrapper is-flex">
@@ -146,5 +233,6 @@ export default function SignupPage() {
     </div>
   )
 }
+
 
 
