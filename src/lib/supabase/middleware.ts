@@ -27,14 +27,7 @@ export async function updateSession(request: NextRequest) {
         },
         setAll(cookiesToSet) {
           // Update cookies on the request for downstream routing
-          cookiesToSet.forEach(({ name, value, options }) =>
-            request.cookies.set({
-              name,
-              value,
-              ...options,
-              sameSite: (options?.sameSite === 'none' || !options?.sameSite) ? 'lax' as const : options.sameSite,
-            })
-          )
+          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value))
           
           // Update cookies on the response so the browser gets the fresh cookies
           supabaseResponse = NextResponse.next({
