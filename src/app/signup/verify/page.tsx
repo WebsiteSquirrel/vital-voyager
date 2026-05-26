@@ -1,13 +1,16 @@
 'use client'
 
 import { DEVLINK_SCOPE_CLASS } from '@/webflow/devlinkScope'
+import { Navbar } from '@/webflow/Navbar'
+import { Footer } from '@/webflow/Footer'
 import Link from 'next/link'
 
 export default function VerifyPage() {
   return (
-    <div className={`${DEVLINK_SCOPE_CLASS} page-wrapper`}>
-      <header className="section_registration">
-        <div className="padding-global padding-section-large">
+    <div className={`${DEVLINK_SCOPE_CLASS}`} style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+      <Navbar />
+      <header className="section_registration" style={{ flexGrow: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', paddingTop: '100px', paddingBottom: '60px' }}>
+        <div className="padding-global">
           <div className="container-small">
             <div className="registration_form" style={{ textAlign: 'center' }}>
               
@@ -78,7 +81,7 @@ export default function VerifyPage() {
           </div>
         </div>
       </header>
+      <Footer />
     </div>
   )
-
 }
