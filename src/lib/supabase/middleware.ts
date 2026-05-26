@@ -27,15 +27,28 @@ export async function updateSession(request: NextRequest) {
         },
         setAll(cookiesToSet) {
           // Update cookies on the request for downstream routing
-          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value))
+          cookiesToSet.forEach(({ name, value, options }) =>
+            request.cookies.set({
+              name,
+              value,
+              ...options,
+              sameSite: (options?.sameSite === 'none' || !options?.sameSite) ? 'lax' as const : options.sameSite,
+            })
+          )
           
           // Update cookies on the response so the browser gets the fresh cookies
           supabaseResponse = NextResponse.next({
             request,
           })
-          cookiesToSet.forEach(({ name, value, options }) =>
-            supabaseResponse.cookies.set(name, value, options)
-          )
+          cookiesToSet.forEach(({ name, value, options }) => {
+            // Harden cookie options to enforce SameSite=Lax (the secure minimum requirement)
+            // if SameSite is unset or set to 'None' ('none').
+            const secureOptions = {
+              ...options,
+              sameSite: (options?.sameSite === 'none' || !options?.sameSite) ? 'lax' as const : options.sameSite,
+            }
+            supabaseResponse.cookies.set(name, value, secureOptions)
+          })
         },
       },
     }

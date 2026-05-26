@@ -20,12 +20,13 @@ export async function signup(formData: FormData) {
     return { error: 'Email and password are required.' }
   }
 
-  // Resolve the siteUrl dynamically from request headers.
-  // This automatically supports localhost for development and the Webflow domain for production.
+  // Resolve the siteUrl dynamically.
+  // In development, we use the local request host dynamically.
+  // In production, we explicitly use the Webflow domain to avoid localhost redirects in verification emails.
   const headersList = await headers()
   const host = headersList.get('host')
-  const protocol = host?.startsWith('localhost') || host?.startsWith('127.0.0.1') ? 'http' : 'https'
-  const siteUrl = `${protocol}://${host}`
+  const isLocal = host?.startsWith('localhost') || host?.startsWith('127.0.0.1') || process.env.NODE_ENV === 'development'
+  const siteUrl = isLocal ? `http://${host || 'localhost:3000'}` : 'https://vital-voyager-github.webflow.io'
 
   const { error } = await supabase.auth.signUp({
     email,
