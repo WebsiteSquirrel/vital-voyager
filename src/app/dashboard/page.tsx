@@ -54,8 +54,8 @@ export default async function DashboardPage({
   const email = profile?.email || user.email
   let tier = (profile?.subscription_tier || user.user_metadata?.subscription_tier || 'explorer').toLowerCase()
 
-  // Real-time Stripe subscription sync validation (to catch cancellations/downgrades instantly)
-  if (profile && (tier === 'voyager' || tier === 'elite')) {
+  // Real-time Stripe subscription sync validation (to catch cancellations, downgrades, and upgrades instantly)
+  if (profile) {
     tier = await syncSubscriptionWithStripe(supabase, user.id, profile)
   }
 

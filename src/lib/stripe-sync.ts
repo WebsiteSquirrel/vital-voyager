@@ -15,6 +15,9 @@ const stripe = new Stripe(stripeSecretKey, {
  * but their subscription has been canceled or deleted in Stripe (or is flagged with cancel_at_period_end),
  * this function automatically downgrades them in the database to Explorer.
  * 
+ * In addition, it performs a self-healing upgrade if the traveler's local database is marked as 
+ * "explorer" but they have an active paid subscription in Stripe (e.g. if a webhook failed or was delayed).
+ * 
  * Returns the verified/synchronized tier name.
  */
 export async function syncSubscriptionWithStripe(
@@ -28,22 +31,22 @@ export async function syncSubscriptionWithStripe(
   const stripeCustomerId = profile.stripe_customer_id
   const stripeSubscriptionId = profile.stripe_subscription_id
 
-  // If the user is on a free tier, no active subscription to sync
-  if (currentDbTier === 'explorer') {
-    return 'explorer'
-  }
-
-  // If they are on a paid tier but have no customer ID at all, they should not be paid
+  // If they have no Stripe Customer ID, they can only be explorer
   if (!stripeCustomerId) {
-    console.log(`[Stripe Sync] User ${userId} is marked as "${currentDbTier}" but has no Stripe Customer ID. Downgrading to explorer.`)
-    await supabase
-      .from('profiles')
-      .update({
-        subscription_tier: 'explorer',
-        stripe_subscription_id: null,
-        updated_at: new Date().toISOString()
-      })
-      .eq('id', userId)
+    if (currentDbTier !== 'explorer') {
+      console.log(`[Stripe Sync] User ${userId} is marked as "${currentDbTier}" but has no Stripe Customer ID. Downgrading to explorer.`)
+      await supabase
+        .from('profiles')
+        .update({
+          subscription_tier: 'explorer',
+          stripe_subscription_id: null,
+          updated_at: new Date().toISOString()
+        })
+        .eq('id', userId)
+
+      profile.subscription_tier = 'explorer'
+      profile.stripe_subscription_id = null
+    }
     return 'explorer'
   }
 
@@ -53,76 +56,82 @@ export async function syncSubscriptionWithStripe(
       return currentDbTier
     }
 
-    let shouldDowngrade = false
-    let resolvedReason = ''
+    // Fetch the customer's active subscriptions directly from Stripe
+    const customerSubs = await stripe.subscriptions.list({
+      customer: stripeCustomerId,
+      limit: 10,
+      status: 'active'
+    })
 
-    // Case 1: We have a specific subscription ID
-    if (stripeSubscriptionId) {
-      try {
-        const sub = await stripe.subscriptions.retrieve(stripeSubscriptionId)
-        
-        // If the subscription is no longer active/trialing, or if the user set it to cancel (even if period hasn't ended yet, per user's explicit request)
-        if (
-          sub.status === 'canceled' ||
-          sub.status === 'unpaid' ||
-          sub.status === 'incomplete_expired' ||
-          sub.cancel_at_period_end === true
-        ) {
-          shouldDowngrade = true
-          resolvedReason = `Subscription status is "${sub.status}" (cancel_at_period_end: ${sub.cancel_at_period_end})`
-        }
-      } catch (err: any) {
-        // If the subscription doesn't exist anymore in Stripe, it was deleted
-        if (err.statusCode === 404 || err.message?.includes('No such subscription')) {
-          shouldDowngrade = true
-          resolvedReason = 'Subscription ID not found in Stripe (deleted)'
-        } else {
-          throw err
-        }
-      }
-    } else {
-      // Case 2: Paid tier but no subscription ID stored yet.
-      // Check if there are any active/trialing subscriptions for this customer.
-      const customerSubs = await stripe.subscriptions.list({
-        customer: stripeCustomerId,
-        limit: 10
-      })
+    // Look for any active/trialing subscription that is not canceled
+    const activeSub = customerSubs.data.find(
+      sub => 
+        (sub.status === 'active' || sub.status === 'trialing') && 
+        !sub.cancel_at_period_end
+    )
 
-      const hasActiveSub = customerSubs.data.some(
-        sub => 
-          (sub.status === 'active' || sub.status === 'trialing') && 
-          !sub.cancel_at_period_end
-      )
-
-      if (!hasActiveSub) {
-        shouldDowngrade = true
-        resolvedReason = 'No active/trialing non-canceled subscriptions found for customer'
-      }
-    }
-
-    if (shouldDowngrade) {
-      console.log(`[Stripe Sync] Downgrading traveler ${userId} from "${currentDbTier}" to "explorer". Reason: ${resolvedReason}`)
+    if (activeSub) {
+      // Resolve the tier from the active subscription's price ID
+      const voyagerPriceId = process.env.NEXT_PUBLIC_STRIPE_VOYAGER_PRICE_ID || 'price_placeholder_voyager'
+      const elitePriceId = process.env.NEXT_PUBLIC_STRIPE_ELITE_PRICE_ID || 'price_placeholder_elite'
       
-      const { error: updateErr } = await supabase
-        .from('profiles')
-        .update({
-          subscription_tier: 'explorer',
-          stripe_subscription_id: null,
-          updated_at: new Date().toISOString()
-        })
-        .eq('id', userId)
+      let resolvedTier = 'explorer'
+      const priceId = activeSub.items.data[0]?.price?.id
 
-      if (updateErr) {
-        console.error('[Stripe Sync] Failed to update profile database row:', updateErr.message)
-      } else {
-        // Update the in-memory profile object to reflect the change immediately
+      if (priceId === elitePriceId) {
+        resolvedTier = 'elite'
+      } else if (priceId === voyagerPriceId) {
+        resolvedTier = 'voyager'
+      }
+
+      // If the resolved tier differs from currentDbTier, perform a self-healing upgrade/sync!
+      if (resolvedTier !== currentDbTier || stripeSubscriptionId !== activeSub.id) {
+        console.log(`[Stripe Sync] Self-healing sync: Updating traveler ${userId} from "${currentDbTier}" to "${resolvedTier}" with subscription ${activeSub.id}`)
+        
+        await supabase
+          .from('profiles')
+          .update({
+            subscription_tier: resolvedTier,
+            stripe_subscription_id: activeSub.id,
+            updated_at: new Date().toISOString()
+          })
+          .eq('id', userId)
+
+        // Resilient Fallback: Sync updated tier directly into user session metadata as well
+        await supabase.auth.updateUser({
+          data: { subscription_tier: resolvedTier }
+        })
+
+        profile.subscription_tier = resolvedTier
+        profile.stripe_subscription_id = activeSub.id
+      }
+
+      return resolvedTier
+    } else {
+      // No active subscription found in Stripe.
+      // If the database says they are premium, downgrade them to explorer!
+      if (currentDbTier !== 'explorer') {
+        console.log(`[Stripe Sync] No active subscription found for traveler ${userId}. Downgrading from "${currentDbTier}" to "explorer".`)
+        
+        await supabase
+          .from('profiles')
+          .update({
+            subscription_tier: 'explorer',
+            stripe_subscription_id: null,
+            updated_at: new Date().toISOString()
+          })
+          .eq('id', userId)
+
+        await supabase.auth.updateUser({
+          data: { subscription_tier: 'explorer' }
+        })
+
         profile.subscription_tier = 'explorer'
         profile.stripe_subscription_id = null
       }
+
       return 'explorer'
     }
-
-    return currentDbTier
   } catch (error) {
     console.error('[Stripe Sync] Error checking/syncing subscription with Stripe:', error)
     return currentDbTier
