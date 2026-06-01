@@ -139,6 +139,15 @@
         from { opacity: 0; transform: scale(0.98); }
         to { opacity: 1; transform: scale(1); }
       }
+
+      /* Hide all data-auth elements by default to prevent layout jerks/shifts */
+      [data-auth] {
+        display: none !important;
+      }
+      /* Class to elegantly render resolved buttons */
+      .auth-resolved {
+        display: inline-block !important;
+      }
     `;
     const styleNode = document.createElement('style');
     styleNode.innerHTML = css;
@@ -191,18 +200,13 @@
       const action = el.getAttribute('data-auth');
       if (action === 'guest') {
         // Shown only to logged-out users
-        if (userState.authenticated) {
-          el.style.setProperty('display', 'none', 'important');
-        } else {
-          // Fallback reset display to normal Webflow display rules
-          el.style.display = '';
+        if (!userState.authenticated) {
+          el.classList.add('auth-resolved');
         }
       } else if (action === 'authenticated') {
         // Shown only to logged-in users
-        if (!userState.authenticated) {
-          el.style.setProperty('display', 'none', 'important');
-        } else {
-          el.style.display = '';
+        if (userState.authenticated) {
+          el.classList.add('auth-resolved');
         }
       }
     });
