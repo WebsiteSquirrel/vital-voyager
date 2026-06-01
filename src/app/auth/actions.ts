@@ -93,8 +93,8 @@ export async function signup(formData: FormData) {
       }
 
       // Create Stripe Checkout Session
-      const voyagerPriceId = process.env.NEXT_PUBLIC_STRIPE_VOYAGER_PRICE_ID || 'price_placeholder_voyager'
-      const elitePriceId = process.env.NEXT_PUBLIC_STRIPE_ELITE_PRICE_ID || 'price_placeholder_elite'
+      const voyagerPriceId = process.env.NEXT_PUBLIC_STRIPE_VOYAGER_PRICE_ID || 'price_1TdbbELsWiQQYuVYHJrYpYPa'
+      const elitePriceId = process.env.NEXT_PUBLIC_STRIPE_ELITE_PRICE_ID || 'price_1TdbbSLsWiQQYuVYc2bXXghr'
       const selectedPriceId = subscriptionOption === 'elite' ? elitePriceId : voyagerPriceId
 
       const headersList = await headers()

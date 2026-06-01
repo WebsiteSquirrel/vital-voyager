@@ -110,8 +110,8 @@ export async function POST(request: NextRequest) {
         const customerId = subscription.customer as string
 
         // Resolve price ID
-        const voyagerPriceId = process.env.NEXT_PUBLIC_STRIPE_VOYAGER_PRICE_ID || 'price_placeholder_voyager'
-        const elitePriceId = process.env.NEXT_PUBLIC_STRIPE_ELITE_PRICE_ID || 'price_placeholder_elite'
+        const voyagerPriceId = process.env.NEXT_PUBLIC_STRIPE_VOYAGER_PRICE_ID || 'price_1TdbbELsWiQQYuVYHJrYpYPa'
+        const elitePriceId = process.env.NEXT_PUBLIC_STRIPE_ELITE_PRICE_ID || 'price_1TdbbSLsWiQQYuVYc2bXXghr'
         
         let resolvedTier = 'explorer'
         const priceId = subscription.items.data[0]?.price?.id

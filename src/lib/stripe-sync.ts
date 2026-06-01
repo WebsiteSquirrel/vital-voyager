@@ -57,10 +57,10 @@ export async function syncSubscriptionWithStripe(
     }
 
     // Fetch the customer's active subscriptions directly from Stripe
+    // Fetch the customer's subscriptions directly from Stripe
     const customerSubs = await stripe.subscriptions.list({
       customer: stripeCustomerId,
-      limit: 10,
-      status: 'active'
+      limit: 10
     })
 
     // Look for any active/trialing subscription that is not canceled
@@ -72,8 +72,8 @@ export async function syncSubscriptionWithStripe(
 
     if (activeSub) {
       // Resolve the tier from the active subscription's price ID
-      const voyagerPriceId = process.env.NEXT_PUBLIC_STRIPE_VOYAGER_PRICE_ID || 'price_placeholder_voyager'
-      const elitePriceId = process.env.NEXT_PUBLIC_STRIPE_ELITE_PRICE_ID || 'price_placeholder_elite'
+      const voyagerPriceId = process.env.NEXT_PUBLIC_STRIPE_VOYAGER_PRICE_ID || 'price_1TdbbELsWiQQYuVYHJrYpYPa'
+      const elitePriceId = process.env.NEXT_PUBLIC_STRIPE_ELITE_PRICE_ID || 'price_1TdbbSLsWiQQYuVYc2bXXghr'
       
       let resolvedTier = 'explorer'
       const priceId = activeSub.items.data[0]?.price?.id

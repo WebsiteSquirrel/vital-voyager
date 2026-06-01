@@ -30,8 +30,8 @@ export async function POST(request: NextRequest) {
     }
 
     // 3. Resolve Stripe Price IDs (from environment variables or fallbacks)
-    const voyagerPriceId = process.env.NEXT_PUBLIC_STRIPE_VOYAGER_PRICE_ID || 'price_placeholder_voyager'
-    const elitePriceId = process.env.NEXT_PUBLIC_STRIPE_ELITE_PRICE_ID || 'price_placeholder_elite'
+    const voyagerPriceId = process.env.NEXT_PUBLIC_STRIPE_VOYAGER_PRICE_ID || 'price_1TdbbELsWiQQYuVYHJrYpYPa'
+    const elitePriceId = process.env.NEXT_PUBLIC_STRIPE_ELITE_PRICE_ID || 'price_1TdbbSLsWiQQYuVYc2bXXghr'
     const selectedPriceId = tier === 'elite' ? elitePriceId : voyagerPriceId
 
     if (!process.env.STRIPE_SECRET_KEY) {
