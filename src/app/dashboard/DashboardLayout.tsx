@@ -9,6 +9,7 @@ interface DashboardLayoutProps {
   email: string
   tier: string
   profile: any
+  defaultTab?: 'profile' | 'billing'
 }
 
 export function DashboardLayout({
@@ -16,8 +17,11 @@ export function DashboardLayout({
   email,
   tier,
   profile,
+  defaultTab = 'profile',
 }: DashboardLayoutProps) {
-  const [activeTab, setActiveTab] = useState<'profile' | 'dossiers' | 'billing'>('profile')
+  const [activeTab, setActiveTab] = useState<'profile' | 'billing'>(
+    defaultTab === 'billing' ? 'billing' : 'profile'
+  )
 
   const badgeTitle = tier === 'elite' ? '👑 ELITE VIP' : tier === 'voyager' ? '⛵ VOYAGER' : '🛡️ EXPLORER'
   const avatarEmoji = tier === 'elite' ? '👑' : tier === 'voyager' ? '⛵' : '🛡️'
@@ -55,18 +59,10 @@ export function DashboardLayout({
           
           <button 
             type="button"
-            onClick={() => setActiveTab('dossiers')}
-            className={`sidebar-nav-item ${activeTab === 'dossiers' ? 'is-active' : ''}`}
-          >
-            🛡️ My Dossiers
-          </button>
-          
-          <button 
-            type="button"
             onClick={() => setActiveTab('billing')}
             className={`sidebar-nav-item ${activeTab === 'billing' ? 'is-active' : ''}`}
           >
-            💳 Billing & Tiers
+            💳 Membership & Billing
           </button>
         </nav>
 
@@ -103,102 +99,6 @@ export function DashboardLayout({
               initialEmergencyContactName={profile?.emergency_contact_name || ''}
               initialEmergencyContactPhone={profile?.emergency_contact_phone || ''}
             />
-          </div>
-        )}
-
-        {/* Active Content: DOSSIERS */}
-        {activeTab === 'dossiers' && (
-          <div>
-            <div className="dashboard-icon-wrap">
-              <span style={{ color: '#c9a84c', fontSize: '24px' }}>🛡️</span>
-            </div>
-            <span className="dashboard-tagline">Unlocked Travel Archives</span>
-            <h2 className="dashboard-title">Destination Health Dossiers</h2>
-
-            {/* Explorer Locked Screen matching Relume visual aesthetics */}
-            <div style={{ backgroundColor: 'rgba(255, 255, 255, 0.02)', border: '1px dashed rgba(201, 168, 76, 0.2)', padding: '24px', borderRadius: '4px', textAlign: 'center', marginBottom: '24px' }}>
-              <span style={{ fontSize: '11px', color: '#c9a84c', letterSpacing: '0.15em', textTransform: 'uppercase', display: 'block', marginBottom: '8px' }}>
-                {tier === 'explorer' ? 'Explorer Preview Active' : 'Account Tier Authorized'}
-              </span>
-              <p style={{ fontSize: '13px', color: 'rgba(255, 255, 255, 0.7)', margin: '0 0 16px', lineHeight: '1.5' }}>
-                {tier === 'explorer' 
-                  ? 'Your destination health dossiers are locked under the Explorer preview plan. Upgrade to unlock full country dossiers, emergency hospitals, and real-time vaccine check trackers.' 
-                  : 'You have full standard dossier access! Select a country briefing below.'}
-              </p>
-              {tier === 'explorer' && (
-                <button 
-                  type="button"
-                  onClick={() => setActiveTab('billing')}
-                  className="button" 
-                  style={{ 
-                    backgroundColor: '#c9a84c', 
-                    color: '#0f1e35', 
-                    border: '1px solid #c9a84c', 
-                    fontSize: '11px', 
-                    letterSpacing: '0.15em', 
-                    textTransform: 'uppercase', 
-                    padding: '10px 20px', 
-                    cursor: 'pointer',
-                    fontFamily: 'Jost, Arial, sans-serif',
-                    fontWeight: 500
-                  }}
-                >
-                  Upgrade to Voyager
-                </button>
-              )}
-            </div>
-
-            {/* Folder brief previews list */}
-            <h3 style={{ fontSize: '14px', color: '#ffffff', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '16px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '8px', fontWeight: 400 }}>
-              Select Destination Brief:
-            </h3>
-
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px' }}>
-              
-              {/* Dossier Item 1 */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: 'rgba(255, 255, 255, 0.01)', border: '1px solid rgba(255, 255, 255, 0.05)', padding: '16px 20px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                  <span style={{ fontSize: '20px' }}>🇨🇭</span>
-                  <div>
-                    <h4 style={{ margin: 0, fontSize: '14px', color: '#ffffff', fontWeight: 400 }}>Switzerland Travel Brief</h4>
-                    <span style={{ fontSize: '11px', color: 'rgba(255, 255, 255, 0.4)' }}>GENEVA, ZURICH, ALPS</span>
-                  </div>
-                </div>
-                <span style={{ fontSize: '11px', color: '#c9a84c', letterSpacing: '0.1em', textTransform: 'uppercase', fontWeight: 500 }}>
-                  {tier === 'explorer' ? '🔒 LOCKED' : '🔓 UNLOCKED'}
-                </span>
-              </div>
-
-              {/* Dossier Item 2 */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: 'rgba(255, 255, 255, 0.01)', border: '1px solid rgba(255, 255, 255, 0.05)', padding: '16px 20px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                  <span style={{ fontSize: '20px' }}>🇯🇵</span>
-                  <div>
-                    <h4 style={{ margin: 0, fontSize: '14px', color: '#ffffff', fontWeight: 400 }}>Japan Medical Guide</h4>
-                    <span style={{ fontSize: '11px', color: 'rgba(255, 255, 255, 0.4)' }}>TOKYO, KYOTO, HOKKAIDO</span>
-                  </div>
-                </div>
-                <span style={{ fontSize: '11px', color: '#c9a84c', letterSpacing: '0.1em', textTransform: 'uppercase', fontWeight: 500 }}>
-                  {tier === 'explorer' ? '🔒 LOCKED' : '🔓 UNLOCKED'}
-                </span>
-              </div>
-
-              {/* Dossier Item 3 */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: 'rgba(255, 255, 255, 0.01)', border: '1px solid rgba(255, 255, 255, 0.05)', padding: '16px 20px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                  <span style={{ fontSize: '20px' }}>🇮🇹</span>
-                  <div>
-                    <h4 style={{ margin: 0, fontSize: '14px', color: '#ffffff', fontWeight: 400 }}>Italy Health Checklist</h4>
-                    <span style={{ fontSize: '11px', color: 'rgba(255, 255, 255, 0.4)' }}>ROME, FLORENCE, AMALFI</span>
-                  </div>
-                </div>
-                <span style={{ fontSize: '11px', color: '#c9a84c', letterSpacing: '0.1em', textTransform: 'uppercase', fontWeight: 500 }}>
-                  {tier === 'explorer' ? '🔒 LOCKED' : '🔓 UNLOCKED'}
-                </span>
-              </div>
-
-            </div>
-
           </div>
         )}
 
@@ -260,6 +160,47 @@ export function DashboardLayout({
                 </div>
               </div>
 
+            </div>
+
+            {/* Elegant Discovery Link Redirecting to Main CMS website */}
+            <div style={{ 
+              marginTop: '40px',
+              backgroundColor: 'rgba(201, 168, 76, 0.02)', 
+              border: '1px dashed rgba(201, 168, 76, 0.2)', 
+              padding: '24px', 
+              borderRadius: '4px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '12px'
+            }}>
+              <span style={{ fontSize: '11px', color: '#c9a84c', letterSpacing: '0.15em', textTransform: 'uppercase', fontWeight: 600, display: 'block' }}>
+                🗺️ Country Passport Discovery
+              </span>
+              <p style={{ fontSize: '13px', color: 'rgba(255, 255, 255, 0.7)', margin: 0, lineHeight: '1.6' }}>
+                To view or search emergency directories, country medical dossiers, and clinic vaccinations, please browse our interactive destinations catalog directly on the main site.
+              </p>
+              <div>
+                <a 
+                  href="/destinations" 
+                  style={{
+                    display: 'inline-block',
+                    backgroundColor: '#c9a84c', 
+                    color: '#0f1e35', 
+                    border: '1px solid #c9a84c', 
+                    fontSize: '11px', 
+                    letterSpacing: '0.15em', 
+                    textTransform: 'uppercase', 
+                    padding: '12px 24px', 
+                    cursor: 'pointer',
+                    fontFamily: 'Jost, Arial, sans-serif',
+                    fontWeight: 600,
+                    textDecoration: 'none',
+                    transition: 'all 0.3s ease'
+                  }}
+                >
+                  Browse Destinations ➔
+                </a>
+              </div>
             </div>
 
           </div>

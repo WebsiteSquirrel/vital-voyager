@@ -7,7 +7,11 @@ import { DashboardLayout } from './DashboardLayout'
 
 export const dynamic = 'force-dynamic'
 
-export default async function DashboardPage() {
+export default async function DashboardPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+}) {
   const supabase = await createClient()
 
   // 1. Get the current authenticated user on the server
@@ -39,10 +43,15 @@ export default async function DashboardPage() {
   const email = profile?.email || user.email
   const tier = (profile?.subscription_tier || user.user_metadata?.subscription_tier || 'explorer').toLowerCase()
 
+  // 5. Parse and resolve active tab
+  const resolvedSearchParams = await searchParams
+  const tabParam = resolvedSearchParams?.tab
+  const defaultTab = tabParam === 'billing' ? 'billing' : 'profile'
+
   return (
     <div className={`${DEVLINK_SCOPE_CLASS} dashboard-wrapper`}>
       
-      {/* 5. Render your actual Webflow-designed Navbar at the top of the page */}
+      {/* 6. Render your actual Webflow-designed Navbar at the top of the page */}
       <Navbar />
 
       {/* Main Dashboard Space */}
@@ -52,10 +61,11 @@ export default async function DashboardPage() {
           email={email}
           tier={tier}
           profile={profile}
+          defaultTab={defaultTab}
         />
       </main>
 
-      {/* 6. Render your actual Webflow-designed Footer at the bottom of the page */}
+      {/* 7. Render your actual Webflow-designed Footer at the bottom of the page */}
       <Footer />
     </div>
   )

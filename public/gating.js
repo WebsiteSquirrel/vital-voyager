@@ -1,0 +1,304 @@
+/**
+ * Vital Voyager — Premium Dossier Gating SDK
+ * Drop-in client-side integration script for Webflow CMS pages.
+ * 
+ * Works dynamically and domain-agnostically with the Supabase & Next.js backend.
+ */
+(function () {
+  // 1. Inject Premium Gating CSS Styles dynamically
+  const injectStyles = () => {
+    const css = `
+      /* Gated Wrapper */
+      .dossier-gated-container {
+        position: relative !important;
+      }
+
+      /* Locked Glassmorphic Content Blur */
+      .dossier-gated-blurred {
+        filter: blur(14px) !important;
+        pointer-events: none !important;
+        user-select: none !important;
+        opacity: 0.5 !important;
+        transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      }
+
+      /* Gold Premium Lock Overlay */
+      .dossier-lock-overlay {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: linear-gradient(135deg, rgba(10, 20, 38, 0.9) 0%, rgba(15, 30, 53, 0.95) 100%) !important;
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+        border: 1px solid rgba(201, 168, 76, 0.15) !important;
+        padding: 40px 24px !important;
+        text-align: center !important;
+        z-index: 100 !important;
+        border-radius: 4px !important;
+        animation: dossierFadeIn 0.5s ease forwards !important;
+      }
+
+      /* Lock Badge Icon */
+      .dossier-lock-icon {
+        font-size: 32px !important;
+        margin-bottom: 16px !important;
+        color: #c9a84c !important;
+        filter: drop-shadow(0 0 10px rgba(201, 168, 76, 0.3)) !important;
+      }
+
+      /* Headline styling */
+      .dossier-lock-title {
+        color: #ffffff !important;
+        font-family: 'Jost', Arial, sans-serif !important;
+        font-size: 18px !important;
+        font-weight: 500 !important;
+        letter-spacing: 0.05em !important;
+        text-transform: uppercase !important;
+        margin: 0 0 12px 0 !important;
+      }
+
+      /* Tagline */
+      .dossier-lock-tagline {
+        color: #c9a84c !important;
+        font-family: 'Jost', Arial, sans-serif !important;
+        font-size: 11px !important;
+        letter-spacing: 0.15em !important;
+        text-transform: uppercase !important;
+        margin-bottom: 16px !important;
+        font-weight: 600 !important;
+      }
+
+      /* Description */
+      .dossier-lock-description {
+        color: rgba(255, 255, 255, 0.7) !important;
+        font-family: 'Jost', Arial, sans-serif !important;
+        font-size: 13.5px !important;
+        line-height: 1.6 !important;
+        max-width: 440px !important;
+        margin: 0 0 24px 0 !important;
+      }
+
+      /* Beautiful Call to Action Buttons */
+      .dossier-lock-button-group {
+        display: flex !important;
+        gap: 12px !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+      }
+
+      .dossier-lock-btn {
+        background-color: #c9a84c !important;
+        color: #0f1e35 !important;
+        border: 1px solid #c9a84c !important;
+        font-family: 'Jost', Arial, sans-serif !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.15em !important;
+        text-transform: uppercase !important;
+        padding: 12px 24px !important;
+        cursor: pointer !important;
+        text-decoration: none !important;
+        transition: all 0.3s ease !important;
+        border-radius: 0px !important;
+      }
+
+      .dossier-lock-btn:hover {
+        background-color: transparent !important;
+        color: #c9a84c !important;
+        box-shadow: 0 0 15px rgba(201, 168, 76, 0.3) !important;
+      }
+
+      .dossier-lock-btn-secondary {
+        background-color: transparent !important;
+        color: #ffffff !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        font-family: 'Jost', Arial, sans-serif !important;
+        font-size: 11px !important;
+        font-weight: 500 !important;
+        letter-spacing: 0.15em !important;
+        text-transform: uppercase !important;
+        padding: 12px 24px !important;
+        cursor: pointer !important;
+        text-decoration: none !important;
+        transition: all 0.3s ease !important;
+        border-radius: 0px !important;
+      }
+
+      .dossier-lock-btn-secondary:hover {
+        border-color: #ffffff !important;
+        background-color: rgba(255, 255, 255, 0.05) !important;
+      }
+
+      @keyframes dossierFadeIn {
+        from { opacity: 0; transform: scale(0.98); }
+        to { opacity: 1; transform: scale(1); }
+      }
+    `;
+    const styleNode = document.createElement('style');
+    styleNode.innerHTML = css;
+    document.head.appendChild(styleNode);
+  };
+
+  // 2. Map Tiers to numeric weights for quick ranking comparison
+  const TIER_WEIGHTS = {
+    guest: 0,
+    explorer: 1,
+    voyager: 2,
+    elite: 3
+  };
+
+  // 3. Main Gating Core
+  const initializeGating = async () => {
+    // Inject the CSS rules
+    injectStyles();
+
+    let userState = {
+      authenticated: false,
+      fullName: '',
+      email: '',
+      tier: 'guest'
+    };
+
+    // Fetch user session state from Next.js relative endpoint
+    try {
+      const response = await fetch('/app/api/auth/session');
+      if (response.ok) {
+        const data = await response.json();
+        if (data.authenticated) {
+          userState = {
+            authenticated: true,
+            fullName: data.fullName,
+            email: data.email,
+            tier: data.tier || 'explorer'
+          };
+        }
+      }
+    } catch (err) {
+      console.warn('[Vital Voyager SDK] Failed to connect with auth API. Restricting premium panels by default.', err);
+    }
+
+    const userTierWeight = TIER_WEIGHTS[userState.tier] || 0;
+
+    // A. Handle Authentication Button Visibility (data-auth attributes)
+    const authElements = document.querySelectorAll('[data-auth]');
+    authElements.forEach(el => {
+      const action = el.getAttribute('data-auth');
+      if (action === 'guest') {
+        // Shown only to logged-out users
+        if (userState.authenticated) {
+          el.style.setProperty('display', 'none', 'important');
+        } else {
+          // Fallback reset display to normal Webflow display rules
+          el.style.display = '';
+        }
+      } else if (action === 'authenticated') {
+        // Shown only to logged-in users
+        if (!userState.authenticated) {
+          el.style.setProperty('display', 'none', 'important');
+        } else {
+          el.style.display = '';
+        }
+      }
+    });
+
+    // B. Handle Premium Content Segment Gating (data-tier-gate attributes)
+    const gatedElements = document.querySelectorAll('[data-tier-gate]');
+    gatedElements.forEach(el => {
+      const requiredTier = (el.getAttribute('data-tier-gate') || 'voyager').toLowerCase();
+      const requiredWeight = TIER_WEIGHTS[requiredTier] || 2; // Default to voyager
+      const gateAction = el.getAttribute('data-gate-action') || 'blur';
+
+      // If user does not meet the necessary weight limit
+      if (userTierWeight < requiredWeight) {
+        if (gateAction === 'hide') {
+          el.style.setProperty('display', 'none', 'important');
+        } else {
+          // Default: beautiful glassmorphic blur
+          el.classList.add('dossier-gated-container');
+          
+          // Add blur CSS class to child elements to create depth
+          Array.from(el.children).forEach(child => {
+            if (!child.classList.contains('dossier-lock-overlay')) {
+              child.classList.add('dossier-gated-blurred');
+            }
+          });
+
+          // Create the Overlay Node
+          const overlay = document.createElement('div');
+          overlay.className = 'dossier-lock-overlay';
+
+          // Tailor CTAs and copy based on user status (Guest vs Explorer)
+          let titleText = '🔒 ACCESS ARCHIVE SECURED';
+          let subtitleText = `${requiredTier} Tier Required`;
+          let descriptionText = 'This detailed country briefing, emergency medical clinic directory, and health vaccination checklists are locked. Authorized access is granted to premium tiers.';
+          let primaryBtnText = 'Upgrade Passport';
+          let primaryBtnHref = '/app/dashboard';
+          let secondaryBtn = '';
+
+          if (!userState.authenticated) {
+            // Guest State Custom Message
+            titleText = '🔒 MEDICAL BRIEF SECURED';
+            subtitleText = 'AUTHENTICATION MANDATORY';
+            descriptionText = 'Register an account to initialize your country dossier passport, or sign in to verify active standard Voyager access.';
+            primaryBtnText = 'Start Free Account';
+            primaryBtnHref = '/app/signup';
+            secondaryBtn = `<a href="/app/login" class="dossier-lock-btn-secondary">Sign In</a>`;
+          } else if (userState.tier === 'explorer') {
+            // Logged in Explorer Tier Custom Message
+            titleText = '🔒 VOYAGER PORTAL LOCKED';
+            subtitleText = 'UPGRADE REQUIRED';
+            descriptionText = 'Your Explorer plan preview does not cover this travel dossier. Upgrade your coordinates to unlock full directories and real-time medical vectors.';
+            primaryBtnText = 'Upgrade to Voyager';
+            primaryBtnHref = '/app/dashboard'; // The dashboard billing tab manages upgrades
+          } else if (userState.tier === 'voyager' && requiredTier === 'elite') {
+            // Logged in Voyager viewing Elite exclusive material
+            titleText = '👑 ELITE HEALTH VAULT';
+            subtitleText = 'ELITE PLAN MANDATORY';
+            descriptionText = 'This content is exclusive to annual Elite members, including priority medical director consulting tools.';
+            primaryBtnText = 'Upgrade to Elite';
+            primaryBtnHref = '/app/dashboard';
+          }
+
+          overlay.innerHTML = `
+            <div class="dossier-lock-icon">🔒</div>
+            <h3 class="dossier-lock-title">${titleText}</h3>
+            <span class="dossier-lock-tagline">${subtitleText}</span>
+            <p class="dossier-lock-description">${descriptionText}</p>
+            <div class="dossier-lock-button-group">
+              <a href="${primaryBtnHref}" class="dossier-lock-btn">${primaryBtnText}</a>
+              ${secondaryBtn}
+            </div>
+          `;
+
+          // Append overlay over the content
+          el.appendChild(overlay);
+        }
+      } else {
+        // Authorized: ensure standard display and strip any old locked styling
+        if (gateAction === 'hide') {
+          el.style.display = '';
+        } else {
+          el.classList.remove('dossier-gated-container');
+          Array.from(el.children).forEach(child => {
+            child.classList.remove('dossier-gated-blurred');
+          });
+          const existingOverlay = el.querySelector('.dossier-lock-overlay');
+          if (existingOverlay) existingOverlay.remove();
+        }
+      }
+    });
+  };
+
+  // Run on page load
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeGating);
+  } else {
+    initializeGating();
+  }
+})();
