@@ -61,7 +61,8 @@ export default async function DashboardPage({
       const stripeSecretKey = process.env.STRIPE_SECRET_KEY
       if (stripeSecretKey && stripeSecretKey !== 'sk_test_placeholder_to_prevent_build_crashes') {
         const stripe = new Stripe(stripeSecretKey, {
-          apiVersion: '2023-10-16',
+          // @ts-ignore
+          apiVersion: '2023-10-16' as any,
           httpClient: Stripe.createFetchHttpClient(),
         })
         const session = await stripe.checkout.sessions.retrieve(sessionId)
@@ -102,7 +103,8 @@ export default async function DashboardPage({
       const stripeSecretKey = process.env.STRIPE_SECRET_KEY
       if (stripeSecretKey && stripeSecretKey !== 'sk_test_placeholder_to_prevent_build_crashes') {
         const stripe = new Stripe(stripeSecretKey, {
-          apiVersion: '2023-10-16',
+          // @ts-ignore
+          apiVersion: '2023-10-16' as any,
           httpClient: Stripe.createFetchHttpClient(),
         })
         const customer = await stripe.customers.create({
