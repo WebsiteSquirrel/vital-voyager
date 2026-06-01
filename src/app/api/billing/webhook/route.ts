@@ -7,6 +7,7 @@ const stripeSecretKey = process.env.STRIPE_SECRET_KEY || 'sk_test_placeholder_to
 const stripe = new Stripe(stripeSecretKey, {
   // @ts-ignore
   apiVersion: '2023-10-16',
+  httpClient: Stripe.createFetchHttpClient(),
 })
 
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET || ''

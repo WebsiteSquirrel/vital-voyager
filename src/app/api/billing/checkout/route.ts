@@ -7,6 +7,7 @@ const stripeSecretKey = process.env.STRIPE_SECRET_KEY || 'sk_test_placeholder_to
 const stripe = new Stripe(stripeSecretKey, {
   // @ts-ignore
   apiVersion: '2023-10-16', // Standard stable Stripe API version
+  httpClient: Stripe.createFetchHttpClient(),
 })
 
 export const dynamic = 'force-dynamic'
