@@ -159,10 +159,6 @@ export default async function DashboardPage({
     }
   }
 
-  // 9. Determine signup-intended auto checkout redirection tier (Voyager or Elite)
-  const intendedTier = profile?.intended_tier || user.user_metadata?.intended_tier
-  const autoCheckoutTier = (intendedTier === 'voyager' || intendedTier === 'elite') ? intendedTier : null
-
   const isEmailVerified = !!user?.email_confirmed_at
 
   return (
@@ -179,7 +175,7 @@ export default async function DashboardPage({
           tier={tier}
           profile={profile}
           defaultTab={defaultTab}
-          autoCheckoutTier={autoCheckoutTier}
+          autoCheckoutTier={null}
           isEmailVerified={isEmailVerified}
         />
       </main>
