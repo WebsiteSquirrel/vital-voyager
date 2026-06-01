@@ -139,11 +139,25 @@ export function Navbar({}: NavbarProps) {
                   block={""}
                   button={true}
                   className={"button is-small"}
+                  id={"start-button"}
                   options={{
-                    href: "/registration",
+                    href: "/app",
                   }}
                 >
                   {"Start free"}
+                </Link>
+              </Block>
+              <Block className={"hide-tablet"} tag={"div"}>
+                <Link
+                  block={""}
+                  button={true}
+                  className={"button is-small"}
+                  id={"profile-button"}
+                  options={{
+                    href: "/app/dashboard",
+                  }}
+                >
+                  {"My Profile"}
                 </Link>
               </Block>
               <NavbarButton className={"navbar2_menu-button"} tag={"div"}>

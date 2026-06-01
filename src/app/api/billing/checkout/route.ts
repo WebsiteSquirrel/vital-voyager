@@ -1,0 +1,113 @@
+import { NextRequest, NextResponse } from 'next/server'
+import { createClient } from '@/lib/supabase/server'
+import Stripe from 'stripe'
+
+// Initialize Stripe safely using environment variables
+const stripeSecretKey = process.env.STRIPE_SECRET_KEY || 'sk_test_placeholder_to_prevent_build_crashes'
+const stripe = new Stripe(stripeSecretKey, {
+  // @ts-ignore
+  apiVersion: '2023-10-16', // Standard stable Stripe API version
+})
+
+export const dynamic = 'force-dynamic'
+
+export async function POST(request: NextRequest) {
+  try {
+    const supabase = await createClient()
+
+    // 1. Authenticate traveler securely
+    const { data: { user } } = await supabase.auth.getUser()
+    if (!user) {
+      return NextResponse.json({ error: 'Unauthorized traveler' }, { status: 401 })
+    }
+
+    // 2. Parse tier request
+    const body = await request.json() as any
+    const tier = body?.tier
+    if (!tier || (tier !== 'voyager' && tier !== 'elite')) {
+      return NextResponse.json({ error: 'Invalid plan tier requested' }, { status: 400 })
+    }
+
+    // 3. Resolve Stripe Price IDs (from environment variables or fallbacks)
+    const voyagerPriceId = process.env.NEXT_PUBLIC_STRIPE_VOYAGER_PRICE_ID || 'price_placeholder_voyager'
+    const elitePriceId = process.env.NEXT_PUBLIC_STRIPE_ELITE_PRICE_ID || 'price_placeholder_elite'
+    const selectedPriceId = tier === 'elite' ? elitePriceId : voyagerPriceId
+
+    if (!process.env.STRIPE_SECRET_KEY) {
+      console.error('STRIPE_SECRET_KEY is missing in your environment configuration!')
+      return NextResponse.json({ 
+        error: 'Stripe secret key is not configured. Please add STRIPE_SECRET_KEY to your Webflow Cloud Environment variables.' 
+      }, { status: 500 })
+    }
+
+    // 4. Fetch the traveler\'s profile to check for existing stripe_customer_id
+    let profile = null
+    try {
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('id', user.id)
+        .single()
+      if (!error) {
+        profile = data
+      }
+    } catch (err) {
+      console.warn('Could not read customer profiles table in checkout:', err)
+    }
+
+    let stripeCustomerId = profile?.stripe_customer_id
+
+    // 5. If no customer ID exists, create one in Stripe and save it in Supabase
+    if (!stripeCustomerId) {
+      try {
+        const customer = await stripe.customers.create({
+          email: user.email || '',
+          name: profile?.full_name || user.user_metadata?.full_name || 'Valued Traveler',
+          metadata: {
+            userId: user.id
+          }
+        })
+        stripeCustomerId = customer.id
+
+        // Update database row in background
+        await supabase
+          .from('profiles')
+          .update({ stripe_customer_id: stripeCustomerId })
+          .eq('id', user.id)
+      } catch (custErr: any) {
+        console.error('Failed to register customer in Stripe:', custErr)
+        return NextResponse.json({ error: 'Stripe Customer Registration Failed: ' + custErr.message }, { status: 500 })
+      }
+    }
+
+    // 6. Define relative origin for domain-agnostic redirects
+    const origin = request.nextUrl.origin
+
+    // 7. Create secure Stripe checkout session
+    const session = await stripe.checkout.sessions.create({
+      customer: stripeCustomerId,
+      payment_method_types: ['card'],
+      line_items: [
+        {
+          price: selectedPriceId,
+          quantity: 1,
+        },
+      ],
+      mode: 'subscription',
+      success_url: `${origin}/app/dashboard?tab=billing&checkout_success=true&session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${origin}/app/dashboard?tab=billing&checkout_cancel=true`,
+      metadata: {
+        userId: user.id,
+        tier: tier
+      }
+    })
+
+    return NextResponse.json({ url: session.url })
+  } catch (error: any) {
+    console.error('Checkout creation error:', error)
+    return NextResponse.json(
+      { error: error.message || 'Internal Server Error' },
+      { status: 500 }
+    )
+  }
+}

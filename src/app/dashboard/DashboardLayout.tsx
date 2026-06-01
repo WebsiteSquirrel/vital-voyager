@@ -22,6 +22,31 @@ export function DashboardLayout({
   const [activeTab, setActiveTab] = useState<'profile' | 'billing'>(
     defaultTab === 'billing' ? 'billing' : 'profile'
   )
+  const [billingLoading, setBillingLoading] = useState<boolean>(false)
+  const [billingError, setBillingError] = useState<string | null>(null)
+
+  const handleBillingAction = async (action: 'voyager' | 'elite' | 'portal') => {
+    setBillingLoading(true)
+    setBillingError(null)
+    try {
+      const endpoint = action === 'portal' ? '/app/api/billing/portal' : '/app/api/billing/checkout'
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tier: action }),
+      })
+      const data = await response.json() as any
+      if (response.ok && data.url) {
+        window.location.href = data.url
+      } else {
+        setBillingError(data.error || 'Failed to initialize payment gateway session')
+        setBillingLoading(false)
+      }
+    } catch (err: any) {
+      setBillingError('Gateway connection interrupted. Please check network coordinates.')
+      setBillingLoading(false)
+    }
+  }
 
   const badgeTitle = tier === 'elite' ? '👑 ELITE VIP' : tier === 'voyager' ? '⛵ VOYAGER' : '🛡️ EXPLORER'
   const avatarEmoji = tier === 'elite' ? '👑' : tier === 'voyager' ? '⛵' : '🛡️'
@@ -104,7 +129,29 @@ export function DashboardLayout({
 
         {/* Active Content: BILLING */}
         {activeTab === 'billing' && (
-          <div>
+          <div style={{ position: 'relative' }}>
+            
+            {/* Dynamic Securing Loader Overlay */}
+            {billingLoading && (
+              <div style={{
+                position: 'absolute',
+                top: 0, left: 0, right: 0, bottom: 0,
+                backgroundColor: 'rgba(15, 30, 53, 0.95)',
+                display: 'flex', flexDirection: 'column',
+                alignItems: 'center', justifyContent: 'center',
+                zIndex: 200, borderRadius: '4px',
+                textAlign: 'center', padding: '40px 24px'
+              }}>
+                <span style={{ fontSize: '32px', color: '#c9a84c', display: 'block', marginBottom: '16px' }}>🔑</span>
+                <h3 style={{ color: '#ffffff', textTransform: 'uppercase', letterSpacing: '0.15em', fontSize: '14px', margin: '0 0 8px 0', fontWeight: 500, fontFamily: 'Jost, Arial, sans-serif' }}>
+                  Initializing Traveler Vault Gateway
+                </h3>
+                <p style={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '12px', margin: 0, maxWidth: '320px', lineHeight: '1.6', fontFamily: 'Jost, Arial, sans-serif' }}>
+                  Connecting securely to Stripe payments to initialize traveler coordinates. Please do not close this window.
+                </p>
+              </div>
+            )}
+
             <div className="dashboard-icon-wrap">
               <span style={{ color: '#c9a84c', fontSize: '24px' }}>💳</span>
             </div>
@@ -114,6 +161,22 @@ export function DashboardLayout({
             <p className="dashboard-description">
               Select or upgrade your secure destination dossier tier. Integrating Stripe payments below will instantly authorize full dossier vault operations.
             </p>
+
+            {/* Error Message Display */}
+            {billingError && (
+              <div style={{ 
+                backgroundColor: 'rgba(255, 77, 77, 0.08)', 
+                border: '1px solid rgba(255, 77, 77, 0.2)', 
+                padding: '12px 16px', 
+                color: '#ff4d4d', 
+                fontSize: '13px', 
+                marginBottom: '20px', 
+                borderRadius: '2px',
+                fontFamily: 'Jost, Arial, sans-serif'
+              }}>
+                ⚠️ <strong>Error Initializing Terminal:</strong> {billingError}
+              </div>
+            )}
 
             {/* Plan boxes column */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -140,9 +203,33 @@ export function DashboardLayout({
                 </div>
                 <div style={{ textAlign: 'right' }}>
                   <span style={{ fontSize: '16px', color: '#ffffff', fontWeight: 500, display: 'block' }}>$9.99/mo</span>
-                  <span style={{ fontSize: '10px', color: tier === 'voyager' ? '#c9a84c' : '#c9a84c', letterSpacing: '0.1em', textTransform: 'uppercase', display: 'block', marginTop: '4px', cursor: tier === 'explorer' ? 'pointer' : 'default', textDecoration: tier === 'explorer' ? 'underline' : 'none', fontWeight: 500 }}>
-                    {tier === 'voyager' ? '✓ ACTIVE PLAN' : tier === 'explorer' ? 'UPGRADE NOW ➔' : 'STANDARD'}
-                  </span>
+                  {tier === 'voyager' ? (
+                    <span style={{ fontSize: '10px', color: '#c9a84c', letterSpacing: '0.1em', textTransform: 'uppercase', display: 'block', marginTop: '4px', fontWeight: 500 }}>
+                      ✓ ACTIVE PLAN
+                    </span>
+                  ) : (
+                    <button 
+                      type="button"
+                      disabled={billingLoading}
+                      onClick={() => handleBillingAction('voyager')}
+                      style={{ 
+                        background: 'none',
+                        border: 'none',
+                        color: '#c9a84c', 
+                        fontSize: '10px', 
+                        letterSpacing: '0.1em', 
+                        textTransform: 'uppercase', 
+                        marginTop: '4px', 
+                        cursor: 'pointer',
+                        textDecoration: 'underline',
+                        fontWeight: 600,
+                        padding: 0,
+                        fontFamily: 'Jost, Arial, sans-serif'
+                      }}
+                    >
+                      UPGRADE NOW ➔
+                    </button>
+                  )}
                 </div>
               </div>
 
@@ -154,13 +241,64 @@ export function DashboardLayout({
                 </div>
                 <div style={{ textAlign: 'right' }}>
                   <span style={{ fontSize: '16px', color: '#ffffff', fontWeight: 500, display: 'block' }}>$99/yr</span>
-                  <span style={{ fontSize: '10px', color: tier === 'elite' ? '#c9a84c' : '#c9a84c', letterSpacing: '0.1em', textTransform: 'uppercase', display: 'block', marginTop: '4px', cursor: tier !== 'elite' ? 'pointer' : 'default', textDecoration: tier !== 'elite' ? 'underline' : 'none', fontWeight: 500 }}>
-                    {tier === 'elite' ? '✓ ACTIVE PLAN' : 'UPGRADE NOW ➔'}
-                  </span>
+                  {tier === 'elite' ? (
+                    <span style={{ fontSize: '10px', color: '#c9a84c', letterSpacing: '0.1em', textTransform: 'uppercase', display: 'block', marginTop: '4px', fontWeight: 500 }}>
+                      ✓ ACTIVE PLAN
+                    </span>
+                  ) : (
+                    <button 
+                      type="button"
+                      disabled={billingLoading}
+                      onClick={() => handleBillingAction('elite')}
+                      style={{ 
+                        background: 'none',
+                        border: 'none',
+                        color: '#c9a84c', 
+                        fontSize: '10px', 
+                        letterSpacing: '0.1em', 
+                        textTransform: 'uppercase', 
+                        marginTop: '4px', 
+                        cursor: 'pointer',
+                        textDecoration: 'underline',
+                        fontWeight: 600,
+                        padding: 0,
+                        fontFamily: 'Jost, Arial, sans-serif'
+                      }}
+                    >
+                      UPGRADE NOW ➔
+                    </button>
+                  )}
                 </div>
               </div>
 
             </div>
+
+            {/* Self-service Stripe Customer Billing Portal for upgraded members */}
+            {(tier === 'voyager' || tier === 'elite') && (
+              <div style={{ marginTop: '24px' }}>
+                <button
+                  type="button"
+                  disabled={billingLoading}
+                  onClick={() => handleBillingAction('portal')}
+                  style={{
+                    backgroundColor: 'transparent',
+                    color: '#ffffff',
+                    border: '1px solid rgba(255, 255, 255, 0.2)',
+                    fontSize: '11px',
+                    letterSpacing: '0.15em',
+                    textTransform: 'uppercase',
+                    padding: '12px 24px',
+                    cursor: 'pointer',
+                    fontFamily: 'Jost, Arial, sans-serif',
+                    fontWeight: 500,
+                    width: '100%',
+                    transition: 'all 0.3s ease'
+                  }}
+                >
+                  ⚙️ Manage Plan Coordinates & Billing (Downgrade / Cancel)
+                </button>
+              </div>
+            )}
 
             {/* Elegant Discovery Link Redirecting to Main CMS website */}
             <div style={{ 
