@@ -23,14 +23,11 @@ export default async function DashboardPage({
   // 2. Security Gating: If not logged in, redirect to login page immediately
   if (!user) {
     const headersList = await headers()
-    const forwardedHost = headersList.get('x-forwarded-host')
-    const forwardedProto = headersList.get('x-forwarded-proto') || 'https'
+    const host = headersList.get('host') || ''
+    const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
+    const baseHost = isLocal ? `http://${host}` : 'https://vital-voyager-github.webflow.io'
     const basePath = '/app'
-    if (forwardedHost) {
-      redirect(`${forwardedProto}://${forwardedHost}${basePath}/login`)
-    } else {
-      redirect('/login')
-    }
+    redirect(`${baseHost}${basePath}/login`)
   }
 
   // 3. Query the custom traveler profile from database with high-resilience fallback

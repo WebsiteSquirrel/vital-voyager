@@ -11,23 +11,16 @@ export default async function HomePage() {
   const { data: { user } } = await supabase.auth.getUser()
 
   const headersList = await headers()
-  const forwardedHost = headersList.get('x-forwarded-host')
-  const forwardedProto = headersList.get('x-forwarded-proto') || 'https'
+  const host = headersList.get('host') || ''
+  const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
+  const baseHost = isLocal ? `http://${host}` : 'https://vital-voyager-github.webflow.io'
   const basePath = '/app'
 
   // 2. If user is authenticated, redirect them to the secure dashboard
   if (user) {
-    if (forwardedHost) {
-      redirect(`${forwardedProto}://${forwardedHost}${basePath}/dashboard`)
-    } else {
-      redirect('/dashboard')
-    }
+    redirect(`${baseHost}${basePath}/dashboard`)
   } else {
     // 3. Otherwise, redirect to login
-    if (forwardedHost) {
-      redirect(`${forwardedProto}://${forwardedHost}${basePath}/login`)
-    } else {
-      redirect('/login')
-    }
+    redirect(`${baseHost}${basePath}/login`)
   }
 }

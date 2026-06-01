@@ -99,10 +99,8 @@ export async function signup(formData: FormData) {
 
       const headersList = await headers()
       const host = headersList.get('host') || 'localhost:3000'
-      const forwardedHost = headersList.get('x-forwarded-host')
-      const forwardedProto = headersList.get('x-forwarded-proto') || 'https'
-      const protocol = host.includes('localhost') ? 'http' : 'https'
-      const baseHost = forwardedHost ? `${forwardedProto}://${forwardedHost}` : `${protocol}://${host}`
+      const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
+      const baseHost = isLocal ? `http://${host}` : 'https://vital-voyager-github.webflow.io'
       const basePath = '/app'
 
       const session = await stripe.checkout.sessions.create({
@@ -129,27 +127,22 @@ export async function signup(formData: FormData) {
     } catch (checkoutErr) {
       console.error('[Signup Action] Stripe Checkout initialization failed:', checkoutErr)
       const headersList = await headers()
-      const forwardedHost = headersList.get('x-forwarded-host')
-      const forwardedProto = headersList.get('x-forwarded-proto') || 'https'
+      const host = headersList.get('host') || 'localhost:3000'
+      const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
+      const baseHost = isLocal ? `http://${host}` : 'https://vital-voyager-github.webflow.io'
       const basePath = '/app'
-      redirectUrl = forwardedHost 
-        ? `${forwardedProto}://${forwardedHost}${basePath}/dashboard?stripe_error=true`
-        : '/dashboard?stripe_error=true'
+      redirectUrl = `${baseHost}${basePath}/dashboard?stripe_error=true`
     }
   }
 
   if (redirectUrl) {
     redirect(redirectUrl)
-  } else {
     const headersList = await headers()
-    const forwardedHost = headersList.get('x-forwarded-host')
-    const forwardedProto = headersList.get('x-forwarded-proto') || 'https'
+    const host = headersList.get('host') || 'localhost:3000'
+    const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
+    const baseHost = isLocal ? `http://${host}` : 'https://vital-voyager-github.webflow.io'
     const basePath = '/app'
-    if (forwardedHost) {
-      redirect(`${forwardedProto}://${forwardedHost}${basePath}/dashboard`)
-    } else {
-      redirect('/dashboard')
-    }
+    redirect(`${baseHost}${basePath}/dashboard`)
   }
 }
 
@@ -200,14 +193,11 @@ export async function login(formData: FormData) {
   }
 
   const headersList = await headers()
-  const forwardedHost = headersList.get('x-forwarded-host')
-  const forwardedProto = headersList.get('x-forwarded-proto') || 'https'
+  const host = headersList.get('host') || 'localhost:3000'
+  const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
+  const baseHost = isLocal ? `http://${host}` : 'https://vital-voyager-github.webflow.io'
   const basePath = '/app'
-  if (forwardedHost) {
-    redirect(`${forwardedProto}://${forwardedHost}${basePath}/dashboard`)
-  } else {
-    redirect('/dashboard')
-  }
+  redirect(`${baseHost}${basePath}/dashboard`)
 }
 
 /**
@@ -218,14 +208,11 @@ export async function signout() {
   await supabase.auth.signOut()
   
   const headersList = await headers()
-  const forwardedHost = headersList.get('x-forwarded-host')
-  const forwardedProto = headersList.get('x-forwarded-proto') || 'https'
+  const host = headersList.get('host') || 'localhost:3000'
+  const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
+  const baseHost = isLocal ? `http://${host}` : 'https://vital-voyager-github.webflow.io'
   const basePath = '/app'
-  if (forwardedHost) {
-    redirect(`${forwardedProto}://${forwardedHost}${basePath}/login`)
-  } else {
-    redirect('/login')
-  }
+  redirect(`${baseHost}${basePath}/login`)
 }
 
 /**

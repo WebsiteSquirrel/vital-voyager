@@ -58,12 +58,10 @@ export async function updateSession(request: NextRequest) {
   // redirect them instantly to the secure dashboard.
   if (user && (path === '/login' || path === '/signup')) {
     const basePath = request.nextUrl.basePath || ''
-    const forwardedHost = request.headers.get('x-forwarded-host')
-    const forwardedProto = request.headers.get('x-forwarded-proto') || 'https'
-    if (forwardedHost) {
-      return NextResponse.redirect(`${forwardedProto}://${forwardedHost}${basePath}/dashboard`)
-    }
-    return NextResponse.redirect(new URL(`${basePath}/dashboard`, request.url))
+    const host = request.headers.get('host') || ''
+    const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
+    const baseHost = isLocal ? `http://${host}` : 'https://vital-voyager-github.webflow.io'
+    return NextResponse.redirect(`${baseHost}${basePath}/dashboard`)
   }
 
   return supabaseResponse

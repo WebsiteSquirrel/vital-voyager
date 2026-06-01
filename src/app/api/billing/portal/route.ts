@@ -87,9 +87,9 @@ export async function POST(request: NextRequest) {
     }
 
     // 3. Define relative origin for redirects
-    const forwardedHost = request.headers.get('x-forwarded-host')
-    const forwardedProto = request.headers.get('x-forwarded-proto') || 'https'
-    const origin = forwardedHost ? `${forwardedProto}://${forwardedHost}` : request.nextUrl.origin
+    const host = request.headers.get('host') || ''
+    const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
+    const origin = isLocal ? `http://${host}` : 'https://vital-voyager-github.webflow.io'
 
     // 4. Create secure Stripe billing portal session
     const session = await stripe.billingPortal.sessions.create({
