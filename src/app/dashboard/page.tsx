@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
+import { headers } from 'next/headers'
 import { DEVLINK_SCOPE_CLASS } from '@/webflow/devlinkScope'
 import { Navbar } from '@/webflow/Navbar'
 import { Footer } from '@/webflow/Footer'
@@ -21,7 +22,15 @@ export default async function DashboardPage({
 
   // 2. Security Gating: If not logged in, redirect to login page immediately
   if (!user) {
-    redirect('/login')
+    const headersList = await headers()
+    const forwardedHost = headersList.get('x-forwarded-host')
+    const forwardedProto = headersList.get('x-forwarded-proto') || 'https'
+    const basePath = '/app'
+    if (forwardedHost) {
+      redirect(`${forwardedProto}://${forwardedHost}${basePath}/login`)
+    } else {
+      redirect('/login')
+    }
   }
 
   // 3. Query the custom traveler profile from database with high-resilience fallback

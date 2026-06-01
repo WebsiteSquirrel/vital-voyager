@@ -99,8 +99,11 @@ export async function signup(formData: FormData) {
 
       const headersList = await headers()
       const host = headersList.get('host') || 'localhost:3000'
+      const forwardedHost = headersList.get('x-forwarded-host')
+      const forwardedProto = headersList.get('x-forwarded-proto') || 'https'
       const protocol = host.includes('localhost') ? 'http' : 'https'
-      const origin = `${protocol}://${host}`
+      const baseHost = forwardedHost ? `${forwardedProto}://${forwardedHost}` : `${protocol}://${host}`
+      const basePath = '/app'
 
       const session = await stripe.checkout.sessions.create({
         customer: stripeCustomerId,
@@ -112,8 +115,8 @@ export async function signup(formData: FormData) {
           },
         ],
         mode: 'subscription',
-        success_url: `${origin}/app/dashboard?tab=billing&checkout_success=true&session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${origin}/app/dashboard?tab=billing&checkout_cancel=true`,
+        success_url: `${baseHost}${basePath}/dashboard?tab=billing&checkout_success=true&session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${baseHost}${basePath}/dashboard?tab=billing&checkout_cancel=true`,
         metadata: {
           userId: data.user?.id || '',
           tier: subscriptionOption
@@ -125,14 +128,28 @@ export async function signup(formData: FormData) {
       }
     } catch (checkoutErr) {
       console.error('[Signup Action] Stripe Checkout initialization failed:', checkoutErr)
-      redirectUrl = '/dashboard?stripe_error=true'
+      const headersList = await headers()
+      const forwardedHost = headersList.get('x-forwarded-host')
+      const forwardedProto = headersList.get('x-forwarded-proto') || 'https'
+      const basePath = '/app'
+      redirectUrl = forwardedHost 
+        ? `${forwardedProto}://${forwardedHost}${basePath}/dashboard?stripe_error=true`
+        : '/dashboard?stripe_error=true'
     }
   }
 
   if (redirectUrl) {
     redirect(redirectUrl)
   } else {
-    redirect('/dashboard')
+    const headersList = await headers()
+    const forwardedHost = headersList.get('x-forwarded-host')
+    const forwardedProto = headersList.get('x-forwarded-proto') || 'https'
+    const basePath = '/app'
+    if (forwardedHost) {
+      redirect(`${forwardedProto}://${forwardedHost}${basePath}/dashboard`)
+    } else {
+      redirect('/dashboard')
+    }
   }
 }
 
@@ -182,7 +199,15 @@ export async function login(formData: FormData) {
     return { error: error.message }
   }
 
-  redirect('/dashboard')
+  const headersList = await headers()
+  const forwardedHost = headersList.get('x-forwarded-host')
+  const forwardedProto = headersList.get('x-forwarded-proto') || 'https'
+  const basePath = '/app'
+  if (forwardedHost) {
+    redirect(`${forwardedProto}://${forwardedHost}${basePath}/dashboard`)
+  } else {
+    redirect('/dashboard')
+  }
 }
 
 /**
@@ -191,7 +216,16 @@ export async function login(formData: FormData) {
 export async function signout() {
   const supabase = await createClient()
   await supabase.auth.signOut()
-  redirect('/login')
+  
+  const headersList = await headers()
+  const forwardedHost = headersList.get('x-forwarded-host')
+  const forwardedProto = headersList.get('x-forwarded-proto') || 'https'
+  const basePath = '/app'
+  if (forwardedHost) {
+    redirect(`${forwardedProto}://${forwardedHost}${basePath}/login`)
+  } else {
+    redirect('/login')
+  }
 }
 
 /**

@@ -87,7 +87,9 @@ export async function POST(request: NextRequest) {
     }
 
     // 3. Define relative origin for redirects
-    const origin = request.nextUrl.origin
+    const forwardedHost = request.headers.get('x-forwarded-host')
+    const forwardedProto = request.headers.get('x-forwarded-proto') || 'https'
+    const origin = forwardedHost ? `${forwardedProto}://${forwardedHost}` : request.nextUrl.origin
 
     // 4. Create secure Stripe billing portal session
     const session = await stripe.billingPortal.sessions.create({

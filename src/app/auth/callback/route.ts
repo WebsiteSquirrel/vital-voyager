@@ -358,5 +358,8 @@ export async function GET(request: Request) {
   }
 
   // Redirect to an error page if verification fails
-  return NextResponse.redirect(`${origin}/app/auth/auth-code-error`)
+  const forwardedHost = request.headers.get('x-forwarded-host')
+  const forwardedProto = request.headers.get('x-forwarded-proto') || 'https'
+  const baseHost = forwardedHost ? `${forwardedProto}://${forwardedHost}` : origin
+  return NextResponse.redirect(`${baseHost}/app/auth/auth-code-error`)
 }

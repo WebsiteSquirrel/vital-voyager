@@ -99,7 +99,9 @@ export async function POST(request: NextRequest) {
     }
 
     // 6. Define relative origin for domain-agnostic redirects
-    const origin = request.nextUrl.origin
+    const forwardedHost = request.headers.get('x-forwarded-host')
+    const forwardedProto = request.headers.get('x-forwarded-proto') || 'https'
+    const origin = forwardedHost ? `${forwardedProto}://${forwardedHost}` : request.nextUrl.origin
 
     // 7. Create secure Stripe checkout session
     const session = await stripe.checkout.sessions.create({
