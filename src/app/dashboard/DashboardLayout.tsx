@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
-import { signout } from '../auth/actions'
+import { signout, resendVerificationEmail } from '../auth/actions'
 import { ProfileEditForm } from './ProfileEditForm'
 
 interface DashboardLayoutProps {
@@ -11,6 +11,7 @@ interface DashboardLayoutProps {
   profile: any
   defaultTab?: 'profile' | 'billing'
   autoCheckoutTier?: string | null
+  isEmailVerified: boolean
 }
 
 export function DashboardLayout({
@@ -20,7 +21,28 @@ export function DashboardLayout({
   profile,
   defaultTab = 'profile',
   autoCheckoutTier = null,
+  isEmailVerified,
 }: DashboardLayoutProps) {
+  const [resendStatus, setResendStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
+  const [resendMessage, setResendMessage] = useState<string | null>(null)
+
+  const handleResendVerification = async () => {
+    setResendStatus('loading')
+    setResendMessage(null)
+    try {
+      const result = await resendVerificationEmail(email)
+      if (result.success) {
+        setResendStatus('success')
+        setResendMessage('Verification link has been successfully resent to your coordinates.')
+      } else {
+        setResendStatus('error')
+        setResendMessage(result.error || 'Failed to resend verification email.')
+      }
+    } catch (err: any) {
+      setResendStatus('error')
+      setResendMessage('Failed to connect to authentication server.')
+    }
+  }
   const [activeTab, setActiveTab] = useState<'profile' | 'billing'>(
     defaultTab === 'billing' ? 'billing' : 'profile'
   )
@@ -116,6 +138,80 @@ export function DashboardLayout({
 
       {/* 2. Right Interactive Content Panel */}
       <main className="dashboard-content-panel">
+
+        {/* Email Verification Warning Banner */}
+        {!isEmailVerified && (
+          <div 
+            style={{
+              backgroundColor: 'rgba(201, 168, 76, 0.05)',
+              border: '1px solid rgba(201, 168, 76, 0.25)',
+              padding: '20px',
+              borderRadius: '4px',
+              marginBottom: '32px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '12px',
+              fontFamily: 'Jost, Arial, sans-serif',
+              position: 'relative',
+              overflow: 'hidden',
+              transition: 'all 0.3s ease'
+            }}
+          >
+            {/* Ambient Gold Left Accent Border */}
+            <div style={{
+              position: 'absolute',
+              left: 0,
+              top: 0,
+              bottom: 0,
+              width: '4px',
+              backgroundColor: '#c9a84c'
+            }} />
+            
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <span style={{ fontSize: '20px', color: '#c9a84c' }}>🛡️</span>
+              <h4 style={{ color: '#ffffff', margin: 0, fontSize: '15px', fontWeight: 500, letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+                Unverified Traveler Account
+              </h4>
+            </div>
+
+            <p style={{ color: 'rgba(255, 255, 255, 0.7)', fontSize: '13px', margin: 0, lineHeight: '1.6', fontWeight: 300 }}>
+              Your email coordinates have not been verified yet. Verify your email to ensure complete security of your destination dossiers and secure medical records. You can continue using your dashboard and purchasing membership plans.
+            </p>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px', marginTop: '4px' }}>
+              <button
+                type="button"
+                disabled={resendStatus === 'loading' || resendStatus === 'success'}
+                onClick={handleResendVerification}
+                style={{
+                  backgroundColor: resendStatus === 'success' ? 'rgba(76, 201, 140, 0.1)' : 'transparent',
+                  color: resendStatus === 'success' ? '#4cc98c' : '#c9a84c',
+                  border: `1px solid ${resendStatus === 'success' ? '#4cc98c' : '#c9a84c'}`,
+                  fontSize: '11px',
+                  letterSpacing: '0.12em',
+                  textTransform: 'uppercase',
+                  padding: '8px 16px',
+                  cursor: (resendStatus === 'loading' || resendStatus === 'success') ? 'default' : 'pointer',
+                  fontFamily: 'Jost, Arial, sans-serif',
+                  fontWeight: 600,
+                  transition: 'all 0.3s ease'
+                }}
+              >
+                {resendStatus === 'loading' ? '⏳ Sending Coordinates...' : resendStatus === 'success' ? '✓ Link Resent' : '✉️ Resend Verification Link'}
+              </button>
+
+              {resendMessage && (
+                <span style={{
+                  fontSize: '12px',
+                  color: resendStatus === 'success' ? '#4cc98c' : '#ff4d4d',
+                  fontWeight: 300
+                }}>
+                  {resendStatus === 'success' ? '✓ ' : '⚠️ '} {resendMessage}
+                </span>
+              )}
+            </div>
+          </div>
+        )}
         
         {/* Active Content: PROFILE */}
         {activeTab === 'profile' && (

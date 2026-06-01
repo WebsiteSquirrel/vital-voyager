@@ -43,7 +43,30 @@ export async function signup(formData: FormData) {
     return { error: error.message }
   }
 
-  redirect('/signup/verify')
+  redirect('/dashboard')
+}
+
+/**
+ * Resends the verification email to the user
+ */
+export async function resendVerificationEmail(email: string) {
+  const supabase = await createClient()
+  const siteUrl = 'https://vital-voyager-github.webflow.io'
+
+  const { error } = await supabase.auth.resend({
+    type: 'signup',
+    email,
+    options: {
+      emailRedirectTo: `${siteUrl}/app/auth/callback`,
+    },
+  })
+
+  if (error) {
+    console.error('Resend verification error:', error.message)
+    return { error: error.message }
+  }
+
+  return { success: true }
 }
 
 /**

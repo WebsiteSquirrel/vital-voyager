@@ -41,26 +41,43 @@ export async function POST(request: NextRequest) {
       }, { status: 400 })
     }
 
-    let stripeCustomerId = profile.stripe_customer_id
+    let stripeCustomerId = profile.stripe_customer_id || user.user_metadata?.stripe_customer_id
 
     // Self-Healing Trigger: If traveler is a paid member but lacks a Stripe Customer ID,
     // register them in Stripe on the fly, update Supabase, and proceed.
     if (!stripeCustomerId) {
       try {
-        const customer = await stripe.customers.create({
+        // Search Stripe first to avoid creating duplicate customer accounts
+        const existingCustomers = await stripe.customers.list({
           email: user.email || '',
-          name: profile.full_name || user.user_metadata?.full_name || 'Valued Traveler',
-          metadata: {
-            userId: user.id
-          }
+          limit: 1,
         })
-        stripeCustomerId = customer.id
+
+        if (existingCustomers.data.length > 0) {
+          stripeCustomerId = existingCustomers.data[0].id
+          console.log(`[Portal API] Found existing Stripe Customer for ${user.id}: ${stripeCustomerId}`)
+        } else {
+          const customer = await stripe.customers.create({
+            email: user.email || '',
+            name: profile.full_name || user.user_metadata?.full_name || 'Valued Traveler',
+            metadata: {
+              userId: user.id
+            }
+          })
+          stripeCustomerId = customer.id
+          console.log(`[Portal API] Registered new Stripe Customer for ${user.id}: ${stripeCustomerId}`)
+        }
 
         // Update profile in database in background
         await supabase
           .from('profiles')
           .update({ stripe_customer_id: stripeCustomerId })
           .eq('id', user.id)
+
+        // Resilient Fallback: Sync Stripe Customer ID directly into user's auth metadata so it is loaded instantly on session
+        await supabase.auth.updateUser({
+          data: { stripe_customer_id: stripeCustomerId }
+        })
       } catch (custErr: any) {
         console.error('Failed to self-heal customer registration:', custErr)
         return NextResponse.json({ 

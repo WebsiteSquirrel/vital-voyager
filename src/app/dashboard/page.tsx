@@ -97,7 +97,7 @@ export default async function DashboardPage({
   // 7. Auto Stripe Customer Registration (Self-Healing / No Payment Checkout Required)
   // If this is a free Explorer account, or any account lacking a Stripe Customer ID,
   // register them in Stripe right now to set up billing coordinates immediately.
-  let stripeCustomerId = profile?.stripe_customer_id
+  let stripeCustomerId = profile?.stripe_customer_id || user.user_metadata?.stripe_customer_id
   if (!stripeCustomerId) {
     try {
       const stripeSecretKey = process.env.STRIPE_SECRET_KEY
@@ -107,14 +107,27 @@ export default async function DashboardPage({
           apiVersion: '2023-10-16' as any,
           httpClient: Stripe.createFetchHttpClient(),
         })
-        const customer = await stripe.customers.create({
+
+        // Check if customer already exists in Stripe with this email to prevent duplication
+        const existingCustomers = await stripe.customers.list({
           email: user.email || '',
-          name: fullName,
-          metadata: {
-            userId: user.id
-          }
+          limit: 1,
         })
-        stripeCustomerId = customer.id
+
+        if (existingCustomers.data.length > 0) {
+          stripeCustomerId = existingCustomers.data[0].id
+          console.log(`[Auto-Register] Found existing Stripe Customer for ${user.id}: ${stripeCustomerId}`)
+        } else {
+          const customer = await stripe.customers.create({
+            email: user.email || '',
+            name: fullName,
+            metadata: {
+              userId: user.id
+            }
+          })
+          stripeCustomerId = customer.id
+          console.log(`[Auto-Register] Registered new Stripe Customer for ${user.id}: ${stripeCustomerId}`)
+        }
         
         await supabase
           .from('profiles')
@@ -124,7 +137,11 @@ export default async function DashboardPage({
         if (profile) {
           profile.stripe_customer_id = stripeCustomerId
         }
-        console.log(`[Auto-Register] Registered Stripe Customer for ${user.id}: ${stripeCustomerId}`)
+
+        // Resilient Fallback: Sync Stripe Customer ID directly into user's auth metadata so it is loaded instantly on session
+        await supabase.auth.updateUser({
+          data: { stripe_customer_id: stripeCustomerId }
+        })
       }
     } catch (err) {
       console.error('[Auto-Register] Failed to create Stripe Customer on dashboard render:', err)
@@ -142,6 +159,12 @@ export default async function DashboardPage({
     }
   }
 
+  // 9. Determine signup-intended auto checkout redirection tier (Voyager or Elite)
+  const intendedTier = profile?.intended_tier || user.user_metadata?.intended_tier
+  const autoCheckoutTier = (intendedTier === 'voyager' || intendedTier === 'elite') ? intendedTier : null
+
+  const isEmailVerified = !!user?.email_confirmed_at
+
   return (
     <div className={`${DEVLINK_SCOPE_CLASS} dashboard-wrapper`}>
       
@@ -156,7 +179,8 @@ export default async function DashboardPage({
           tier={tier}
           profile={profile}
           defaultTab={defaultTab}
-          autoCheckoutTier={null} // No surprise auto-redirects on load!
+          autoCheckoutTier={autoCheckoutTier}
+          isEmailVerified={isEmailVerified}
         />
       </main>
 
