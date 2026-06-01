@@ -182,7 +182,31 @@ export function DashboardLayout({
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               
               {/* Explorer Card */}
-              <div style={{ border: `1px solid ${tier === 'explorer' ? '#c9a84c' : 'rgba(255, 255, 255, 0.08)'}`, backgroundColor: tier === 'explorer' ? 'rgba(201, 168, 76, 0.03)' : 'transparent', padding: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div 
+                onClick={() => tier !== 'explorer' && handleBillingAction('portal')}
+                style={{ 
+                  border: `1px solid ${tier === 'explorer' ? '#c9a84c' : 'rgba(255, 255, 255, 0.08)'}`, 
+                  backgroundColor: tier === 'explorer' ? 'rgba(201, 168, 76, 0.03)' : 'transparent', 
+                  padding: '24px', 
+                  display: 'flex', 
+                  justifyContent: 'space-between', 
+                  alignItems: 'center',
+                  cursor: tier !== 'explorer' ? 'pointer' : 'default',
+                  transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
+                }}
+                onMouseEnter={(e) => {
+                  if (tier !== 'explorer') {
+                    e.currentTarget.style.borderColor = 'rgba(201, 168, 76, 0.4)';
+                    e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.01)';
+                  }
+                }}
+                onMouseLeave={(e) => {
+                  if (tier !== 'explorer') {
+                    e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.08)';
+                    e.currentTarget.style.backgroundColor = 'transparent';
+                  }
+                }}
+              >
                 <div>
                   <h4 style={{ margin: 0, color: '#ffffff', fontSize: '16px', fontWeight: 400 }}>Explorer Plan</h4>
                   <span style={{ fontSize: '12px', color: 'rgba(255, 255, 255, 0.5)', display: 'block', marginTop: '4px' }}>Free Account Preview</span>
@@ -190,13 +214,40 @@ export function DashboardLayout({
                 <div style={{ textAlign: 'right' }}>
                   <span style={{ fontSize: '16px', color: '#ffffff', fontWeight: 500, display: 'block' }}>$0</span>
                   <span style={{ fontSize: '10px', color: tier === 'explorer' ? '#c9a84c' : 'rgba(255, 255, 255, 0.4)', letterSpacing: '0.1em', textTransform: 'uppercase', display: 'block', marginTop: '4px', fontWeight: 500 }}>
-                    {tier === 'explorer' ? '✓ ACTIVE PLAN' : 'FREE TIER'}
+                    {tier === 'explorer' ? '✓ ACTIVE PLAN' : 'DOWNGRADE PLAN'}
                   </span>
                 </div>
               </div>
 
               {/* Voyager Card */}
-              <div style={{ border: `1px solid ${tier === 'voyager' ? '#c9a84c' : 'rgba(255, 255, 255, 0.08)'}`, backgroundColor: tier === 'voyager' ? 'rgba(201, 168, 76, 0.03)' : 'transparent', padding: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div 
+                onClick={() => {
+                  if (tier === 'explorer') handleBillingAction('voyager');
+                  else if (tier === 'elite') handleBillingAction('portal');
+                }}
+                style={{ 
+                  border: `1px solid ${tier === 'voyager' ? '#c9a84c' : 'rgba(255, 255, 255, 0.08)'}`, 
+                  backgroundColor: tier === 'voyager' ? 'rgba(201, 168, 76, 0.03)' : 'transparent', 
+                  padding: '24px', 
+                  display: 'flex', 
+                  justifyContent: 'space-between', 
+                  alignItems: 'center',
+                  cursor: tier !== 'voyager' ? 'pointer' : 'default',
+                  transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
+                }}
+                onMouseEnter={(e) => {
+                  if (tier !== 'voyager') {
+                    e.currentTarget.style.borderColor = 'rgba(201, 168, 76, 0.4)';
+                    e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.01)';
+                  }
+                }}
+                onMouseLeave={(e) => {
+                  if (tier !== 'voyager') {
+                    e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.08)';
+                    e.currentTarget.style.backgroundColor = 'transparent';
+                  }
+                }}
+              >
                 <div>
                   <h4 style={{ margin: 0, color: '#ffffff', fontSize: '16px', fontWeight: 400 }}>Voyager Plan</h4>
                   <span style={{ fontSize: '12px', color: 'rgba(255, 255, 255, 0.5)', display: 'block', marginTop: '4px' }}>Full standard dossier archives, maps, & checklists</span>
@@ -208,33 +259,39 @@ export function DashboardLayout({
                       ✓ ACTIVE PLAN
                     </span>
                   ) : (
-                    <button 
-                      type="button"
-                      disabled={billingLoading}
-                      onClick={() => handleBillingAction('voyager')}
-                      style={{ 
-                        background: 'none',
-                        border: 'none',
-                        color: '#c9a84c', 
-                        fontSize: '10px', 
-                        letterSpacing: '0.1em', 
-                        textTransform: 'uppercase', 
-                        marginTop: '4px', 
-                        cursor: 'pointer',
-                        textDecoration: 'underline',
-                        fontWeight: 600,
-                        padding: 0,
-                        fontFamily: 'Jost, Arial, sans-serif'
-                      }}
-                    >
-                      UPGRADE NOW ➔
-                    </button>
+                    <span style={{ fontSize: '10px', color: '#c9a84c', letterSpacing: '0.1em', textTransform: 'uppercase', display: 'block', marginTop: '4px', fontWeight: 600 }}>
+                      {tier === 'explorer' ? 'UPGRADE PLAN ➔' : 'DOWNGRADE PLAN'}
+                    </span>
                   )}
                 </div>
               </div>
 
               {/* Elite Card */}
-              <div style={{ border: `1px solid ${tier === 'elite' ? '#c9a84c' : 'rgba(255, 255, 255, 0.08)'}`, backgroundColor: tier === 'elite' ? 'rgba(201, 168, 76, 0.03)' : 'transparent', padding: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div 
+                onClick={() => tier !== 'elite' && handleBillingAction('elite')}
+                style={{ 
+                  border: `1px solid ${tier === 'elite' ? '#c9a84c' : 'rgba(255, 255, 255, 0.08)'}`, 
+                  backgroundColor: tier === 'elite' ? 'rgba(201, 168, 76, 0.03)' : 'transparent', 
+                  padding: '24px', 
+                  display: 'flex', 
+                  justifyContent: 'space-between', 
+                  alignItems: 'center',
+                  cursor: tier !== 'elite' ? 'pointer' : 'default',
+                  transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
+                }}
+                onMouseEnter={(e) => {
+                  if (tier !== 'elite') {
+                    e.currentTarget.style.borderColor = 'rgba(201, 168, 76, 0.4)';
+                    e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.01)';
+                  }
+                }}
+                onMouseLeave={(e) => {
+                  if (tier !== 'elite') {
+                    e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.08)';
+                    e.currentTarget.style.backgroundColor = 'transparent';
+                  }
+                }}
+              >
                 <div>
                   <h4 style={{ margin: 0, color: '#ffffff', fontSize: '16px', fontWeight: 400 }}>👑 Elite VIP Plan</h4>
                   <span style={{ fontSize: '12px', color: 'rgba(255, 255, 255, 0.5)', display: 'block', marginTop: '4px' }}>Voyager access plus VIP medical debriefs and store discounts</span>
@@ -246,27 +303,9 @@ export function DashboardLayout({
                       ✓ ACTIVE PLAN
                     </span>
                   ) : (
-                    <button 
-                      type="button"
-                      disabled={billingLoading}
-                      onClick={() => handleBillingAction('elite')}
-                      style={{ 
-                        background: 'none',
-                        border: 'none',
-                        color: '#c9a84c', 
-                        fontSize: '10px', 
-                        letterSpacing: '0.1em', 
-                        textTransform: 'uppercase', 
-                        marginTop: '4px', 
-                        cursor: 'pointer',
-                        textDecoration: 'underline',
-                        fontWeight: 600,
-                        padding: 0,
-                        fontFamily: 'Jost, Arial, sans-serif'
-                      }}
-                    >
-                      UPGRADE NOW ➔
-                    </button>
+                    <span style={{ fontSize: '10px', color: '#c9a84c', letterSpacing: '0.1em', textTransform: 'uppercase', display: 'block', marginTop: '4px', fontWeight: 600 }}>
+                      UPGRADE PLAN ➔
+                    </span>
                   )}
                 </div>
               </div>
