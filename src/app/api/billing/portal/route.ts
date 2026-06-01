@@ -34,10 +34,38 @@ export async function POST(request: NextRequest) {
       .eq('id', user.id)
       .single()
 
-    if (error || !profile || !profile.stripe_customer_id) {
+    if (error || !profile) {
       return NextResponse.json({ 
-        error: 'No active billing record found! You must subscribe to a premium plan to manage billing settings.' 
+        error: 'No traveler profile record found. Please verify Supabase connections.' 
       }, { status: 400 })
+    }
+
+    let stripeCustomerId = profile.stripe_customer_id
+
+    // Self-Healing Trigger: If traveler is a paid member but lacks a Stripe Customer ID,
+    // register them in Stripe on the fly, update Supabase, and proceed.
+    if (!stripeCustomerId) {
+      try {
+        const customer = await stripe.customers.create({
+          email: user.email || '',
+          name: profile.full_name || user.user_metadata?.full_name || 'Valued Traveler',
+          metadata: {
+            userId: user.id
+          }
+        })
+        stripeCustomerId = customer.id
+
+        // Update profile in database in background
+        await supabase
+          .from('profiles')
+          .update({ stripe_customer_id: stripeCustomerId })
+          .eq('id', user.id)
+      } catch (custErr: any) {
+        console.error('Failed to self-heal customer registration:', custErr)
+        return NextResponse.json({ 
+          error: 'Billing Portal Initialization Failed: ' + custErr.message 
+        }, { status: 500 })
+      }
     }
 
     // 3. Define relative origin for redirects
@@ -45,7 +73,7 @@ export async function POST(request: NextRequest) {
 
     // 4. Create secure Stripe billing portal session
     const session = await stripe.billingPortal.sessions.create({
-      customer: profile.stripe_customer_id,
+      customer: stripeCustomerId,
       return_url: `${origin}/app/dashboard?tab=billing`
     })
 

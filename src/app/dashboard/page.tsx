@@ -43,10 +43,23 @@ export default async function DashboardPage({
   const email = profile?.email || user.email
   const tier = (profile?.subscription_tier || user.user_metadata?.subscription_tier || 'explorer').toLowerCase()
 
-  // 5. Parse and resolve active tab
+  // 5. Parse and resolve active tab and automatic checkout triggers
   const resolvedSearchParams = await searchParams
   const tabParam = resolvedSearchParams?.tab
-  const defaultTab = tabParam === 'billing' ? 'billing' : 'profile'
+  const checkoutCancel = resolvedSearchParams?.checkout_cancel === 'true'
+  const checkoutSuccess = resolvedSearchParams?.checkout_success === 'true'
+  
+  let defaultTab: 'profile' | 'billing' = tabParam === 'billing' ? 'billing' : 'profile'
+  let autoCheckoutTier: string | null = null
+
+  const intendedTier = (user.user_metadata?.intended_tier || 'explorer').toLowerCase()
+  
+  // If user signed up intending to buy a paid plan, is still on free explorer tier in database,
+  // and did not just cancel or complete the checkout flow, trigger auto-checkout redirect.
+  if (intendedTier !== 'explorer' && tier === 'explorer' && !checkoutCancel && !checkoutSuccess) {
+    defaultTab = 'billing'
+    autoCheckoutTier = intendedTier
+  }
 
   return (
     <div className={`${DEVLINK_SCOPE_CLASS} dashboard-wrapper`}>
@@ -62,6 +75,7 @@ export default async function DashboardPage({
           tier={tier}
           profile={profile}
           defaultTab={defaultTab}
+          autoCheckoutTier={autoCheckoutTier}
         />
       </main>
 

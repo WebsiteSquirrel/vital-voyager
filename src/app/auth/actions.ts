@@ -32,7 +32,8 @@ export async function signup(formData: FormData) {
       emailRedirectTo: `${siteUrl}/app/auth/callback`,
       data: {
         full_name: fullName || '',
-        subscription_tier: subscriptionOption || 'explorer',
+        subscription_tier: 'explorer', // All registered accounts start on Free (Explorer) until checkout succeeds
+        intended_tier: subscriptionOption || 'explorer', // Save their initial purchase intent
       }
     },
   })

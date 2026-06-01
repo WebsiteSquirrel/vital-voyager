@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { signout } from '../auth/actions'
 import { ProfileEditForm } from './ProfileEditForm'
 
@@ -10,6 +10,7 @@ interface DashboardLayoutProps {
   tier: string
   profile: any
   defaultTab?: 'profile' | 'billing'
+  autoCheckoutTier?: string | null
 }
 
 export function DashboardLayout({
@@ -18,6 +19,7 @@ export function DashboardLayout({
   tier,
   profile,
   defaultTab = 'profile',
+  autoCheckoutTier = null,
 }: DashboardLayoutProps) {
   const [activeTab, setActiveTab] = useState<'profile' | 'billing'>(
     defaultTab === 'billing' ? 'billing' : 'profile'
@@ -47,6 +49,16 @@ export function DashboardLayout({
       setBillingLoading(false)
     }
   }
+
+  // Automatically trigger billing actions (Stripe Checkout redirect) on registration callback
+  useEffect(() => {
+    if (autoCheckoutTier && (autoCheckoutTier === 'voyager' || autoCheckoutTier === 'elite')) {
+      const timer = setTimeout(() => {
+        handleBillingAction(autoCheckoutTier as 'voyager' | 'elite')
+      }, 500)
+      return () => clearTimeout(timer)
+    }
+  }, [autoCheckoutTier])
 
   const badgeTitle = tier === 'elite' ? '👑 ELITE VIP' : tier === 'voyager' ? '⛵ VOYAGER' : '🛡️ EXPLORER'
   const avatarEmoji = tier === 'elite' ? '👑' : tier === 'voyager' ? '⛵' : '🛡️'
