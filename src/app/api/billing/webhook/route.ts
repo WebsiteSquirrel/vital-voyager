@@ -122,11 +122,12 @@ export async function POST(request: NextRequest) {
           resolvedTier = 'voyager'
         }
 
-        // Handle negative subscription states (past due, unpaid, canceled)
+        // Handle negative subscription states (past due, unpaid, canceled, or scheduled for cancellation)
         if (
           subscription.status === 'canceled' || 
           subscription.status === 'unpaid' || 
-          subscription.status === 'incomplete_expired'
+          subscription.status === 'incomplete_expired' ||
+          subscription.cancel_at_period_end === true
         ) {
           resolvedTier = 'explorer'
         }

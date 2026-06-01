@@ -203,6 +203,30 @@ Here is the complete guide to every file in the authentication and page routing 
 
 ---
 
+### 12. Stripe Subscription Real-Time Sync System
+* **📁 File Location:** [src/lib/stripe-sync.ts](file:///Users/muhammadtoqeeriqbal/vital-voyager-app/vital-voyager/src/lib/stripe-sync.ts)
+* **💡 What it does:** This utility function checks the status of the traveler's active subscriptions directly in Stripe. If the subscription is deleted, unpaid, canceled, or scheduled for cancellation (`cancel_at_period_end === true`), it automatically downgrades the traveler's database tier back to `'explorer'` and resets their subscription ID.
+* **⚙️ How the code works:**
+  - Queries `stripe.subscriptions.retrieve()` using the user's stored subscription ID.
+  - Detects negative subscription statuses and scheduled cancellations, immediately updating the `profiles` table to downgrade the user.
+* **🔧 How to modify it:** If you add more paid features or intermediate tiers (like a team plan), expand this utility to check and resolve the tier name accordingly based on price IDs.
+
+---
+
+## 💳 Stripe Subscription Real-Time Sync & Self-Healing Engine
+
+To ensure maximum reliability and real-time response when a traveler cancels or modifies their Stripe subscription, we implement a **dual-layer sync architecture**:
+
+1. **Webhook Synchronization (Active Protection):**
+   - The Stripe Webhook (`src/app/api/billing/webhook/route.ts`) handles the `customer.subscription.updated` and `customer.subscription.deleted` events.
+   - It intercepts when `cancel_at_period_end === true` (a scheduled cancellation) or if the status becomes inactive, instantly updating the database to `'explorer'`.
+
+2. **Self-Healing Sync on Page Load (Passive Protection / Fail-Safe):**
+   - Whenever a traveler loads their server-rendered **Dashboard** or clicks through a gated Webflow page that hits the **Auth Session API** (`/app/api/auth/session`), the application runs the `syncSubscriptionWithStripe()` helper.
+   - This checks Stripe directly. If webhooks were delayed or dropped in transit (extremely common in development), this instantly self-heals the user's local database record and restricts access.
+
+---
+
 ## 🛠️ Vibe Coding Cheat-Sheet: How to add new fields (e.g. "Phone Number")
 
 If you are expanding this app with an AI assistant, use this quick cheat sheet to add a new registration field in 3 easy steps:

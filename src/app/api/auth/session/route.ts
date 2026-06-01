@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { syncSubscriptionWithStripe } from '@/lib/stripe-sync'
 
 export const dynamic = 'force-dynamic'
 
@@ -38,7 +39,12 @@ export async function GET(request: NextRequest) {
     // 3. Resolve user details and tier
     const fullName = profile?.full_name || user.user_metadata?.full_name || 'Valued Traveler'
     const email = profile?.email || user.email || ''
-    const tier = (profile?.subscription_tier || user.user_metadata?.subscription_tier || 'explorer').toLowerCase()
+    let tier = (profile?.subscription_tier || user.user_metadata?.subscription_tier || 'explorer').toLowerCase()
+
+    // Real-time Stripe subscription sync validation (to catch cancellations/downgrades instantly)
+    if (profile && (tier === 'voyager' || tier === 'elite')) {
+      tier = await syncSubscriptionWithStripe(supabase, user.id, profile)
+    }
 
     return NextResponse.json({
       authenticated: true,

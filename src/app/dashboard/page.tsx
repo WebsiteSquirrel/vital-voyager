@@ -4,6 +4,7 @@ import { DEVLINK_SCOPE_CLASS } from '@/webflow/devlinkScope'
 import { Navbar } from '@/webflow/Navbar'
 import { Footer } from '@/webflow/Footer'
 import { DashboardLayout } from './DashboardLayout'
+import { syncSubscriptionWithStripe } from '@/lib/stripe-sync'
 import Stripe from 'stripe'
 
 export const dynamic = 'force-dynamic'
@@ -43,6 +44,11 @@ export default async function DashboardPage({
   const fullName = profile?.full_name || user.user_metadata?.full_name || 'Valued Traveler'
   const email = profile?.email || user.email
   let tier = (profile?.subscription_tier || user.user_metadata?.subscription_tier || 'explorer').toLowerCase()
+
+  // Real-time Stripe subscription sync validation (to catch cancellations/downgrades instantly)
+  if (profile && (tier === 'voyager' || tier === 'elite')) {
+    tier = await syncSubscriptionWithStripe(supabase, user.id, profile)
+  }
 
   // 5. Parse searchParams for tab and checkout parameters
   const resolvedSearchParams = await searchParams
