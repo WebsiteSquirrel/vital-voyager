@@ -12,8 +12,9 @@ const stripe = new Stripe(stripeSecretKey, {
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET || ''
 
 // Create secure Supabase admin client using Service Role Key to bypass RLS policies
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || ''
-const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || ''
+// Use compile-time fallbacks to prevent bundler instantiation crashes during builds in Webflow Cloud environment
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://placeholder.supabase.co'
+const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'sb_placeholder_to_prevent_build_crashes'
 
 const adminSupabase = createClient(supabaseUrl, supabaseServiceKey, {
   auth: {
@@ -28,6 +29,13 @@ export async function POST(request: NextRequest) {
   try {
     const payload = await request.text()
     const sig = request.headers.get('stripe-signature') || ''
+
+    // Strict runtime credentials validation
+    const runtimeKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !runtimeKey) {
+      console.error('[Stripe Webhook] Supabase credentials are missing at runtime!')
+      return NextResponse.json({ error: 'Database service configuration is incomplete' }, { status: 500 })
+    }
 
     if (!process.env.STRIPE_SECRET_KEY || !process.env.STRIPE_WEBHOOK_SECRET) {
       console.error('[Stripe Webhook] Webhook Secret or Secret Key is not configured!')
