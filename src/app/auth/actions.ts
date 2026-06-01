@@ -52,6 +52,8 @@ export async function signup(formData: FormData) {
     return { error: error.message }
   }
 
+  let redirectUrl: string | null = null
+
   // If a paid subscription is selected, dynamically redirect directly to Stripe Checkout!
   if (subscriptionOption === 'voyager' || subscriptionOption === 'elite') {
     try {
@@ -119,14 +121,19 @@ export async function signup(formData: FormData) {
       })
 
       if (session.url) {
-        redirect(session.url)
+        redirectUrl = session.url
       }
     } catch (checkoutErr) {
       console.error('[Signup Action] Stripe Checkout initialization failed:', checkoutErr)
+      redirectUrl = '/dashboard?stripe_error=true'
     }
   }
 
-  redirect('/dashboard')
+  if (redirectUrl) {
+    redirect(redirectUrl)
+  } else {
+    redirect('/dashboard')
+  }
 }
 
 /**

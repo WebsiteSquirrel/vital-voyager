@@ -12,6 +12,7 @@ interface DashboardLayoutProps {
   defaultTab?: 'profile' | 'billing'
   autoCheckoutTier?: string | null
   isEmailVerified: boolean
+  stripeError: boolean
 }
 
 export function DashboardLayout({
@@ -22,6 +23,7 @@ export function DashboardLayout({
   defaultTab = 'profile',
   autoCheckoutTier = null,
   isEmailVerified,
+  stripeError,
 }: DashboardLayoutProps) {
   const [resendStatus, setResendStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [resendMessage, setResendMessage] = useState<string | null>(null)
@@ -44,7 +46,7 @@ export function DashboardLayout({
     }
   }
   const [activeTab, setActiveTab] = useState<'profile' | 'billing'>(
-    defaultTab === 'billing' ? 'billing' : 'profile'
+    (defaultTab === 'billing' || stripeError) ? 'billing' : 'profile'
   )
   const [billingLoading, setBillingLoading] = useState<boolean>(false)
   const [billingError, setBillingError] = useState<string | null>(null)
@@ -238,6 +240,46 @@ export function DashboardLayout({
         {/* Active Content: BILLING */}
         {activeTab === 'billing' && (
           <div style={{ position: 'relative' }}>
+            
+            {/* Stripe API Checkout Error Banner */}
+            {stripeError && (
+              <div 
+                style={{
+                  backgroundColor: 'rgba(255, 77, 77, 0.04)',
+                  border: '1px solid rgba(255, 77, 77, 0.25)',
+                  padding: '20px',
+                  borderRadius: '4px',
+                  marginBottom: '24px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '8px',
+                  fontFamily: 'Jost, Arial, sans-serif',
+                  position: 'relative',
+                  overflow: 'hidden'
+                }}
+              >
+                {/* Red Left Accent Border */}
+                <div style={{
+                  position: 'absolute',
+                  left: 0,
+                  top: 0,
+                  bottom: 0,
+                  width: '4px',
+                  backgroundColor: '#ff4d4d'
+                }} />
+                
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <span style={{ fontSize: '18px', color: '#ff4d4d' }}>⚠️</span>
+                  <h4 style={{ color: '#ffffff', margin: 0, fontSize: '14px', fontWeight: 500, letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+                    Stripe Checkout Interrupted
+                  </h4>
+                </div>
+
+                <p style={{ color: 'rgba(255, 255, 255, 0.7)', fontSize: '13px', margin: 0, lineHeight: '1.6', fontWeight: 300 }}>
+                  Your traveler account was created successfully, but we could not securely initialize the Stripe checkout session. Please select a subscription plan below to upgrade your coordinates manually.
+                </p>
+              </div>
+            )}
             
             {/* Dynamic Securing Loader Overlay */}
             {billingLoading && (

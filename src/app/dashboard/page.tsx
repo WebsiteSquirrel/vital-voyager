@@ -160,6 +160,7 @@ export default async function DashboardPage({
   }
 
   const isEmailVerified = !!user?.email_confirmed_at
+  const stripeError = resolvedSearchParams?.stripe_error === 'true'
 
   return (
     <div className={`${DEVLINK_SCOPE_CLASS} dashboard-wrapper`}>
@@ -177,6 +178,7 @@ export default async function DashboardPage({
           defaultTab={defaultTab}
           autoCheckoutTier={null}
           isEmailVerified={isEmailVerified}
+          stripeError={stripeError}
         />
       </main>
 
