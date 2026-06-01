@@ -83,6 +83,25 @@ export async function POST(request: NextRequest) {
         }
 
         console.log(`[Stripe Webhook] Successfully initialized plan "${tier}" for traveler ${userId}`)
+
+        // Cancel any old duplicate active subscriptions for the customer to prevent multiple active plans
+        if (subscriptionId) {
+          try {
+            const customerSubscriptions = await stripe.subscriptions.list({
+              customer: customerId,
+              status: 'active',
+            })
+            for (const sub of customerSubscriptions.data) {
+              if (sub.id !== subscriptionId) {
+                console.log(`[Stripe Webhook] Canceling duplicate old subscription ${sub.id} in favor of ${subscriptionId}`)
+                await stripe.subscriptions.cancel(sub.id)
+              }
+            }
+          } catch (subCancelErr: any) {
+            console.error('[Stripe Webhook] Failed to cancel duplicate old subscriptions:', subCancelErr.message)
+          }
+        }
+
         break
       }
 

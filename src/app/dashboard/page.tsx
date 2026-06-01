@@ -79,12 +79,32 @@ export default async function DashboardPage({
             })
             .eq('id', user.id)
             
-          if (!updateErr) {
+          if (updateErr) {
+            console.error('[Direct Sync] Database update failed:', updateErr.message)
+          } else {
             console.log(`[Direct Sync] Successfully verified purchase. Upgraded ${user.id} to ${resolvedTier}`)
             tier = resolvedTier
             if (profile) {
               profile.subscription_tier = resolvedTier
               profile.stripe_subscription_id = subId
+            }
+
+            // Cancel any old duplicate active subscriptions for the customer to prevent multiple active plans
+            if (subId) {
+              try {
+                const customerSubscriptions = await stripe.subscriptions.list({
+                  customer: session.customer as string,
+                  status: 'active',
+                })
+                for (const sub of customerSubscriptions.data) {
+                  if (sub.id !== subId) {
+                    console.log(`[Direct Sync] Canceling duplicate old subscription ${sub.id} in favor of ${subId}`)
+                    await stripe.subscriptions.cancel(sub.id)
+                  }
+                }
+              } catch (subCancelErr: any) {
+                console.error('[Direct Sync] Failed to cancel duplicate old subscriptions:', subCancelErr.message)
+              }
             }
           }
         }
