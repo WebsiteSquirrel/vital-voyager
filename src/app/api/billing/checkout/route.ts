@@ -68,6 +68,8 @@ export async function POST(request: NextRequest) {
     const tier = body?.tier
     const billingCycle = body?.billingCycle || 'monthly'
     const useSavedCard = body?.useSavedCard === true
+    const paymentMethodId = body?.paymentMethodId
+    const coupon = body?.coupon
 
     if (!tier || (tier !== 'voyager' && tier !== 'elite')) {
       return NextResponse.json({ error: 'Invalid plan tier requested' }, { status: 400 })
@@ -144,7 +146,93 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // 6. Direct subscribe if customer wants to use their saved card
+    // 6. Inline checkout with a new Card tokenized on frontend (paymentMethodId)
+    if (paymentMethodId) {
+      try {
+        // Attach payment method to customer
+        try {
+          await stripe.paymentMethods.attach(paymentMethodId, {
+            customer: stripeCustomerId,
+          })
+        } catch (attachErr: any) {
+          console.error('Failed to attach payment method to customer:', attachErr)
+          // If already attached, ignore error
+          if (!attachErr.message.includes('already been attached')) {
+            return NextResponse.json({ error: 'Failed to bind card: ' + attachErr.message }, { status: 400 })
+          }
+        }
+
+        // Set default invoice payment method
+        await stripe.customers.update(stripeCustomerId, {
+          invoice_settings: {
+            default_payment_method: paymentMethodId
+          }
+        })
+
+        // Create subscription parameters
+        const subParams: any = {
+          customer: stripeCustomerId,
+          items: [{ price: selectedPriceId }],
+          default_payment_method: paymentMethodId,
+          payment_behavior: 'default_incomplete',
+          payment_settings: { save_default_payment_method: 'on_subscription' },
+          expand: ['latest_invoice.payment_intent'],
+          metadata: {
+            userId: user.id,
+            tier: tier
+          }
+        }
+
+        if (coupon) {
+          subParams.coupon = coupon
+        }
+
+        // Create incomplete subscription in Stripe
+        let subscription: Stripe.Subscription
+        try {
+          subscription = await stripe.subscriptions.create(subParams)
+        } catch (subErr: any) {
+          if (subErr.message && subErr.message.includes('No such coupon')) {
+            return NextResponse.json({ error: `The coupon '${coupon}' is not configured/active in your Stripe account.` }, { status: 400 })
+          }
+          throw subErr
+        }
+
+        const invoice = subscription.latest_invoice as any
+        const paymentIntent = invoice?.payment_intent as any
+
+        // If SCA verification is required
+        if (paymentIntent && paymentIntent.status === 'requires_action') {
+          return NextResponse.json({
+            requiresAction: true,
+            paymentIntentClientSecret: paymentIntent.client_secret,
+            subscriptionId: subscription.id
+          })
+        }
+
+        // Update database profile directly since transaction succeeded instantly
+        await supabase
+          .from('profiles')
+          .update({
+            subscription_tier: tier,
+            stripe_subscription_id: subscription.id,
+            updated_at: new Date().toISOString()
+          })
+          .eq('id', user.id)
+
+        // Sync metadata
+        await supabase.auth.updateUser({
+          data: { subscription_tier: tier }
+        })
+
+        return NextResponse.json({ success: true, subscriptionId: subscription.id })
+      } catch (err: any) {
+        console.error('Failed to create new subscription inline:', err)
+        return NextResponse.json({ error: err.message || 'Subscription processing failed.' }, { status: 500 })
+      }
+    }
+
+    // 7. Direct subscribe if customer wants to use their saved card
     if (useSavedCard) {
       const paymentMethods = await stripe.paymentMethods.list({
         customer: stripeCustomerId,
@@ -155,25 +243,39 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({ error: 'No saved payment method found. Please link a card first.' }, { status: 400 })
       }
 
-      const paymentMethodId = paymentMethods.data[0].id
+      const activePaymentMethodId = paymentMethods.data[0].id
 
       // Set default invoice payment method
       await stripe.customers.update(stripeCustomerId, {
         invoice_settings: {
-          default_payment_method: paymentMethodId
+          default_payment_method: activePaymentMethodId
         }
       })
 
-      // Create subscription directly
-      const subscription = await stripe.subscriptions.create({
+      // Create subscription parameters
+      const subParams: any = {
         customer: stripeCustomerId,
         items: [{ price: selectedPriceId }],
-        default_payment_method: paymentMethodId,
+        default_payment_method: activePaymentMethodId,
         metadata: {
           userId: user.id,
           tier: tier
         }
-      })
+      }
+
+      if (coupon) {
+        subParams.coupon = coupon
+      }
+
+      let subscription: Stripe.Subscription
+      try {
+        subscription = await stripe.subscriptions.create(subParams)
+      } catch (subErr: any) {
+        if (subErr.message && subErr.message.includes('No such coupon')) {
+          return NextResponse.json({ error: `The coupon '${coupon}' is not configured/active in your Stripe account.` }, { status: 400 })
+        }
+        throw subErr
+      }
 
       // Update database profile
       await supabase
@@ -193,13 +295,12 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: true, subscriptionId: subscription.id })
     }
 
-    // 7. Define relative origin for domain-agnostic redirects
+    // 8. Fallback to redirect Stripe checkout session (if card element fails/fallback)
     const host = request.headers.get('host') || ''
     const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
     const origin = isLocal ? `http://${host}` : 'https://vital-voyager-github.webflow.io'
 
-    // 8. Create redirect Stripe checkout session
-    const session = await stripe.checkout.sessions.create({
+    const sessionParams: any = {
       customer: stripeCustomerId,
       payment_method_types: ['card'],
       line_items: [
@@ -215,7 +316,13 @@ export async function POST(request: NextRequest) {
         userId: user.id,
         tier: tier
       }
-    })
+    }
+
+    if (coupon) {
+      sessionParams.discounts = [{ coupon: coupon }]
+    }
+
+    const session = await stripe.checkout.sessions.create(sessionParams)
 
     return NextResponse.json({ url: session.url })
   } catch (error: any) {

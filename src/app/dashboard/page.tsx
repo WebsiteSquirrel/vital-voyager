@@ -235,8 +235,9 @@ export default async function DashboardPage({
     }
   }
 
-  const isEmailVerified = !!user?.email_confirmed_at
+  const isEmailVerified = !!user?.email_confirmed_at && !user?.new_email
   const stripeError = resolvedSearchParams?.stripe_error === 'true'
+  const autoCheckoutTier = user?.user_metadata?.intended_tier || null
 
   return (
     <div className={`${DEVLINK_SCOPE_CLASS} dashboard-wrapper`}>
@@ -252,7 +253,7 @@ export default async function DashboardPage({
           tier={tier}
           profile={profile}
           defaultTab={defaultTab}
-          autoCheckoutTier={null}
+          autoCheckoutTier={autoCheckoutTier}
           isEmailVerified={isEmailVerified}
           stripeError={stripeError}
           previews={previews}

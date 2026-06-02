@@ -67,6 +67,82 @@ export function DashboardLayout({
   const [couponApplied, setCouponApplied] = useState<boolean>(false)
   const [couponError, setCouponError] = useState<string | null>(null)
 
+  // Stripe Elements custom card states
+  const [showCardForm, setShowCardForm] = useState<boolean>(false)
+  const [cardholderName, setCardholderName] = useState<string>('')
+  const [stripeInstance, setStripeInstance] = useState<any>(null)
+  const [cardElement, setCardElement] = useState<any>(null)
+
+  // Load Stripe.js script and initialize Stripe client-side
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    
+    const initStripe = async () => {
+      const pubKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || '';
+      if ((window as any).Stripe) {
+        const stripe = (window as any).Stripe(pubKey);
+        setStripeInstance(stripe);
+        return;
+      }
+
+      const script = document.createElement('script');
+      script.src = 'https://js.stripe.com/v3/';
+      script.async = true;
+      script.onload = () => {
+        const stripe = (window as any).Stripe(pubKey);
+        setStripeInstance(stripe);
+      };
+      document.body.appendChild(script);
+    };
+
+    initStripe();
+  }, []);
+
+  // Mount Card Element when form is shown
+  useEffect(() => {
+    if (!stripeInstance || !showCardForm) return;
+
+    // Small delay to ensure container element is rendered in DOM
+    const timer = setTimeout(() => {
+      const container = document.getElementById('card-element');
+      if (!container) return;
+
+      const elements = stripeInstance.elements();
+      const card = elements.create('card', {
+        style: {
+          base: {
+            color: '#ffffff',
+            fontFamily: 'Jost, Arial, sans-serif',
+            fontSize: '14px',
+            '::placeholder': {
+              color: 'rgba(255, 255, 255, 0.4)',
+            },
+          },
+          invalid: {
+            color: '#ff4d4d',
+            iconColor: '#ff4d4d',
+          },
+        },
+      });
+
+      card.mount('#card-element');
+      setCardElement(card);
+    }, 100);
+
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [stripeInstance, showCardForm]);
+
+  // Clean up Card Element on unmount
+  useEffect(() => {
+    return () => {
+      if (cardElement) {
+        cardElement.destroy();
+      }
+    };
+  }, [cardElement]);
+
   // Load saved payment method details when opening modal
   useEffect(() => {
     if (isModalOpen) {
@@ -76,14 +152,19 @@ export function DashboardLayout({
         setCouponApplied(false)
         setCouponCode('')
         setCouponError(null)
+        setShowCardForm(false)
         try {
           const res = await fetch('/app/api/billing/checkout')
           if (res.ok) {
-            const data = await res.json()
+            const data = await res.json() as any
             setSavedCard(data)
+            setShowCardForm(!data.hasSavedCard)
+          } else {
+            setShowCardForm(true)
           }
         } catch (err) {
           console.error('Failed to load saved payment method:', err)
+          setShowCardForm(true)
         } finally {
           setIsLoadingCard(false)
         }
@@ -101,6 +182,14 @@ export function DashboardLayout({
     setCouponError(null)
   }
 
+  const handleChangeCard = () => {
+    setShowCardForm(true)
+  }
+
+  const handleUseSavedCard = () => {
+    setShowCardForm(false)
+  }
+
   // Handle standard redirect actions (e.g. portal) or start checkout flow
   const handleBillingAction = async (action: 'voyager' | 'elite' | 'portal', cycle: 'monthly' | 'yearly' = 'monthly') => {
     setBillingLoading(true)
@@ -110,7 +199,11 @@ export function DashboardLayout({
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ tier: action, billingCycle: cycle }),
+        body: JSON.stringify({ 
+          tier: action, 
+          billingCycle: cycle,
+          coupon: couponApplied ? 'VIBECODE' : undefined 
+        }),
       })
       const data = await response.json() as any
       if (response.ok && data.url) {
@@ -137,10 +230,11 @@ export function DashboardLayout({
         body: JSON.stringify({
           tier: selectedTier,
           billingCycle: isYearly ? 'yearly' : 'monthly',
-          useSavedCard: true
+          useSavedCard: true,
+          coupon: couponApplied ? 'VIBECODE' : undefined
         }),
       })
-      const data = await response.json()
+      const data = await response.json() as any
       if (response.ok && data.success) {
         window.location.reload()
       } else {
@@ -153,7 +247,67 @@ export function DashboardLayout({
     }
   }
 
-  // Launch Stripe Checkout hosted redirect to link a new card
+  // Subscribe using a brand new card input inline (via Stripe Elements tokenization)
+  const handleSubscribeWithNewCard = async () => {
+    if (!selectedTier || !stripeInstance || !cardElement) return
+    setIsSubscribing(true)
+    setBillingError(null)
+    try {
+      // Create PaymentMethod client-side
+      const { paymentMethod, error } = await stripeInstance.createPaymentMethod({
+        type: 'card',
+        card: cardElement,
+        billing_details: {
+          name: cardholderName || fullName,
+          email: email
+        }
+      })
+
+      if (error) {
+        setBillingError(error.message || 'Failed to authorize credit card details.')
+        setIsSubscribing(false)
+        return
+      }
+
+      // Submit paymentMethod.id to billing API
+      const response = await fetch('/app/api/billing/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          tier: selectedTier,
+          billingCycle: isYearly ? 'yearly' : 'monthly',
+          paymentMethodId: paymentMethod.id,
+          coupon: couponApplied ? 'VIBECODE' : undefined
+        })
+      })
+
+      const data = await response.json() as any
+
+      if (!response.ok) {
+        setBillingError(data.error || 'Failed to complete subscription transaction.')
+        setIsSubscribing(false)
+        return
+      }
+
+      // If SCA (3D Secure) is required by the issuing bank
+      if (data.requiresAction && data.paymentIntentClientSecret) {
+        const result = await stripeInstance.confirmCardPayment(data.paymentIntentClientSecret)
+        if (result.error) {
+          setBillingError(result.error.message || 'Verification rejected by card issuer.')
+          setIsSubscribing(false)
+          return
+        }
+      }
+
+      // Success!
+      window.location.reload()
+    } catch (err) {
+      setBillingError('Network connection interrupted while securing transaction.')
+      setIsSubscribing(false)
+    }
+  }
+
+  // Fallback direct redirect (optional fallback or default toggle checkouts)
   const handleStartStripeCheckout = async () => {
     if (!selectedTier) return
     setIsStripeLoading(true)
@@ -165,7 +319,8 @@ export function DashboardLayout({
         body: JSON.stringify({
           tier: selectedTier,
           billingCycle: isYearly ? 'yearly' : 'monthly',
-          useSavedCard: false
+          useSavedCard: false,
+          coupon: couponApplied ? 'VIBECODE' : undefined
         }),
       })
       const data = await response.json() as any
@@ -1065,7 +1220,7 @@ export function DashboardLayout({
                     <div style={{ color: 'rgba(255, 255, 255, 0.5)', fontSize: '13px', padding: '12px 0' }}>
                       ⏳ Retrieving saved card credentials...
                     </div>
-                  ) : savedCard?.hasSavedCard ? (
+                  ) : (savedCard?.hasSavedCard && !showCardForm) ? (
                     <div style={{
                       display: 'flex',
                       justifyContent: 'space-between',
@@ -1098,24 +1253,58 @@ export function DashboardLayout({
                       </button>
                     </div>
                   ) : (
-                    <div style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      backgroundColor: 'rgba(255, 255, 255, 0.02)',
-                      border: '1px solid rgba(255, 255, 255, 0.08)',
-                      padding: '16px',
-                      borderRadius: '4px'
-                    }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <span style={{ fontSize: '18px' }}>💳</span>
-                        <span style={{ color: 'rgba(255, 255, 255, 0.5)', fontSize: '13px', fontWeight: 300 }}>
-                          No card linked
-                        </span>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                      {savedCard?.hasSavedCard && (
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                          <span style={{ color: 'rgba(255, 255, 255, 0.5)', fontSize: '11.5px', fontStyle: 'italic' }}>
+                            Linking new coordinates
+                          </span>
+                          <button
+                            type="button"
+                            onClick={handleUseSavedCard}
+                            style={{
+                              background: 'none', border: 'none', color: '#c9a84c', cursor: 'pointer',
+                              fontSize: '11px', textTransform: 'uppercase', textDecoration: 'underline',
+                              padding: 0
+                            }}
+                          >
+                            Use Saved Card
+                          </button>
+                        </div>
+                      )}
+                      
+                      {/* Cardholder Name Field */}
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                        <input 
+                          type="text" 
+                          placeholder="Cardholder Name"
+                          value={cardholderName}
+                          onChange={(e) => setCardholderName(e.target.value)}
+                          style={{
+                            height: '38px',
+                            padding: '0 12px',
+                            fontSize: '13px',
+                            color: '#ffffff',
+                            backgroundColor: 'rgba(255, 255, 255, 0.02)',
+                            border: '1px solid rgba(201, 168, 76, 0.2)',
+                            outline: 'none',
+                            fontFamily: 'Jost, Arial, sans-serif'
+                          }}
+                        />
                       </div>
-                      <span style={{ color: '#c9a84c', fontSize: '9px', letterSpacing: '0.08em', fontWeight: 600, textTransform: 'uppercase' }}>
-                        Redirects to Stripe
-                      </span>
+
+                      {/* Stripe Elements Container */}
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                        <div 
+                          id="card-element" 
+                          style={{
+                            padding: '12px 14px',
+                            backgroundColor: 'rgba(255, 255, 255, 0.02)',
+                            border: '1px solid rgba(201, 168, 76, 0.2)',
+                            minHeight: '38px'
+                          }}
+                        />
+                      </div>
                     </div>
                   )}
                 </div>
@@ -1228,63 +1417,33 @@ export function DashboardLayout({
                     Cancel
                   </button>
                   
-                  {savedCard?.hasSavedCard ? (
-                    <button 
-                      onClick={handleSubscribeWithSavedCard}
-                      disabled={isSubscribing}
-                      style={{
-                        flex: 1,
-                        backgroundColor: '#c9a84c',
-                        color: '#0f1e35',
-                        border: '1px solid #c9a84c',
-                        padding: '12px',
-                        cursor: 'pointer',
-                        fontSize: '11px',
-                        letterSpacing: '0.12em',
-                        textTransform: 'uppercase',
-                        fontWeight: 600,
-                        transition: 'all 0.2s ease'
-                      }}
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.backgroundColor = 'transparent';
-                        e.currentTarget.style.color = '#c9a84c';
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.backgroundColor = '#c9a84c';
-                        e.currentTarget.style.color = '#0f1e35';
-                      }}
-                    >
-                      {isSubscribing ? 'Processing...' : 'Confirm & Subscribe'}
-                    </button>
-                  ) : (
-                    <button 
-                      onClick={handleStartStripeCheckout}
-                      disabled={isStripeLoading}
-                      style={{
-                        flex: 1,
-                        backgroundColor: '#c9a84c',
-                        color: '#0f1e35',
-                        border: '1px solid #c9a84c',
-                        padding: '12px',
-                        cursor: 'pointer',
-                        fontSize: '11px',
-                        letterSpacing: '0.12em',
-                        textTransform: 'uppercase',
-                        fontWeight: 600,
-                        transition: 'all 0.2s ease'
-                      }}
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.backgroundColor = 'transparent';
-                        e.currentTarget.style.color = '#c9a84c';
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.backgroundColor = '#c9a84c';
-                        e.currentTarget.style.color = '#0f1e35';
-                      }}
-                    >
-                      {isStripeLoading ? 'Initializing...' : 'Add Card & Subscribe'}
-                    </button>
-                  )}
+                  <button 
+                    onClick={showCardForm ? handleSubscribeWithNewCard : handleSubscribeWithSavedCard}
+                    disabled={isSubscribing}
+                    style={{
+                      flex: 1,
+                      backgroundColor: '#c9a84c',
+                      color: '#0f1e35',
+                      border: '1px solid #c9a84c',
+                      padding: '12px',
+                      cursor: 'pointer',
+                      fontSize: '11px',
+                      letterSpacing: '0.12em',
+                      textTransform: 'uppercase',
+                      fontWeight: 600,
+                      transition: 'all 0.2s ease'
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.backgroundColor = 'transparent';
+                      e.currentTarget.style.color = '#c9a84c';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.backgroundColor = '#c9a84c';
+                      e.currentTarget.style.color = '#0f1e35';
+                    }}
+                  >
+                    {isSubscribing ? 'Processing...' : 'Confirm & Subscribe'}
+                  </button>
                 </div>
               </div>
             )}
