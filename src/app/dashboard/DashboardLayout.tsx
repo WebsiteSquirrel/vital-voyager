@@ -889,19 +889,37 @@ export function DashboardLayout({
               0% { transform: rotate(0deg); }
               100% { transform: rotate(360deg); }
             }
+            .premium-modal-scrollbar::-webkit-scrollbar {
+              width: 5px;
+            }
+            .premium-modal-scrollbar::-webkit-scrollbar-track {
+              background: rgba(255, 255, 255, 0.01);
+            }
+            .premium-modal-scrollbar::-webkit-scrollbar-thumb {
+              background: rgba(201, 168, 76, 0.25);
+              border-radius: 4px;
+            }
+            .premium-modal-scrollbar::-webkit-scrollbar-thumb:hover {
+              background: rgba(201, 168, 76, 0.4);
+            }
           `}</style>
           
-          <div style={{
-            backgroundColor: '#0a1426',
-            border: '1px solid rgba(201, 168, 76, 0.2)',
-            boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5)',
-            width: '100%',
-            maxWidth: clientSecret ? '520px' : '460px',
-            padding: '32px',
-            position: 'relative',
-            fontFamily: 'Jost, Arial, sans-serif',
-            transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
-          }}>
+          <div 
+            className="premium-modal-scrollbar"
+            style={{
+              backgroundColor: '#0a1426',
+              border: '1px solid rgba(201, 168, 76, 0.2)',
+              boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5)',
+              width: '100%',
+              maxWidth: clientSecret ? '520px' : '460px',
+              maxHeight: '90vh',
+              overflowY: 'auto',
+              padding: '32px',
+              position: 'relative',
+              fontFamily: 'Jost, Arial, sans-serif',
+              transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
+            }}
+          >
             {/* Close Button */}
             <button 
               onClick={closeModal}

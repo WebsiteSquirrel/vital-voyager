@@ -44,8 +44,8 @@ export async function POST(request: NextRequest) {
 
     if (!process.env.STRIPE_SECRET_KEY) {
       console.error('STRIPE_SECRET_KEY is missing in your environment configuration!')
-      return NextResponse.json({ 
-        error: 'Stripe secret key is not configured. Please add STRIPE_SECRET_KEY to your Webflow Cloud Environment variables.' 
+      return NextResponse.json({
+        error: 'Stripe secret key is not configured. Please add STRIPE_SECRET_KEY to your Webflow Cloud Environment variables.'
       }, { status: 500 })
     }
 

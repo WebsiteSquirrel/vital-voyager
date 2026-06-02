@@ -63,14 +63,25 @@ export function ProfileEditForm({
         })
       })
 
-      const data = (await res.json()) as { success?: boolean; error?: string }
+      const responseText = await res.text()
+      let data: { success?: boolean; error?: string } = {}
+      try {
+        data = JSON.parse(responseText)
+      } catch (jsonErr) {
+        console.error('Failed to parse profile response:', responseText)
+        setProfileError(`Invalid server response (Status ${res.status}): ${responseText.substring(0, 120)}`)
+        setIsProfilePending(false)
+        return
+      }
+
       if (res.ok && data.success) {
         setProfileSuccess(true)
       } else {
         setProfileError(data.error || 'Failed to update profile coordinates.')
       }
-    } catch (err) {
-      setProfileError('Failed to connect to the server.')
+    } catch (err: any) {
+      console.error('Connection error:', err)
+      setProfileError(`Connection failed: ${err.message || err}`)
     } finally {
       setIsProfilePending(false)
     }
@@ -96,14 +107,25 @@ export function ProfileEditForm({
         })
       })
 
-      const data = (await res.json()) as { success?: boolean; error?: string }
+      const responseText = await res.text()
+      let data: { success?: boolean; error?: string } = {}
+      try {
+        data = JSON.parse(responseText)
+      } catch (jsonErr) {
+        console.error('Failed to parse email response:', responseText)
+        setEmailError(`Invalid server response (Status ${res.status}): ${responseText.substring(0, 120)}`)
+        setIsEmailPending(false)
+        return
+      }
+
       if (res.ok && data.success) {
         setEmailSuccess(true)
       } else {
         setEmailError(data.error || 'Failed to update email address.')
       }
-    } catch (err) {
-      setEmailError('Failed to connect to the server.')
+    } catch (err: any) {
+      console.error('Connection error:', err)
+      setEmailError(`Connection failed: ${err.message || err}`)
     } finally {
       setIsEmailPending(false)
     }
@@ -133,7 +155,17 @@ export function ProfileEditForm({
         })
       })
 
-      const data = (await res.json()) as { success?: boolean; error?: string }
+      const responseText = await res.text()
+      let data: { success?: boolean; error?: string } = {}
+      try {
+        data = JSON.parse(responseText)
+      } catch (jsonErr) {
+        console.error('Failed to parse password response:', responseText)
+        setPasswordError(`Invalid server response (Status ${res.status}): ${responseText.substring(0, 120)}`)
+        setIsPasswordPending(false)
+        return
+      }
+
       if (res.ok && data.success) {
         setPasswordSuccess(true)
         const passwordForm = document.getElementById('password-form') as HTMLFormElement
@@ -141,8 +173,9 @@ export function ProfileEditForm({
       } else {
         setPasswordError(data.error || 'Failed to change password.')
       }
-    } catch (err) {
-      setPasswordError('Failed to connect to the server.')
+    } catch (err: any) {
+      console.error('Connection error:', err)
+      setPasswordError(`Connection failed: ${err.message || err}`)
     } finally {
       setIsPasswordPending(false)
     }
@@ -232,12 +265,12 @@ export function ProfileEditForm({
 
         {/* Profile Success/Error Banners */}
         {profileSuccess && (
-          <div style={{ border: '1px solid rgba(76, 201, 140, 0.3)', backgroundColor: 'rgba(76, 201, 140, 0.05)', color: '#4cc98c', padding: '12px', marginBottom: '16px', fontSize: '13px' }}>
+          <div style={{ border: '1px solid #10b981', backgroundColor: 'rgba(16, 185, 129, 0.06)', color: '#10b981', padding: '12px 16px', marginBottom: '20px', fontSize: '13.5px', fontFamily: 'Jost, Arial, sans-serif', fontWeight: 400 }}>
             ✓ Profile coordinates updated successfully!
           </div>
         )}
         {profileError && (
-          <div style={{ border: '1px solid rgba(255, 77, 77, 0.3)', backgroundColor: 'rgba(255, 77, 77, 0.05)', color: '#ff4d4d', padding: '12px', marginBottom: '16px', fontSize: '13px' }}>
+          <div style={{ border: '1px solid #ef4444', backgroundColor: 'rgba(239, 68, 68, 0.06)', color: '#ef4444', padding: '12px 16px', marginBottom: '20px', fontSize: '13.5px', fontFamily: 'Jost, Arial, sans-serif', fontWeight: 400 }}>
             ⚠️ {profileError}
           </div>
         )}
@@ -357,12 +390,12 @@ export function ProfileEditForm({
 
         {/* Email Banners */}
         {emailSuccess && (
-          <div style={{ border: '1px solid rgba(76, 201, 140, 0.3)', backgroundColor: 'rgba(76, 201, 140, 0.05)', color: '#4cc98c', padding: '12px', marginBottom: '16px', fontSize: '13px' }}>
+          <div style={{ border: '1px solid #10b981', backgroundColor: 'rgba(16, 185, 129, 0.06)', color: '#10b981', padding: '12px 16px', marginBottom: '20px', fontSize: '13.5px', fontFamily: 'Jost, Arial, sans-serif', fontWeight: 400 }}>
             ✓ Verification email sent to new coordinates. Please verify your inbox!
           </div>
         )}
         {emailError && (
-          <div style={{ border: '1px solid rgba(255, 77, 77, 0.3)', backgroundColor: 'rgba(255, 77, 77, 0.05)', color: '#ff4d4d', padding: '12px', marginBottom: '16px', fontSize: '13px' }}>
+          <div style={{ border: '1px solid #ef4444', backgroundColor: 'rgba(239, 68, 68, 0.06)', color: '#ef4444', padding: '12px 16px', marginBottom: '20px', fontSize: '13.5px', fontFamily: 'Jost, Arial, sans-serif', fontWeight: 400 }}>
             ⚠️ {emailError}
           </div>
         )}
@@ -403,12 +436,12 @@ export function ProfileEditForm({
 
         {/* Password Banners */}
         {passwordSuccess && (
-          <div style={{ border: '1px solid rgba(76, 201, 140, 0.3)', backgroundColor: 'rgba(76, 201, 140, 0.05)', color: '#4cc98c', padding: '12px', marginBottom: '16px', fontSize: '13px' }}>
+          <div style={{ border: '1px solid #10b981', backgroundColor: 'rgba(16, 185, 129, 0.06)', color: '#10b981', padding: '12px 16px', marginBottom: '20px', fontSize: '13.5px', fontFamily: 'Jost, Arial, sans-serif', fontWeight: 400 }}>
             ✓ Password updated successfully!
           </div>
         )}
         {passwordError && (
-          <div style={{ border: '1px solid rgba(255, 77, 77, 0.3)', backgroundColor: 'rgba(255, 77, 77, 0.05)', color: '#ff4d4d', padding: '12px', marginBottom: '16px', fontSize: '13px' }}>
+          <div style={{ border: '1px solid #ef4444', backgroundColor: 'rgba(239, 68, 68, 0.06)', color: '#ef4444', padding: '12px 16px', marginBottom: '20px', fontSize: '13.5px', fontFamily: 'Jost, Arial, sans-serif', fontWeight: 400 }}>
             ⚠️ {passwordError}
           </div>
         )}
