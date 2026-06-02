@@ -29,7 +29,23 @@ To enable gating on any Webflow page (or across the entire Webflow site), inject
 Use this attribute to show or hide elements (such as navbar buttons, CTA sections, or links) depending on whether the visitor is logged in or logged out.
 
 ### How it works:
-To prevent **layout shift (CLS)** or sudden visual jumps as the page loads, the SDK automatically hides elements containing the `data-auth` attribute. Once the user's session status is verified from the server, the script dynamically displays the appropriate element.
+To prevent **layout shift (CLS)** or sudden visual jumps as the page loads, the SDK hides elements containing the `data-auth` attribute by default. Once the user's session status is verified, they are animated in with a smooth fade and slide-up transition.
+
+> [!IMPORTANT]
+> **Eliminating Flash of Unstyled Content (Flickering):**
+> Because external JavaScript loads asynchronously, browsers may paint your `data-auth` elements for a fraction of a second before the script runs.
+> 
+> To achieve **perfectly smooth transitions and zero layout shifts**, add this CSS block to the **Head Code** of your Webflow **Site Settings** (or the Page settings where gating is used):
+> ```html
+> <style>
+>   /* Instantly hide data-auth elements on paint before script execution */
+>   [data-auth] {
+>     display: none !important;
+>     opacity: 0;
+>   }
+> </style>
+> ```
+> Once the SDK determines the traveler's status, it resolves the visibility and triggers a premium CSS fade-in animation.
 
 ### Supported Attributes & Values:
 

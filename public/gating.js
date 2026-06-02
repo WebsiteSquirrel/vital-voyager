@@ -143,10 +143,16 @@
       /* Hide all data-auth elements by default to prevent layout jerks/shifts */
       [data-auth] {
         display: none !important;
+        opacity: 0;
       }
-      /* Class to elegantly render resolved buttons */
+      /* Class to elegantly render resolved buttons with a smooth fade-in */
       .auth-resolved {
         display: inline-block !important;
+        animation: authResolveFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+      }
+      @keyframes authResolveFade {
+        from { opacity: 0; transform: translateY(-3px); }
+        to { opacity: 1; transform: translateY(0); }
       }
     `;
     const styleNode = document.createElement('style');
