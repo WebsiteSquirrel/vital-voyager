@@ -14,6 +14,7 @@ This project is a hybrid system combining the visual design power of **Webflow**
 * **App BasePath:** The entire application is hosted under `/app` (e.g. `/app/login`, `/app/signup`, `/app/dashboard`).
 * **Authentication:** Handled securely by Supabase SSR with encrypted cookies.
 * **Traveler Profiles:** Auto-synchronized into a dedicated `public.profiles` database table using secure PostgreSQL triggers.
+* **Content Gating SDK:** A drop-in client-side script ([public/gating.js](file:///Users/muhammadtoqeeriqbal/vital-voyager-app/vital-voyager/public/gating.js)) is used to secure premium Webflow elements based on active tiers. See the complete [Gating Integration Guide](file:///Users/muhammadtoqeeriqbal/vital-voyager-app/vital-voyager/GATING_INSTRUCTIONS.md) for how to use custom attributes.
 
 ---
 

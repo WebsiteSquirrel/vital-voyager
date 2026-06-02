@@ -94,4 +94,5 @@ npm run dev
 For a file-by-file breakdown, server logic explanations, visual routing flows, and a **"Vibe Coding" cheat-sheet** to easily add new registration fields or customize redirect behaviors, please refer directly to the developer guide:
 
 👉 **[DEVELOPER_DOCUMENTATION.md](file:///Users/muhammadtoqeeriqbal/vital-voyager-app/vital-voyager/DEVELOPER_DOCUMENTATION.md)**
+👉 **[GATING_INSTRUCTIONS.md](file:///Users/muhammadtoqeeriqbal/vital-voyager-app/vital-voyager/GATING_INSTRUCTIONS.md)**
 

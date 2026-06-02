@@ -1,0 +1,158 @@
+# 🛡️ Vital Voyager — Content Gating Integration Guide
+
+This guide explains how to use the **Premium Dossier Gating SDK (`gating.js`)** to restrict, gate, or dynamically display content on Webflow pages based on a traveler's authentication status and subscription tier.
+
+The gating script is located at: `file:///Users/muhammadtoqeeriqbal/vital-voyager-app/vital-voyager/public/gating.js`. It runs client-side and communicates dynamically with the Next.js API endpoints to resolve the user's active session and subscription level.
+
+---
+
+## 🚀 Quick Start: Installing the SDK in Webflow
+
+To enable gating on any Webflow page (or across the entire Webflow site), inject the gating script.
+
+1. In **Webflow**, open your **Page Settings** (or **Site Settings** for global site-wide protection).
+2. Scroll down to the **Custom Code** section.
+3. Paste the following script block in the **Before `</body>` tag** field:
+
+```html
+<!-- Vital Voyager Premium Gating SDK -->
+<script src="https://your-app-domain.com/app/gating.js" defer></script>
+```
+
+> [!NOTE]
+> Since the SDK fetches credentials from `/app/api/auth/session`, your Webflow site and Next.js portal must share the same base domain (e.g., via proxy routing or reverse-proxy setups) to prevent Cross-Origin (CORS) blocks.
+
+---
+
+## 🔒 1. Authentication Gating (`data-auth`)
+
+Use this attribute to show or hide elements (such as navbar buttons, CTA sections, or links) depending on whether the visitor is logged in or logged out.
+
+### How it works:
+To prevent **layout shift (CLS)** or sudden visual jumps as the page loads, the SDK automatically hides elements containing the `data-auth` attribute. Once the user's session status is verified from the server, the script dynamically displays the appropriate element.
+
+### Supported Attributes & Values:
+
+| Attribute | Value | Action / Visibility |
+| :--- | :--- | :--- |
+| `data-auth` | `guest` | Shown **only** to logged-out users (e.g., Sign In / Register buttons) |
+| `data-auth` | `authenticated` | Shown **only** to logged-in users (e.g., Dashboard / Sign Out buttons) |
+
+### HTML / Webflow Custom Attribute Example:
+
+```html
+<!-- Visible only to visitors who are NOT logged in -->
+<a href="/app/login" data-auth="guest" class="btn-primary">Sign In / Register</a>
+
+<!-- Visible only to logged-in travelers -->
+<a href="/app/dashboard" data-auth="authenticated" class="btn-primary">Go to Dashboard</a>
+```
+
+---
+
+## 🔑 2. Tier-Based Content Gating (`data-tier-gate`)
+
+Use this attribute to restrict premium sections, detailed medical briefings, country guides, or tools to travelers with specific active subscription tiers.
+
+### How Tier Weights Work:
+The SDK ranks plans in order of weight:
+`guest` (0) → `explorer` (1) → `voyager` (2) → `elite` (3)
+
+When you specify a tier gate, any user with that tier **or higher** will have unrestricted access.
+
+### Attributes & Configuration:
+
+#### 1. `data-tier-gate`
+Specify the minimum subscription tier required to view the content:
+* `guest`
+* `explorer`
+* `voyager` (Default if attribute is set but value is empty)
+* `elite`
+
+#### 2. `data-gate-action` (Optional)
+Defines how unauthorized visitors are handled:
+* `blur` (Default): Blurs the container's contents using a glassmorphic filter and displays a gold lock overlay with custom call-to-actions based on the user's state.
+* `hide`: Instantly sets `display: none !important` to hide the element completely.
+
+---
+
+### 🎨 Visual & Functional Overlays (When using `blur` action)
+
+If a user lacks the required tier, the SDK dynamically generates an elegant, golden-themed overlay. The copy is tailored to the visitor's state:
+
+```mermaid
+graph TD
+    A[Visitor Access Request] --> B{Logged In?}
+    B -- No (Guest) --> C[Show: 'Start Free Account' & 'Sign In' CTAs]
+    B -- Yes --> D{Check User Tier}
+    D -- Explorer (Needs Voyager/Elite) --> E[Show: 'Upgrade to Voyager' CTA]
+    D -- Voyager (Needs Elite) --> F[Show: 'Upgrade to Elite' CTA]
+    D -- Authorized / Higher Tier --> G[Access Granted: No Blur, No Overlay]
+```
+
+#### Custom Overlay Copy Matrix:
+
+| Required Tier | User status | Overlay Title | CTA Button | Links to |
+| :--- | :--- | :--- | :--- | :--- |
+| Any | **Logged out (Guest)** | 🔒 MEDICAL BRIEF SECURED | *Start Free Account* & *Sign In* | `/app/signup` & `/app/login` |
+| `voyager` / `elite` | **Logged-in Explorer** | 🔒 VOYAGER PORTAL LOCKED | *Upgrade to Voyager* | `/app/dashboard` |
+| `elite` | **Logged-in Voyager** | 👑 ELITE HEALTH VAULT | *Upgrade to Elite* | `/app/dashboard` |
+
+---
+
+## 🛠️ Step-by-Step Webflow Implementation Examples
+
+### Example A: Gating a Premium CMS Section (with Blur Overlay)
+To blur a detailed country dossier container so that only **Voyager** members and higher can read it:
+
+1. Select your content container (e.g., a Div Block wrapping the country dossier) in Webflow.
+2. In the **Element Settings Panel (D)**, scroll to **Custom Attributes**.
+3. Click the `+` sign to add the following:
+   * **Name:** `data-tier-gate`
+   * **Value:** `voyager`
+4. *(Optional)* Add a second custom attribute:
+   * **Name:** `data-gate-action`
+   * **Value:** `blur`
+
+---
+
+### Example B: Hiding a Priority Consulting Feature (Completely Hidden)
+To hide a "Contact Medical Director" button completely if the user is not an **Elite** member:
+
+1. Select the button element in Webflow.
+2. Under **Custom Attributes**, add:
+   * **Name:** `data-tier-gate`
+   * **Value:** `elite`
+3. Add a second custom attribute:
+   * **Name:** `data-gate-action`
+   * **Value:** `hide`
+
+---
+
+## 🔧 Developer Customization Options
+
+If you need to change the style or copy of the gating overlays, open the gating SDK:
+[public/gating.js](file:///Users/muhammadtoqeeriqbal/vital-voyager-app/vital-voyager/public/gating.js)
+
+### Change CSS Styles:
+Locate the `injectStyles` function (starting around **Line 9**). Here you can customize colors, font sizes, transitions, or blur intensity:
+```javascript
+.dossier-gated-blurred {
+  filter: blur(14px) !important; /* Change blur intensity here */
+}
+.dossier-lock-overlay {
+  background: linear-gradient(135deg, rgba(10, 20, 38, 0.9) 0%, rgba(15, 30, 53, 0.95) 100%) !important; /* Lock panel background color */
+}
+```
+
+### Customize Text & Redirect URLs:
+Locate the `initializeGating` loop (around **Line 240**). You can edit the titles, taglines, and descriptions to match your brand language:
+```javascript
+if (!userState.authenticated) {
+  titleText = '🔒 MEDICAL BRIEF SECURED';
+  subtitleText = 'AUTHENTICATION MANDATORY';
+  descriptionText = 'Register an account to initialize your country dossier passport...';
+  primaryBtnText = 'Start Free Account';
+  primaryBtnHref = '/app/signup';
+}
+```
