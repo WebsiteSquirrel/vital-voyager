@@ -333,162 +333,187 @@
       }
     }
 
-    // A. Handle Authentication Button Visibility (data-auth attributes)
-    const authElements = document.querySelectorAll('[data-auth]');
-    authElements.forEach(el => {
-      const action = el.getAttribute('data-auth');
-      if (action === 'guest') {
-        // Shown only to logged-out users
-        if (!userState.authenticated) {
-          el.classList.add('auth-resolved');
-        }
-      } else if (action === 'authenticated') {
-        // Shown only to logged-in users
-        if (userState.authenticated) {
-          el.classList.add('auth-resolved');
-        }
-      }
-    });
+    // Reference to MutationObserver
+    let observer = null;
 
-    // B. Handle Premium Content Segment Gating (data-tier-gate attributes)
-    const gatedElements = document.querySelectorAll('[data-tier-gate]');
-    gatedElements.forEach(el => {
-      const requiredTier = (el.getAttribute('data-tier-gate') || 'voyager').toLowerCase();
-      const requiredWeight = TIER_WEIGHTS[requiredTier] || 2; // Default to voyager
-      const gateAction = el.getAttribute('data-gate-action') || 'blur';
-
-      const isThisDestination = el.getAttribute('data-destination-slug') || destinationSlug;
-
-      // If user is authorized via the dynamic preview limit
-      if (isThisDestination && previewAllowed) {
-        el.classList.add('dossier-authorized');
-        el.classList.remove('dossier-gated-container');
-        const existingOverlay = el.querySelector('.dossier-lock-overlay');
-        if (existingOverlay) existingOverlay.remove();
-        return;
+    // A reusable function to apply the gating rules.
+    const applyGatingRules = () => {
+      // Disconnect observer to avoid triggering infinite mutation loops when we modify the DOM
+      if (observer) {
+        observer.disconnect();
       }
 
-      // If user does not meet the necessary weight limit
-      if (userTierWeight < requiredWeight) {
-        // Default: beautiful glassmorphic blur container setup (excluding lock text)
-        el.classList.add('dossier-gated-container');
-
-        // Create the Overlay Node
-        const overlay = document.createElement('div');
-        overlay.className = 'dossier-lock-overlay';
-
-        // Tailor CTAs and copy based on user status (Guest vs Explorer)
-        let titleText = '🔒 ACCESS ARCHIVE SECURED';
-        let subtitleText = `${requiredTier} Tier Required`;
-        let descriptionText = 'This detailed country briefing, emergency medical clinic directory, and health vaccination checklists are locked. Authorized access is granted to premium tiers.';
-        let primaryBtnText = 'Upgrade Passport';
-        let primaryBtnHref = '/app/dashboard';
-        let secondaryBtn = '';
-
-        if (!userState.authenticated) {
-          // Guest State Custom Message
-          titleText = '🔒 MEDICAL BRIEF SECURED';
-          subtitleText = 'AUTHENTICATION MANDATORY';
-          descriptionText = 'Register an account to initialize your country dossier passport, or sign in to verify active standard Voyager access.';
-          primaryBtnText = 'Start Free Account';
-          primaryBtnHref = '/app/signup';
-          secondaryBtn = `<a href="/app/login" class="dossier-lock-btn-secondary">Sign In</a>`;
-        } else if (userState.tier === 'explorer') {
-          if (isThisDestination && previewDetails?.reason === 'limit_reached') {
-            // Explorer has exhausted monthly previews limit
-            titleText = '🔒 FREE PREVIEWS EXHAUSTED';
-            subtitleText = '3 / 3 MONTHLY LIMIT REACHED';
-            descriptionText = 'You have used all 3 free destination previews for this month. Upgrade to Voyager for unlimited coordinates, vaccine checkers, and real-time medical dossiers.';
-            primaryBtnText = 'Upgrade to Voyager';
-            primaryBtnHref = '/app/dashboard?tab=billing';
-          } else {
-            // Logged in Explorer Tier Custom Message
-            titleText = '🔒 VOYAGER PORTAL LOCKED';
-            subtitleText = 'UPGRADE REQUIRED';
-            descriptionText = 'Your Explorer plan preview does not cover this travel dossier. Upgrade your coordinates to unlock full directories and real-time medical vectors.';
-            primaryBtnText = 'Upgrade to Voyager';
-            primaryBtnHref = '/app/dashboard'; // The dashboard billing tab manages upgrades
+      // A. Handle Authentication Button Visibility (data-auth attributes)
+      const authElements = document.querySelectorAll('[data-auth]');
+      authElements.forEach(el => {
+        const action = el.getAttribute('data-auth');
+        if (action === 'guest') {
+          // Shown only to logged-out users
+          if (!userState.authenticated) {
+            el.classList.add('auth-resolved');
           }
-        } else if (userState.tier === 'voyager' && requiredTier === 'elite') {
-          // Logged in Voyager viewing Elite exclusive material
-          titleText = '👑 ELITE HEALTH VAULT';
-          subtitleText = 'ELITE PLAN MANDATORY';
-          descriptionText = 'This content is exclusive to annual Elite members, including priority medical director consulting tools.';
-          primaryBtnText = 'Upgrade to Elite';
-          primaryBtnHref = '/app/dashboard';
-        }
-
-        overlay.innerHTML = `
-          <div class="dossier-lock-icon">🔒</div>
-          <h3 class="dossier-lock-title">${titleText}</h3>
-          <span class="dossier-lock-tagline">${subtitleText}</span>
-          <p class="dossier-lock-description">${descriptionText}</p>
-          <div class="dossier-lock-button-group">
-            <a href="${primaryBtnHref}" class="dossier-lock-btn">${primaryBtnText}</a>
-            ${secondaryBtn}
-          </div>
-        `;
-
-        // Append overlay over the content if it doesn't already exist
-        if (!el.querySelector('.dossier-lock-overlay')) {
-          el.appendChild(overlay);
-        }
-      } else {
-        // Authorized: ensure standard display and strip any old locked styling
-        el.classList.add('dossier-authorized');
-        el.classList.remove('dossier-gated-container');
-        const existingOverlay = el.querySelector('.dossier-lock-overlay');
-        if (existingOverlay) existingOverlay.remove();
-      }
-    });
-
-    // C. Handle Destination Card Gating on Catalog Pages
-    if (userState.authenticated && userState.tier === 'explorer' && userState.unlockedDestinations.length >= 3) {
-      // Find all elements representing catalog cards
-      const cards = document.querySelectorAll('[data-destination-card], [data-destination-slug]');
-      
-      cards.forEach(card => {
-        // Exclude page-level template root components
-        if (card === document.body || card.getAttribute('id') === 'dossier-detail-root') return;
-        
-        // Exclude the current page dossier container if viewing a detail page
-        const cardSlug = card.getAttribute('data-destination-card') || card.getAttribute('data-destination-slug');
-        if (!cardSlug) return;
-        if (destinationSlug && cardSlug === destinationSlug) return;
-
-        // If the destination is not in their unlocked list, hide or overlay a lock
-        if (!userState.unlockedDestinations.includes(cardSlug)) {
-          const cardAction = card.getAttribute('data-card-action') || 'lock';
-          
-          if (cardAction === 'hide') {
-            card.style.setProperty('display', 'none', 'important');
-          } else {
-            // Apply card lock styles
-            card.classList.add('dossier-gated-container');
-            
-            // Blur direct children (skipping the lock overlay itself)
-            Array.from(card.children).forEach(child => {
-              if (!child.classList.contains('dossier-card-lock-overlay')) {
-                child.classList.add('dossier-card-gated-blurred');
-              }
-            });
-
-            // Add the lock overlay if not already injected
-            if (!card.querySelector('.dossier-card-lock-overlay')) {
-              const cardOverlay = document.createElement('div');
-              cardOverlay.className = 'dossier-card-lock-overlay';
-              cardOverlay.innerHTML = `
-                <div class="dossier-card-lock-icon">🔒</div>
-                <h4 class="dossier-card-lock-title">Dossier Locked</h4>
-                <span class="dossier-card-lock-tagline">Explorer Limit Reached</span>
-                <a href="/app/dashboard?tab=billing" class="dossier-card-lock-btn">Upgrade</a>
-              `;
-              card.appendChild(cardOverlay);
-            }
+        } else if (action === 'authenticated') {
+          // Shown only to logged-in users
+          if (userState.authenticated) {
+            el.classList.add('auth-resolved');
           }
         }
       });
-    }
+
+      // B. Handle Premium Content Segment Gating (data-tier-gate attributes)
+      const gatedElements = document.querySelectorAll('[data-tier-gate]');
+      gatedElements.forEach(el => {
+        const requiredTier = (el.getAttribute('data-tier-gate') || 'voyager').toLowerCase();
+        const requiredWeight = TIER_WEIGHTS[requiredTier] || 2; // Default to voyager
+        const gateAction = el.getAttribute('data-gate-action') || 'blur';
+
+        const isThisDestination = el.getAttribute('data-destination-slug') || destinationSlug;
+
+        // If user is authorized via the dynamic preview limit
+        if (isThisDestination && previewAllowed) {
+          el.classList.add('dossier-authorized');
+          el.classList.remove('dossier-gated-container');
+          const existingOverlay = el.querySelector('.dossier-lock-overlay');
+          if (existingOverlay) existingOverlay.remove();
+          return;
+        }
+
+        // If user does not meet the necessary weight limit
+        if (userTierWeight < requiredWeight) {
+          // Default: beautiful glassmorphic blur container setup (excluding lock text)
+          el.classList.add('dossier-gated-container');
+
+          // Tailor CTAs and copy based on user status (Guest vs Explorer)
+          let titleText = '🔒 ACCESS ARCHIVE SECURED';
+          let subtitleText = `${requiredTier} Tier Required`;
+          let descriptionText = 'This detailed country briefing, emergency medical clinic directory, and health vaccination checklists are locked. Authorized access is granted to premium tiers.';
+          let primaryBtnText = 'Upgrade Passport';
+          let primaryBtnHref = '/app/dashboard';
+          let secondaryBtn = '';
+
+          if (!userState.authenticated) {
+            // Guest State Custom Message
+            titleText = '🔒 MEDICAL BRIEF SECURED';
+            subtitleText = 'AUTHENTICATION MANDATORY';
+            descriptionText = 'Register an account to initialize your country dossier passport, or sign in to verify active standard Voyager access.';
+            primaryBtnText = 'Start Free Account';
+            primaryBtnHref = '/app/signup';
+            secondaryBtn = `<a href="/app/login" class="dossier-lock-btn-secondary">Sign In</a>`;
+          } else if (userState.tier === 'explorer') {
+            if (isThisDestination && previewDetails?.reason === 'limit_reached') {
+              // Explorer has exhausted monthly previews limit
+              titleText = '🔒 FREE PREVIEWS EXHAUSTED';
+              subtitleText = '3 / 3 MONTHLY LIMIT REACHED';
+              descriptionText = 'You have used all 3 free destination previews for this month. Upgrade to Voyager for unlimited coordinates, vaccine checkers, and real-time medical dossiers.';
+              primaryBtnText = 'Upgrade to Voyager';
+              primaryBtnHref = '/app/dashboard?tab=billing';
+            } else {
+              // Logged in Explorer Tier Custom Message
+              titleText = '🔒 VOYAGER PORTAL LOCKED';
+              subtitleText = 'UPGRADE REQUIRED';
+              descriptionText = 'Your Explorer plan preview does not cover this travel dossier. Upgrade your coordinates to unlock full directories and real-time medical vectors.';
+              primaryBtnText = 'Upgrade to Voyager';
+              primaryBtnHref = '/app/dashboard'; // The dashboard billing tab manages upgrades
+            }
+          } else if (userState.tier === 'voyager' && requiredTier === 'elite') {
+            // Logged in Voyager viewing Elite exclusive material
+            titleText = '👑 ELITE HEALTH VAULT';
+            subtitleText = 'ELITE PLAN MANDATORY';
+            descriptionText = 'This content is exclusive to annual Elite members, including priority medical director consulting tools.';
+            primaryBtnText = 'Upgrade to Elite';
+            primaryBtnHref = '/app/dashboard';
+          }
+
+          // Append overlay over the content if it doesn't already exist
+          if (!el.querySelector('.dossier-lock-overlay')) {
+            const overlay = document.createElement('div');
+            overlay.className = 'dossier-lock-overlay';
+            overlay.innerHTML = `
+              <div class="dossier-lock-icon">🔒</div>
+              <h3 class="dossier-lock-title">${titleText}</h3>
+              <span class="dossier-lock-tagline">${subtitleText}</span>
+              <p class="dossier-lock-description">${descriptionText}</p>
+              <div class="dossier-lock-button-group">
+                <a href="${primaryBtnHref}" class="dossier-lock-btn">${primaryBtnText}</a>
+                ${secondaryBtn}
+              </div>
+            `;
+            el.appendChild(overlay);
+          }
+        } else {
+          // Authorized: ensure standard display and strip any old locked styling
+          el.classList.add('dossier-authorized');
+          el.classList.remove('dossier-gated-container');
+          const existingOverlay = el.querySelector('.dossier-lock-overlay');
+          if (existingOverlay) existingOverlay.remove();
+        }
+      });
+
+      // C. Handle Destination Card Gating on Catalog Pages
+      if (userState.authenticated && userState.tier === 'explorer' && userState.unlockedDestinations.length >= 3) {
+        // Find all elements representing catalog cards
+        const cards = document.querySelectorAll('[data-destination-card], [data-destination-slug]');
+        
+        cards.forEach(card => {
+          // Exclude page-level template root components
+          if (card === document.body || card.getAttribute('id') === 'dossier-detail-root') return;
+          
+          // Exclude the current page dossier container if viewing a detail page
+          const cardSlug = card.getAttribute('data-destination-card') || card.getAttribute('data-destination-slug');
+          if (!cardSlug) return;
+          if (destinationSlug && cardSlug === destinationSlug) return;
+
+          // If the destination is not in their unlocked list, hide or overlay a lock
+          if (!userState.unlockedDestinations.includes(cardSlug)) {
+            const cardAction = card.getAttribute('data-card-action') || 'lock';
+            
+            if (cardAction === 'hide') {
+              card.style.setProperty('display', 'none', 'important');
+            } else {
+              // Apply card lock styles
+              card.classList.add('dossier-gated-container');
+              
+              // Blur direct children (skipping the lock overlay itself)
+              Array.from(card.children).forEach(child => {
+                if (!child.classList.contains('dossier-card-lock-overlay')) {
+                  child.classList.add('dossier-card-gated-blurred');
+                }
+              });
+
+              // Add the lock overlay if not already injected
+              if (!card.querySelector('.dossier-card-lock-overlay')) {
+                const cardOverlay = document.createElement('div');
+                cardOverlay.className = 'dossier-card-lock-overlay';
+                cardOverlay.innerHTML = `
+                  <div class="dossier-card-lock-icon">🔒</div>
+                  <h4 class="dossier-card-lock-title">Dossier Locked</h4>
+                  <span class="dossier-card-lock-tagline">Explorer Limit Reached</span>
+                  <a href="/app/dashboard?tab=billing" class="dossier-card-lock-btn">Upgrade</a>
+                `;
+                card.appendChild(cardOverlay);
+              }
+            }
+          }
+        });
+      }
+
+      // Reconnect observer to monitor for any subsequent DOM modifications
+      if (observer) {
+        observer.observe(document.body, { childList: true, subtree: true });
+      }
+    };
+
+    // Initialize MutationObserver to watch for dynamically added elements (e.g. Webflow CMS pagination load more)
+    let mutationTimeout = null;
+    observer = new MutationObserver(() => {
+      if (mutationTimeout) clearTimeout(mutationTimeout);
+      mutationTimeout = setTimeout(() => {
+        applyGatingRules();
+      }, 50); // batch and debounce modifications
+    });
+
+    // Run initial gating rules
+    applyGatingRules();
   };
 
   // Run on page load
