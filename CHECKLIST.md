@@ -24,18 +24,18 @@ Connecting users to database tables to store their plans and profile attributes.
 * [x] **Supabase User Profiles Table:** Create a secure database table (`profiles` or `users`) linked directly to Supabase's internal auth table via triggers.
 * [x] **Metadata Synchronization:** Sync signup details (like full name, phone number, and selected tier) directly to the user profile table upon successful registration.
 * [x] **Dashboard Profile Display:** Pull details like full name and registration date from the database and render them inside the `/app/dashboard` interface.
-* [ ] **Profile Custom Edit Form:** Add a clean form on the dashboard allowing logged-in travelers to update their name, contact info, or emergency medical details.
+* [x] **Profile Custom Edit Form:** Add a clean form on the dashboard allowing logged-in travelers to update their name, contact info, or emergency medical details.
 
 ---
 
-## 🟧 Phase 3: Gated Content & Dossier Authorization (UP NEXT)
+## 🟧 Phase 3: Gated Content & Dossier Authorization (COMPLETED)
 Locking down premium destination briefs and medical kits based on subscription tiers.
 
-* [ ] **Tier Configuration Logic:** Set up the access levels for our three tiers:
-  * **Free (Explorer):** Limited access (e.g. 3 destination previews).
+* [x] **Tier Configuration Logic:** Set up the access levels for our three tiers:
+  * **Free (Explorer):** Limited access (3 unique destination previews/month logged in database).
   * **Monthly (Voyager):** Full access to country dossiers and vaccine alert tools.
   * **Annual (Elite):** All features plus premium travel kit discounts.
-* [ ] **Dynamic Gating Middleware / Checks:** Lock premium dossier pages, showing a gold locked screen with an "Upgrade Plan" button if a user tries to access a page above their active tier.
+* [x] **Dynamic Gating Middleware / Checks:** Lock premium dossier pages, showing a gold locked screen with upgrade options if a user tries to access a page above their active tier.
 * [ ] **Travel Kits & Dossier Briefs:** Set up downloadable medical kits and travel checklists for authorized members.
 
 ---

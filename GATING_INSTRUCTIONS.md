@@ -116,6 +116,30 @@ graph TD
 
 ---
 
+## 🌍 3. Destination Previews for Explorer Tier (Free)
+
+Travelers on the **Explorer (Free)** tier are allowed up to **3 unique destination previews per calendar month**. 
+
+### How it works:
+* To count a view, the SDK looks for the `data-destination-slug` custom attribute.
+* When an Explorer user visits a page with this attribute:
+  * The SDK checks with the database to see if the user has already previewed this country this month.
+  * If yes, the content is unlocked automatically.
+  * If no, and they have viewed **fewer than 3 unique destinations**, the SDK registers the preview in the database and unlocks the page.
+  * If no, and they have **already used their 3 previews**, the page remains locked and displays a customized `🔒 FREE PREVIEWS EXHAUSTED` glassmorphic overlay.
+* At the beginning of each calendar month, the count resets, allowing them to choose 3 new destinations.
+
+### How to Bind dynamic Slugs in Webflow CMS:
+To track previews dynamically across all your country pages:
+1. Open your Webflow **Country Template Page**.
+2. Select the `<body>` element or the main wrapper element.
+3. In the **Element Settings Panel (D)**, scroll to **Custom Attributes**.
+4. Add:
+   * **Name:** `data-destination-slug`
+   * **Value:** Click the **`+` (Add Field)** button in the Webflow attribute field and select **Slug** (the dynamic URL slug of the CMS item, e.g. `france`, `japan`).
+
+---
+
 ## 🛠️ Step-by-Step Webflow Implementation Examples
 
 ### Example A: Gating a Premium CMS Section (with Blur Overlay)

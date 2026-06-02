@@ -200,6 +200,30 @@
 
     const userTierWeight = TIER_WEIGHTS[userState.tier] || 0;
 
+    // Resolve destination slug from document if present
+    const destinationSlug = document.body.getAttribute('data-destination-slug') ||
+                            document.querySelector('[data-destination-slug]')?.getAttribute('data-destination-slug');
+
+    let previewAllowed = false;
+    let previewDetails = null;
+
+    if (destinationSlug && userState.authenticated && userState.tier === 'explorer') {
+      try {
+        const previewRes = await fetch('/app/api/destinations/preview', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ slug: destinationSlug })
+        });
+        if (previewRes.ok) {
+          const previewData = await previewRes.json();
+          previewAllowed = !!previewData.allowed;
+          previewDetails = previewData;
+        }
+      } catch (err) {
+        console.warn('[Vital Voyager SDK] Failed to verify preview permissions:', err);
+      }
+    }
+
     // A. Handle Authentication Button Visibility (data-auth attributes)
     const authElements = document.querySelectorAll('[data-auth]');
     authElements.forEach(el => {
@@ -223,6 +247,23 @@
       const requiredTier = (el.getAttribute('data-tier-gate') || 'voyager').toLowerCase();
       const requiredWeight = TIER_WEIGHTS[requiredTier] || 2; // Default to voyager
       const gateAction = el.getAttribute('data-gate-action') || 'blur';
+
+      const isThisDestination = el.getAttribute('data-destination-slug') || destinationSlug;
+
+      // If user is authorized via the dynamic preview limit
+      if (isThisDestination && previewAllowed) {
+        if (gateAction === 'hide') {
+          el.style.display = '';
+        } else {
+          el.classList.remove('dossier-gated-container');
+          Array.from(el.children).forEach(child => {
+            child.classList.remove('dossier-gated-blurred');
+          });
+          const existingOverlay = el.querySelector('.dossier-lock-overlay');
+          if (existingOverlay) existingOverlay.remove();
+        }
+        return;
+      }
 
       // If user does not meet the necessary weight limit
       if (userTierWeight < requiredWeight) {
@@ -260,12 +301,21 @@
             primaryBtnHref = '/app/signup';
             secondaryBtn = `<a href="/app/login" class="dossier-lock-btn-secondary">Sign In</a>`;
           } else if (userState.tier === 'explorer') {
-            // Logged in Explorer Tier Custom Message
-            titleText = '🔒 VOYAGER PORTAL LOCKED';
-            subtitleText = 'UPGRADE REQUIRED';
-            descriptionText = 'Your Explorer plan preview does not cover this travel dossier. Upgrade your coordinates to unlock full directories and real-time medical vectors.';
-            primaryBtnText = 'Upgrade to Voyager';
-            primaryBtnHref = '/app/dashboard'; // The dashboard billing tab manages upgrades
+            if (isThisDestination && previewDetails?.reason === 'limit_reached') {
+              // Explorer has exhausted monthly previews limit
+              titleText = '🔒 FREE PREVIEWS EXHAUSTED';
+              subtitleText = '3 / 3 MONTHLY LIMIT REACHED';
+              descriptionText = 'You have used all 3 free destination previews for this month. Upgrade to Voyager for unlimited coordinates, vaccine checkers, and real-time medical dossiers.';
+              primaryBtnText = 'Upgrade to Voyager';
+              primaryBtnHref = '/app/dashboard?tab=billing';
+            } else {
+              // Logged in Explorer Tier Custom Message
+              titleText = '🔒 VOYAGER PORTAL LOCKED';
+              subtitleText = 'UPGRADE REQUIRED';
+              descriptionText = 'Your Explorer plan preview does not cover this travel dossier. Upgrade your coordinates to unlock full directories and real-time medical vectors.';
+              primaryBtnText = 'Upgrade to Voyager';
+              primaryBtnHref = '/app/dashboard'; // The dashboard billing tab manages upgrades
+            }
           } else if (userState.tier === 'voyager' && requiredTier === 'elite') {
             // Logged in Voyager viewing Elite exclusive material
             titleText = '👑 ELITE HEALTH VAULT';
