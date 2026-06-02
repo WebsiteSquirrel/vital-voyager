@@ -177,6 +177,85 @@
       .dossier-authorized[data-gate-action="hide"] {
         display: revert !important;
       }
+
+      /* Card Lock Overlay */
+      .dossier-card-lock-overlay {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: rgba(10, 20, 38, 0.88) !important;
+        backdrop-filter: blur(8px) !important;
+        -webkit-backdrop-filter: blur(8px) !important;
+        border: 1px solid rgba(201, 168, 76, 0.15) !important;
+        padding: 20px !important;
+        text-align: center !important;
+        z-index: 50 !important;
+        border-radius: 4px !important;
+        animation: dossierFadeIn 0.4s ease forwards !important;
+      }
+
+      .dossier-card-lock-icon {
+        font-size: 24px !important;
+        margin-bottom: 8px !important;
+        color: #c9a84c !important;
+        filter: drop-shadow(0 0 8px rgba(201, 168, 76, 0.3)) !important;
+      }
+
+      .dossier-card-lock-title {
+        color: #ffffff !important;
+        font-family: 'Jost', Arial, sans-serif !important;
+        font-size: 14px !important;
+        font-weight: 500 !important;
+        letter-spacing: 0.05em !important;
+        text-transform: uppercase !important;
+        margin: 0 0 6px 0 !important;
+      }
+
+      .dossier-card-lock-tagline {
+        color: #c9a84c !important;
+        font-family: 'Jost', Arial, sans-serif !important;
+        font-size: 10px !important;
+        letter-spacing: 0.12em !important;
+        text-transform: uppercase !important;
+        margin-bottom: 12px !important;
+        font-weight: 600 !important;
+      }
+
+      .dossier-card-lock-btn {
+        background-color: #c9a84c !important;
+        color: #0f1e35 !important;
+        border: 1px solid #c9a84c !important;
+        font-family: 'Jost', Arial, sans-serif !important;
+        font-size: 10px !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.12em !important;
+        text-transform: uppercase !important;
+        padding: 8px 16px !important;
+        cursor: pointer !important;
+        text-decoration: none !important;
+        transition: all 0.3s ease !important;
+        border-radius: 0px !important;
+      }
+
+      .dossier-card-lock-btn:hover {
+        background-color: transparent !important;
+        color: #c9a84c !important;
+        box-shadow: 0 0 10px rgba(201, 168, 76, 0.3) !important;
+      }
+
+      .dossier-card-gated-blurred {
+        filter: blur(6px) !important;
+        pointer-events: none !important;
+        user-select: none !important;
+        opacity: 0.6 !important;
+        transition: all 0.4s ease !important;
+      }
     `;
     const styleNode = document.createElement('style');
     styleNode.innerHTML = css;
@@ -200,7 +279,8 @@
       authenticated: false,
       fullName: '',
       email: '',
-      tier: 'guest'
+      tier: 'guest',
+      unlockedDestinations: []
     };
 
     // Fetch user session state from Next.js relative endpoint
@@ -213,7 +293,8 @@
             authenticated: true,
             fullName: data.fullName,
             email: data.email,
-            tier: data.tier || 'explorer'
+            tier: data.tier || 'explorer',
+            unlockedDestinations: data.unlockedDestinations || []
           };
         }
       }
@@ -223,9 +304,14 @@
 
     const userTierWeight = TIER_WEIGHTS[userState.tier] || 0;
 
-    // Resolve destination slug from document if present
-    const destinationSlug = document.body.getAttribute('data-destination-slug') ||
-                            document.querySelector('[data-destination-slug]')?.getAttribute('data-destination-slug');
+    // Resolve destination slug from document body or unique page-level attribute (avoiding matching catalog cards)
+    let destinationSlug = document.body.getAttribute('data-destination-slug');
+    if (!destinationSlug) {
+      const slugElements = document.querySelectorAll('[data-destination-slug]');
+      if (slugElements.length === 1 && !slugElements[0].hasAttribute('data-destination-card')) {
+        destinationSlug = slugElements[0].getAttribute('data-destination-slug');
+      }
+    }
 
     let previewAllowed = false;
     let previewDetails = null;
@@ -355,6 +441,54 @@
         if (existingOverlay) existingOverlay.remove();
       }
     });
+
+    // C. Handle Destination Card Gating on Catalog Pages
+    if (userState.authenticated && userState.tier === 'explorer' && userState.unlockedDestinations.length >= 3) {
+      // Find all elements representing catalog cards
+      const cards = document.querySelectorAll('[data-destination-card], [data-destination-slug]');
+      
+      cards.forEach(card => {
+        // Exclude page-level template root components
+        if (card === document.body || card.getAttribute('id') === 'dossier-detail-root') return;
+        
+        // Exclude the current page dossier container if viewing a detail page
+        const cardSlug = card.getAttribute('data-destination-card') || card.getAttribute('data-destination-slug');
+        if (!cardSlug) return;
+        if (destinationSlug && cardSlug === destinationSlug) return;
+
+        // If the destination is not in their unlocked list, hide or overlay a lock
+        if (!userState.unlockedDestinations.includes(cardSlug)) {
+          const cardAction = card.getAttribute('data-card-action') || 'lock';
+          
+          if (cardAction === 'hide') {
+            card.style.setProperty('display', 'none', 'important');
+          } else {
+            // Apply card lock styles
+            card.classList.add('dossier-gated-container');
+            
+            // Blur direct children (skipping the lock overlay itself)
+            Array.from(card.children).forEach(child => {
+              if (!child.classList.contains('dossier-card-lock-overlay')) {
+                child.classList.add('dossier-card-gated-blurred');
+              }
+            });
+
+            // Add the lock overlay if not already injected
+            if (!card.querySelector('.dossier-card-lock-overlay')) {
+              const cardOverlay = document.createElement('div');
+              cardOverlay.className = 'dossier-card-lock-overlay';
+              cardOverlay.innerHTML = `
+                <div class="dossier-card-lock-icon">🔒</div>
+                <h4 class="dossier-card-lock-title">Dossier Locked</h4>
+                <span class="dossier-card-lock-tagline">Explorer Limit Reached</span>
+                <a href="/app/dashboard?tab=billing" class="dossier-card-lock-btn">Upgrade</a>
+              `;
+              card.appendChild(cardOverlay);
+            }
+          }
+        }
+      });
+    }
   };
 
   // Run on page load

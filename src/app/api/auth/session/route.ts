@@ -46,11 +46,35 @@ export async function GET(request: NextRequest) {
       tier = await syncSubscriptionWithStripe(supabase, user.id, profile)
     }
 
+    // Resolve unique destination slugs unlocked in the current calendar month for Explorer travelers
+    let unlockedDestinations: string[] = []
+    if (tier === 'explorer') {
+      try {
+        const startOfMonth = new Date()
+        startOfMonth.setDate(1)
+        startOfMonth.setHours(0, 0, 0, 0)
+        const startOfMonthISO = startOfMonth.toISOString()
+
+        const { data: views, error: viewsError } = await supabase
+          .from('destination_previews')
+          .select('destination_slug')
+          .eq('user_id', user.id)
+          .gte('viewed_at', startOfMonthISO)
+
+        if (!viewsError && views) {
+          unlockedDestinations = Array.from(new Set(views.map((v: any) => v.destination_slug)))
+        }
+      } catch (err) {
+        console.warn('Failed to query destination previews in session API:', err)
+      }
+    }
+
     return NextResponse.json({
       authenticated: true,
       fullName,
       email,
-      tier
+      tier,
+      unlockedDestinations
     })
   } catch (error: any) {
     console.error('Session endpoint error:', error)

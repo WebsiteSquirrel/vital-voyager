@@ -183,6 +183,19 @@ To hide a "Contact Medical Director" button completely if the user is not an **E
 
 ---
 
+### Example C: Destination Card Gating (on Catalog / Directory pages)
+When travelers on the **Explorer (Free)** tier have used all 3 of their monthly destination previews, you can hide or overlay a lock on all other cards they haven't yet unlocked.
+
+1. Select the card wrapper container element inside your Webflow Collection List.
+2. Under **Custom Attributes**, add:
+   * **Name:** `data-destination-card`
+   * **Value:** Click the **`+` (Add Field)** button and select the CMS item **Slug** (e.g., `greece`, `ireland`, `germany`).
+3. *(Optional)* Add a second custom attribute to specify the locked behavior:
+   * **Name:** `data-card-action`
+   * **Value:** `lock` (default, blurs card contents and displays a small gold lock overlay with an "Upgrade" CTA) or `hide` (instantly hides the card from the grid entirely).
+
+---
+
 ## 🔧 Developer Customization Options
 
 If you need to change the style or copy of the gating overlays, open the gating SDK:
