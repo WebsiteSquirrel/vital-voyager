@@ -1,80 +1,111 @@
 # 🛡️ Vital Voyager — System & Database Design Documentation
 
-This is the living **System Architecture and Database Design** guide for the **Vital Voyager** portal. It outlines how components are structured, how tables are modeled, how data flows between our backend systems, and the design rules for our upcoming gating and Stripe integrations.
-
-Keep this file updated as we expand our database tables and implement new backend APIs!
+This is the master **System Architecture and Database Design** guide for the **Vital Voyager** portal. It outlines how components are structured, how tables are modeled, how data flows between our backend systems, and the implementation details of our gating and Stripe integrations.
 
 ---
 
-## 🗺️ 1. Core System Architecture
+## 🗺️ 1. High-Level Layered Architecture
 
-Vital Voyager is a highly efficient hybrid system built on top of **Webflow** (visual interface) and **Next.js & Supabase** (application logic & secure data layers).
+Vital Voyager utilizes a strict layered architecture dividing visual composition, edge routing, user data storage, and payment workflows.
 
+```mermaid
+graph TD
+    A[Visitor / Client] -->|HTTP Request| B(Webflow Layer)
+    B -->|Proxy Route /app| C(Webflow Cloud / Next.js Layer)
+    C -->|Secure API / Auth Session| D[Supabase Layer]
+    C -->|Webhook / API Calls| E[Stripe Layer]
+    D -->|Postgres Trigger Sync| D
+    E -->|Real-Time Status Sync| C
 ```
-               +--------------------------------------+
-               |      Webflow Marketing Site (/)      |
-               |  - Displays product details & tiers  |
-               |  - Relative links redirect users to  |
-               |    app with query parameters         |
-               +------------------+-------------------+
-                                  |
-                                  v
-+---------------------------------+---------------------------------+
-|                       NEXT.JS PORTAL (/app)                       |
-|                                                                   |
-|   +--------------------------+         +-----------------------+  |
-|   |    Server Components     |         |   Client Components   |  |
-|   |  - Server-side auth gating|         |  - Forms (Signup/Login)|  |
-|   |  - Secure database query |         |  - Suspense parameters |  |
-|   +--------------+-----------+         +-----------+-----------+  |
-|                  |                                 |              |
-|                  +----------------+----------------+              |
-|                                   |                               |
-|                                   v                               |
-|                       Next.js Server Actions                      |
-|                       - 'use server' gateway                      |
-|                       - RPC communication                         |
-+-----------------------------------+-------------------------------+
-                                    |
-                                    v
-+-----------------------------------+-------------------------------+
-|                        SUPABASE BACKEND                           |
-|                                                                   |
-|   +--------------------------+         +-----------------------+  |
-|   |      Supabase Auth       |         |   Postgres database   |  |
-|   |  - Session cookies       | ------> |  - public.profiles    |  |
-|   |  - raw_user_meta_data    | trigger |  - secure RLS policies|  |
-|   +--------------------------+         +-----------------------+  |
-+-------------------------------------------------------------------+
-```
+
+### 🎨 Webflow Layer
+The public-facing marketing and content delivery system.
+* **Responsibilities:**
+  * Marketing landing pages and SEO content.
+  * Webflow CMS collections containing all Destination Dossiers and country-specific travel health profiles.
+  * Publicly accessible content templates.
+* **Rule:** Destination and dossier content must remain inside Webflow CMS. Do **not** migrate this content into Supabase.
+
+### ⚡ Webflow Cloud Layer (Next.js Application)
+The secure application container hosted under the `/app` basepath.
+* **Responsibilities:**
+  * User Authentication routes (`/app/login`, `/app/signup`, `/app/signup/verify`).
+  * Traveler Profile Management Dashboard (`/app/dashboard`).
+  * Entitlement middleware, security gateways, and session management.
+  * Stripe Checkout Session creation and customer portal integration.
+  * Dynamic checking endpoints (`/app/api/auth/session` and `/app/api/destinations/preview`).
+
+### 🛢️ Supabase Layer (Database & RLS)
+The single source of truth for user profile states, system tracking, and authentication records.
+* **Responsibilities:**
+  * Secure auth sessions (Supabase SSR).
+  * Profile attributes (`public.profiles`).
+  * Free destination preview usage ledger (`public.destination_previews`).
+  * Row Level Security (RLS) policies enforcing data boundaries.
+  * Internal PostgreSQL database triggers executing synchronizations.
+
+### 💳 Stripe Layer (Payment Gateway)
+The PCI-compliant merchant terminal.
+* **Responsibilities:**
+  * Hosting Checkout screens.
+  * Customer subscription cycles and payment status ledger.
+  * Webhook emission for subscription updates and deletions.
+  * Customer portal self-service plan management.
 
 ---
 
 ## 🛢️ 2. Database Schema Model
 
-Our database is designed to automatically sync registration metrics from Supabase Auth into our custom public workspace tables using Postgres database triggers.
+The database is built on PostgreSQL inside Supabase, utilizing strict Row Level Security (RLS) and automatic synchronizations.
+
+```mermaid
+erDiagram
+    auth_users ||--|| profiles : "id references id"
+    auth_users ||--o{ destination_previews : "user_id references id"
+    profiles {
+        uuid id PK
+        text email
+        text full_name
+        text phone
+        text emergency_contact_name
+        text emergency_contact_phone
+        text subscription_tier
+        text avatar_url
+        text stripe_customer_id
+        text stripe_subscription_id
+        timestampz updated_at
+    }
+    destination_previews {
+        uuid id PK
+        uuid user_id FK
+        text destination_slug
+        timestampz viewed_at
+    }
+```
 
 ### 📋 Table: `public.profiles`
-This table represents the secure traveler dashboard accounts, directly linked to Supabase's authentication records.
+Stores custom traveler coordinates. Automatically synchronized with `auth.users` on signup.
 
 | Column Name | Data Type | Default Value | Constraints / Foreign Keys | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` 🔑 | `uuid` | *None* | `PRIMARY KEY`, `references auth.users on delete cascade` | Links directly to the auth user ID. Deleted if user account is deleted. |
-| `email` | `text` | *None* | *None* | Traveler's authenticated email address. |
-| `full_name` | `text` | `""` | *None* | Traveler's first and last name collected on registration. |
-| `phone` | `text` | `""` | *None* | Contact phone number. |
-| `emergency_contact_name` | `text` | `""` | *None* | Name of emergency contact person. |
-| `emergency_contact_phone` | `text` | `""` | *None* | Phone number of emergency contact person. |
-| `subscription_tier` | `text` | `'explorer'` | *None* | Current membership tier (`explorer`, `voyager`, or `elite`). |
-| `updated_at` | `timestampz` | `timezone('utc', now())` | `not null` | Last time the profile record was updated. |
+| `id` 🔑 | `uuid` | *None* | `PRIMARY KEY`, `references auth.users(id) on delete cascade` | Links directly to the auth user ID. |
+| `email` | `text` | *None* | *None* | Traveler's email address. |
+| `full_name` | `text` | `""` | *None* | Traveler's first and last name. |
+| `phone` | `text` | `""` | *None* | Primary contact number. |
+| `emergency_contact_name`| `text` | `""` | *None* | Name of emergency contact. |
+| `emergency_contact_phone`| `text` | `""` | *None* | Phone number of emergency contact. |
+| `subscription_tier` | `text` | `'explorer'` | *None* | Active tier: `explorer`, `voyager`, or `elite`. |
+| `avatar_url` | `text` | *None* | *None* | Base64-encoded profile picture. |
+| `stripe_customer_id` | `text` | *None* | *None* | Linked Stripe Customer ID. |
+| `stripe_subscription_id`| `text` | *None* | *None* | Stored Stripe Subscription ID. |
+| `updated_at` | `timestamp with time zone` | `now()` | `not null` | Last modification time. |
 
 #### 🔒 Row Level Security (RLS) Policies
-To protect user privacy, the profiles table has **Row Level Security** enabled. Users can only see or edit their own profile rows:
-* **Select Policy:** `auth.uid() = id` (A user can only read their own row)
-* **Update Policy:** `auth.uid() = id` (A user can only edit/update their own row)
+* **Select Policy:** `auth.uid() = id` (Users can only query their own row).
+* **Update Policy:** `auth.uid() = id` (Users can only update their own row).
 
-#### ⚡ Automatic Sync trigger Function
-An automated Postgres database function is triggered instantly after any insert statement occurs on the internal `auth.users` table:
+#### ⚡ postgres trigger Function: `public.handle_new_user`
+Fires instantly `after insert` on the internal `auth.users` table:
 ```sql
 create or replace function public.handle_new_user()
 returns trigger
@@ -95,61 +126,117 @@ begin
 end;
 $$ language plpgsql;
 ```
+*Migration script:* [setup_profiles.sql](file:///Users/toqeer/Downloads/vital-voyager/setup_profiles.sql)
 
 ---
 
-## 🛡️ 3. Membership Gating Design Matrix
+### 📋 Table: `public.destination_previews`
+Tracks dynamic destination dossier previews unlocked by Explorer tier users.
 
-The portal determines which content a traveler is allowed to view by mapping their `subscription_tier` value against dossier requirements.
+| Column Name | Data Type | Default Value | Constraints / Foreign Keys | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` 🔑 | `uuid` | `gen_random_uuid()` | `PRIMARY KEY` | Unique entry identifier. |
+| `user_id` | `uuid` | *None* | `references auth.users(id) on delete cascade` | Links view history to the traveler. |
+| `destination_slug` | `text` | *None* | *None* | Dynamic slug of the Webflow CMS dossier. |
+| `viewed_at` | `timestamp with time zone` | `now()` | `not null` | Timestamp when the preview was registered. |
 
-| Membership Tier | Database Code | Access Level | Restricted Features / Dossiers |
-| :--- | :--- | :--- | :--- |
-| **Free (Explorer)** | `explorer` | **Level 1 (Preview)** | • Limited country brief previews (max 3/mo)<br>• Basic packing kit recommendations<br>❌ Vaccine alerts locked<br>❌ Offline access locked |
-| **Monthly (Voyager)**| `voyager` | **Level 2 (Standard)** | • Unlimited country dossier unlocks<br>• Real-time vaccine alert systems<br>• Full travel education library<br>• Offline mobile briefing downloads |
-| **Annual (Elite)** | `elite` | **Level 3 (VIP)** | • All Voyager level briefs & vaccine alert systems<br>• Exclusive medical director consultation access<br>• Priority travel kit store discounts (20% off)<br>• VIP annual health travel debrief summaries |
+#### 🔒 Row Level Security (RLS) Policies
+* **Select Policy:** `auth.uid() = user_id` (Users can view their own preview ledger).
+* **Insert Policy:** `auth.uid() = user_id` (Users can only register views under their own ID).
 
-### 🛠️ Gating Check Implementation Pattern (Next.js)
-To restrict folders or routes on the server side before layout loads, we use a simple middleware check helper:
-```typescript
-// Example secure routing gating check
-const { data: profile } = await supabase.from('profiles').select('subscription_tier').single();
-const userTier = profile?.subscription_tier || 'explorer';
-
-if (requiresVoyagerAccess && userTier === 'explorer') {
-  redirect('/dashboard/upgrade?reason=locked-dossier');
-}
-```
+*Migration script:* [add_destination_previews.sql](file:///Users/toqeer/Downloads/vital-voyager/add_destination_previews.sql)
 
 ---
 
-## 💳 4. Stripe Subscription Sync Data Flow (Future Phase)
+## 🔑 3. Membership Architecture & Access Matrix
 
-When we integrate payments in Phase 4, the data flow will sync automatically between Stripe's checkout portal and our Supabase tables:
+Vital Voyager uses a tier-based permissions model matching pricing levels to specific platform access rules.
+
+| Membership Tier | Database Key | Access Level | Permissions / Limits | Upgrade Path |
+| :--- | :--- | :--- | :--- | :--- |
+| **Explorer** (Free) | `explorer` | Level 1 | • Max 3 unique destination dossier previews per calendar month.<br>• General emergency checklists.<br>❌ Detailed medical alert feeds are blurred. | Redirects to Stripe Checkout for **Voyager** or **Elite** upgrade. |
+| **Voyager** (Monthly) | `voyager` | Level 2 | • Unlimited destination dossier previews.<br>• Real-time medical alerts and vaccine trackers.<br>• Offline dossier PDF briefing downloads. | Upgrade to **Elite** annual tier via Stripe Customer Portal. |
+| **Elite** (Annual VIP) | `elite` | Level 3 | • All Voyager standard perks.<br>• Exclusive priority support.<br>• Direct medical director consultation booking features. | Manage subscription status via Stripe Customer Portal. |
+
+---
+
+## 💳 4. Stripe Subscription Sync Engine
+
+To prevent users from circumventing paywalls or keeping premium privileges after their subscription ends (due to canceled, failed, or disputed charges), Vital Voyager uses a **dual-layer sync architecture**:
 
 ```
-[ Traveler ] 
-    | 
-    v 
-Clicks "Upgrade" on Dashboard 
-    | 
-    v 
-Redirected to Next.js API endpoint (/app/api/checkout) 
-    | 
-    v 
-Stripe Hosted checkout Screen (secure card input) 
-    | 
-    v 
-Success! Stripe shoots a POST request to Webhook 
-    | 
-    v 
-Next.js Webhook handler (/app/api/webhooks/stripe) 
-  - Verifies Stripe cryptographic signature 
-  - Decrypts custom metadata (metadata.userId) 
-    | 
-    v 
-Updates Supabase Profiles table 
-  - Sets subscription_tier = 'voyager' or 'elite' 
-  - Unlocks full destination dossiers instantly!
+[Webhooks (Push)] -----------> [Stripe API] <----------- [Self-Healing Engine (Pull)]
+         |                                                           |
+         v                                                           v
+  Intercepts events                                          Validates live status
+  (customer.subscription.deleted)                            at page loads/session checks
+         |                                                           |
+         +-------------------> [Supabase Profiles] <-----------------+
 ```
 
-This system ensures that Stripe handles the heavy cryptographic weight of PCI compliance and card tokens, keeping our local databases clean, lightweight, and completely secure!
+### 1. Webhook Synchronization (Push Layer)
+* **API Route:** `src/app/api/billing/webhook/route.ts` (Refer to code: [route.ts](file:///Users/toqeer/Downloads/vital-voyager/src/app/api/billing/webhook/route.ts))
+* **Event Handlers:**
+  * `checkout.session.completed`: Sets profile tier, `stripe_customer_id`, and `stripe_subscription_id`. Automatically cancels old duplicate subscriptions.
+  * `customer.subscription.updated`: Maps price ID to `voyager` or `elite`. If subscription status becomes unpaid, past_due, or canceled, sets tier to `explorer`.
+  * `customer.subscription.deleted`: Immediately downgrades the traveler profile to `explorer`.
+
+### 2. Page-Load Self-Healing Engine (Pull Layer / Passive Protection)
+Webhooks can fail or lag. To ensure absolute paywall consistency, the application verifies the user's active Stripe subscription in real-time on key transitions:
+1. **Auth Session Fetch:** When the client-side SDK (`gating.js`) calls `/app/api/auth/session` (Refer to code: [route.ts](file:///Users/toqeer/Downloads/vital-voyager/src/app/api/auth/session/route.ts)).
+2. **Dashboard Render:** When rendering `/app/dashboard` (Refer to code: [page.tsx](file:///Users/toqeer/Downloads/vital-voyager/src/app/dashboard/page.tsx)).
+3. **Stripe Direct Sync Check:** Run via `syncSubscriptionWithStripe()` (Refer to code: [stripe-sync.ts](file:///Users/toqeer/Downloads/vital-voyager/src/lib/stripe-sync.ts)).
+
+* **Core Logic of `syncSubscriptionWithStripe`:**
+  * Checks if `stripe_customer_id` exists in the database record. If not, tier is set to `explorer`.
+  * Queries Stripe subscriptions for the customer.
+  * If an active subscription (`status = 'active' | 'trialing'` and `cancel_at_period_end = false`) is resolved, price ID determines the tier. If database value is stale, updates database and user session metadata.
+  * If no active subscription is found and the database claims premium status, downgrades database tier to `explorer` and clears session metadata.
+
+---
+
+## 🏛️ 5. Destination & Dossier Architecture
+
+* **Destination Dossier Pages:** Served under `/destinations` and `/destinations/[slug]` (Webflow template directory).
+* **CMS Ownership:** Webflow CMS owns all destination and dossier page content.
+* **Gated Content Strategy:**
+  * The pages load fully under Webflow's engine.
+  * The page imports the client-side gating SDK `gating.js`.
+  * Gated sections use custom HTML attributes.
+  * Unauthenticated users or inadequate tiers have the contents blurred using a glassmorphic filter (`filter: blur(14px)`), and a custom overlay is injected.
+  * Preview tracking is verified via `/app/api/destinations/preview` and stored in `public.destination_previews`.
+
+---
+
+## 🗺️ 6. Future Gated Content Roadmap
+
+```mermaid
+gantt
+    title Gated Content Roadmap Phases
+    dateFormat  YYYY-MM-DD
+    section Phase 1 (Done)
+    Auth & Dashboard Initialization :active, 2026-05-01, 2026-05-15
+    section Phase 2 (Done)
+    Dossier Gating & Blurs       :active, 2026-05-16, 2026-05-30
+    section Phase 3 (Done)
+    Explorer Preview Limits (3/mo) :active, 2026-06-01, 2026-06-02
+    section Phase 4 (Done)
+    Stripe Subscriptions & Sync  :active, 2026-06-02, 2026-06-03
+```
+
+### Phase 1: Authentication, Dashboard, and Membership State (Complete)
+* Complete setup of Supabase Auth SSR, database schema, and profile sync.
+* Complete development of `/app/dashboard` and profile update actions.
+
+### Phase 2: Dossier Gating, Blur Overlays, and Membership Checks (Complete)
+* Deploy client-side gating SDK (`gating.js`) targeting custom Webflow attributes.
+* Integrate pre-paint CSS blur filters to eliminate Flickers of Ungated Content (FUC).
+
+### Phase 3: Explorer Preview Limits and Usage Tracking (Complete)
+* Create `public.destination_previews` table.
+* Build destination preview endpoints tracking unique monthly visits.
+* Update SDK to blur and lock card elements when limits are exhausted.
+
+### Phase 4: Stripe Subscriptions, Webhooks, and Tier Sync (Complete / Active)
+* Connect Stripe API checkout and portal endpoints.
+* Deploy real-time webhook listeners and passive self-healing synchronization on page loads.

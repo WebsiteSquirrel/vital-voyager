@@ -1,6 +1,29 @@
 # 🛡️ Vital Voyager Portal
 
-Welcome to the **Vital Voyager Portal**—an elite, secure destination health dossier and travel membership application. This portal pairs the stunning visual design power of **Webflow** with the secure database and authentication layer of **Next.js (App Router)** and **Supabase (SSR)**.
+Welcome to the **Vital Voyager Portal**—an elite, secure destination health dossier and travel membership application. This portal pairs the visual styling power of **Webflow** with the secure database and authentication layer of **Next.js (App Router)** and **Supabase (SSR)**, backed by **Stripe** for subscription management.
+
+---
+
+## 🗺️ Executive Project Overview
+
+### What is Vital Voyager?
+Vital Voyager is a premium travel health portal that secures, gates, and displays critical health dossiers, vaccination checklists, and clinic directories for travelers. It allows users to register, manage their profiles, select subscription options, and view restricted destination dossiers.
+
+### Business Goals
+* Provide travelers with verified, high-quality, destination-specific medical dossiers.
+* Enforce a premium membership paywall that restricts detailed data access based on active tiers.
+* Enable rapid iteration and design changes on marketing pages via Webflow DevLink without breaking application security.
+
+### Membership Model
+* **Explorer (Free):** Access to basic checklists and up to 3 unique destination dossier previews per calendar month.
+* **Voyager (Monthly):** Access to unlimited destination dossiers, real-time medical alert feeds, and offline PDF briefing downloads.
+* **Elite (Annual VIP):** All Voyager perks plus direct consultation booking options with the platform's medical directors.
+
+### Technology Stack
+* **Frontend Design:** Webflow (integrated into Next.js using Webflow DevLink).
+* **Application Framework:** Next.js (App Router, hosted under `/app`).
+* **Database & Auth:** Supabase (PostgreSQL with RLS, Supabase SSR authentication).
+* **Payment Gateways:** Stripe (Checkout, Customer Billing Portal, and Webhooks).
 
 ---
 
@@ -10,38 +33,40 @@ Welcome to the **Vital Voyager Portal**—an elite, secure destination health do
 * ✍️ **Frictionless Signup Pre-filling:** Integrates seamlessly with your Webflow marketing landing pages. Passing parameters in the URL (e.g. `/app/signup?email=user@test.com&tier=voyager`) dynamically pre-populates forms and selects the correct package option.
 * 🔒 **Secure Dossier Vault (`/app/dashboard`):** A server-side protected user panel showing active account information. Access is restricted using secure firewalls that block and redirect unauthorized users before any assets are downloaded.
 * ✉️ **Dynamic Email Verification:** Full email signup confirmation workflow powered by Supabase SSR email actions and backend code exchange callback routers.
-* 🎨 **Smooth Webflow DevLink Integration:** Synchronized visual assets directly from Webflow with specialized layout shift optimizations (zero-jerk load) on desktop viewports.
-* 🛡️ **Premium Dossier Content Gating (`gating.js`):** Client-side gating integration script for Webflow CMS pages. Restricts access by blurring or hiding elements based on visitor subscription levels (`guest`, `explorer`, `voyager`, or `elite`).
+* 🛡️ **Premium Gating SDK (`gating.js`):** Client-side gating integration script for Webflow CMS pages. Restricts access by blurring or hiding elements based on visitor subscription levels (`guest`, `explorer`, `voyager`, or `elite`).
+* 💳 **Stripe Sync Engine:** A robust dual-layer sync engine combining real-time webhooks and page-load self-healing checks to ensure paywall consistency and prevent unauthenticated gating bypasses.
 
 ---
 
-## 🗺️ Project Structure
+## 🗂️ Project Directory Map
 
-Here is a simplified directory map of the application:
+Here is an overview folder tree of the application:
 ```text
 .
+├── setup_profiles.sql             # SQL script for profiles table & triggers
+├── add_destination_previews.sql   # SQL script for preview ledger table
+├── add_avatar_column.sql          # SQL script for avatar schema update
 ├── public/
-│   └── gating.js                      # Premium gating client script for Webflow
+│   └── gating.js                  # Premium gating client script for Webflow
 ├── src/
 │   ├── app/
-│   │   ├── auth/
-│   │   │   ├── actions.ts             # Secure server actions (signup, login, signout)
-│   │   │   └── callback/              # Callback router to exchange verification code
-│   │   ├── dashboard/                 # Secure customer portal console
-│   │   ├── login/                     # Secure login screen
-│   │   ├── signup/                    # Signup form with parameter prefill logic
-│   │   │   └── verify/                # Post-signup email verification page
-│   │   ├── globals.css                # Global CSS styles & Webflow override hooks
-│   │   ├── layout.tsx                 # Root layout injecting Webflow styles & fonts
-│   │   └── page.tsx                   # Smart gateway redirector
+│   │   ├── auth/                  # Secure actions (signup, login, signout)
+│   │   │   └── callback/          # Email verification callback handler
+│   │   ├── api/                   # REST API routes (session, preview, checkout, webhook)
+│   │   ├── dashboard/             # Secure traveler portal console
+│   │   ├── login/                 # Secure login screen
+│   │   ├── signup/                # Signup form with parameter prefill logic
+│   │   │   └── verify/            # Post-signup email verification page
+│   │   ├── globals.css            # Global CSS styles & Webflow overrides
+│   │   ├── layout.tsx             # Root layout injecting Webflow styles
+│   │   └── page.tsx               # Smart gateway redirector
 │   ├── lib/
-│   │   └── supabase/                  # Server and browser client initialization
-│   ├── webflow/                       # Synchronized components generated by DevLink
-│   └── middleware.ts                  # Silent global session refresher
-├── DEVELOPER_DOCUMENTATION.md         # In-depth technical breakdown and guide
-├── GATING_INSTRUCTIONS.md             # Guide on gating Webflow elements using attributes
-├── package.json
-└── webflow.json
+│   │   ├── supabase/              # Supabase server and browser client initializers
+│   │   └── stripe-sync.ts         # Stripe synchronization validation engine
+│   └── webflow/                   # Synchronized components generated by Webflow DevLink
+├── DEVELOPER_DOCUMENTATION.md         # In-depth application and routing guide
+├── SYSTEM_DESIGN.md                   # Database models, RLS policies, and Stripe sync flows
+└── GATING_INSTRUCTIONS.md             # Custom HTML attributes and Webflow gating setups
 ```
 
 ---
@@ -60,12 +85,18 @@ npx webflow devlink export
 ```
 
 ### 2. Configure Environment Variables
-Create a local environment file (`.env` or configure your Cloudflare variables) with your Supabase credentials:
+Create a local environment file (`.env` or configure your Cloudflare variables) with your credentials:
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
+SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
+
+STRIPE_SECRET_KEY=your_stripe_secret_key
+STRIPE_WEBHOOK_SECRET=your_stripe_webhook_secret
+
+NEXT_PUBLIC_STRIPE_VOYAGER_PRICE_ID=price_voyager_monthly_id
+NEXT_PUBLIC_STRIPE_ELITE_PRICE_ID=price_elite_yearly_id
 ```
 
 ### 3. Install and Run Locally
@@ -75,7 +106,7 @@ Install dependencies and run the Next.js development server:
 # Install dependencies
 npm install
 
-# Start local server (http://localhost:3000/app)
+# Start local server (runs locally on http://localhost:3000/app)
 npm run dev
 ```
 
@@ -94,9 +125,10 @@ npm run dev
 
 ---
 
-## 📘 In-Depth Technical Guide
-For a file-by-file breakdown, server logic explanations, visual routing flows, and a **"Vibe Coding" cheat-sheet** to easily add new registration fields or customize redirect behaviors, please refer directly to the developer guide:
+## 📘 Detailed Guides & Reference Manuals
 
-👉 **[DEVELOPER_DOCUMENTATION.md](file:///Users/muhammadtoqeeriqbal/vital-voyager-app/vital-voyager/DEVELOPER_DOCUMENTATION.md)**
-👉 **[GATING_INSTRUCTIONS.md](file:///Users/muhammadtoqeeriqbal/vital-voyager-app/vital-voyager/GATING_INSTRUCTIONS.md)**
+For in-depth explanations on system behaviors, database configurations, and gating variables, refer to the following dedicated manuals:
 
+* 👉 **[DEVELOPER_DOCUMENTATION.md](file:///Users/toqeer/Downloads/vital-voyager/DEVELOPER_DOCUMENTATION.md)** - Next.js configurations, routing files guide, auth flows, and AI Assistant rules.
+* 👉 **[SYSTEM_DESIGN.md](file:///Users/toqeer/Downloads/vital-voyager/SYSTEM_DESIGN.md)** - Supabase tables schemas, RLS policies, PostgreSQL triggers, and Stripe sync architecture.
+* 👉 **[GATING_INSTRUCTIONS.md](file:///Users/toqeer/Downloads/vital-voyager/GATING_INSTRUCTIONS.md)** - Custom Webflow attributes gating, layout shift optimizations, and overlays.
