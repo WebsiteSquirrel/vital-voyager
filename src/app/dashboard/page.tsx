@@ -198,7 +198,7 @@ export default async function DashboardPage({
     <div className={`${DEVLINK_SCOPE_CLASS} dashboard-wrapper`}>
       
       {/* Render actual Webflow-designed Navbar at the top of the page */}
-      <Navbar authenticated={true} />
+      <Navbar />
 
       {/* Main Dashboard Space */}
       <main className="dashboard-main">
