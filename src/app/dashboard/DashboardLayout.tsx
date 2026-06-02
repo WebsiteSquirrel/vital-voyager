@@ -156,7 +156,7 @@ export function DashboardLayout({
       setCardExpiryElement(null);
       setCardCvcElement(null);
     };
-  }, [stripeInstance, showCardForm, paymentTab, isModalOpen]);
+  }, [stripeInstance, showCardForm, paymentTab, isModalOpen, isLoadingCard]);
 
   // Load saved payment method details when opening modal
   useEffect(() => {
