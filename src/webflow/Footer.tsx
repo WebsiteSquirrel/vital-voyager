@@ -86,7 +86,7 @@ export function Footer({}: FooterProps) {
                     <Link
                       block={""}
                       button={false}
-                      className={"footer_link"}
+                      className={"footer_link hide"}
                       options={{
                         href: "#",
                       }}

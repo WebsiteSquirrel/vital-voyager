@@ -26,16 +26,14 @@ const _interactionsData = JSON.parse(
 /**
  * Props for {@link Navbar}
  */
-export type NavbarProps = {
-  authenticated?: boolean;
-};
+export type NavbarProps = {};
 
 /**
  * Navbar
  *
  * @see {@link https://vital-voyager-github.design.webflow.com | Source site in Webflow}
  */
-export function Navbar({ authenticated = false }: NavbarProps) {
+export function Navbar({}: NavbarProps) {
   _interactions.useInteractions(_interactionsData);
 
   return (
@@ -91,12 +89,22 @@ export function Navbar({ authenticated = false }: NavbarProps) {
                 button={false}
                 className={"navbar2_link"}
                 options={{
+                  href: "/",
+                }}
+              >
+                {"HOME"}
+              </Link>
+              <Link
+                block={""}
+                button={false}
+                className={"navbar2_link"}
+                options={{
                   href: "/destinations",
                 }}
               >
                 {"Destinations"}
               </Link>
-              <Block className={"coming-soon_link"} tag={"div"}>
+              <Block className={"coming-soon_link hide"} tag={"div"}>
                 <NavbarLink
                   className={"navbar2_link"}
                   options={{
@@ -136,36 +144,32 @@ export function Navbar({ authenticated = false }: NavbarProps) {
               </NavbarLink>
             </NavbarMenu>
             <Block className={"navbar2_button-wrapper"} tag={"div"}>
-              {!authenticated && (
-                <Block className={"hide-tablet"} tag={"div"}>
-                  <Link
-                    block={""}
-                    button={true}
-                    className={"button is-small"}
-                    id={"start-button"}
-                    options={{
-                      href: "/app",
-                    }}
-                  >
-                    {"Start free"}
-                  </Link>
-                </Block>
-              )}
-              {authenticated && (
-                <Block className={"hide-tablet"} tag={"div"}>
-                  <Link
-                    block={""}
-                    button={true}
-                    className={"button is-small"}
-                    id={"profile-button"}
-                    options={{
-                      href: "/app/dashboard",
-                    }}
-                  >
-                    {"My Profile"}
-                  </Link>
-                </Block>
-              )}
+              <Block className={"hide-tablet"} tag={"div"}>
+                <Link
+                  block={""}
+                  button={true}
+                  className={"button is-small"}
+                  id={"start-button"}
+                  options={{
+                    href: "/app",
+                  }}
+                >
+                  {"Start free"}
+                </Link>
+              </Block>
+              <Block className={"hide-tablet"} tag={"div"}>
+                <Link
+                  block={""}
+                  button={true}
+                  className={"button is-small"}
+                  id={"profile-button"}
+                  options={{
+                    href: "/app/dashboard",
+                  }}
+                >
+                  {"My Profile"}
+                </Link>
+              </Block>
               <NavbarButton className={"navbar2_menu-button"} tag={"div"}>
                 <Block className={"menu-icon2"} tag={"div"}>
                   <Block className={"menu-icon2_line-top"} tag={"div"} />

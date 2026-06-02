@@ -528,7 +528,7 @@
     grid-auto-columns: 1fr;
     grid-column-gap: 16px;
     grid-row-gap: 16px;
-    grid-template-columns: 0.375fr 1fr 0.375fr;
+    grid-template-columns: 0.375fr 1fr max-content;
     grid-template-rows: auto;
   }
   .navbar2_link {
