@@ -31,22 +31,41 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ hasSavedCard: false })
     }
 
-    const paymentMethods = await stripe.paymentMethods.list({
-      customer: stripeCustomerId,
-      type: 'card',
-    })
-
-    if (paymentMethods.data.length > 0) {
-      const pm = paymentMethods.data[0]
-      return NextResponse.json({
-        hasSavedCard: true,
-        brand: pm.card?.brand,
-        last4: pm.card?.last4,
-        id: pm.id
+    try {
+      const paymentMethods = await stripe.paymentMethods.list({
+        customer: stripeCustomerId,
+        type: 'card',
       })
-    }
 
-    return NextResponse.json({ hasSavedCard: false })
+      if (paymentMethods.data.length > 0) {
+        const pm = paymentMethods.data[0]
+        return NextResponse.json({
+          hasSavedCard: true,
+          brand: pm.card?.brand,
+          last4: pm.card?.last4,
+          id: pm.id
+        })
+      }
+
+      return NextResponse.json({ hasSavedCard: false })
+    } catch (err: any) {
+      if (err?.message?.includes('No such customer')) {
+        console.warn(`[Checkout GET] Customer ${stripeCustomerId} not found in Stripe. Clearing stale ID.`)
+        // Clear stale customer ID from profiles
+        await supabase
+          .from('profiles')
+          .update({ stripe_customer_id: null })
+          .eq('id', user.id)
+
+        // Clear stale customer ID from auth metadata
+        await supabase.auth.updateUser({
+          data: { stripe_customer_id: null }
+        })
+
+        return NextResponse.json({ hasSavedCard: false })
+      }
+      throw err
+    }
   } catch (error: any) {
     console.error('[Checkout GET] Error retrieving card details:', error)
     return NextResponse.json({ error: error.message }, { status: 500 })
@@ -112,187 +131,205 @@ export async function POST(request: NextRequest) {
     let stripeCustomerId = profile?.stripe_customer_id || user.user_metadata?.stripe_customer_id
 
     // 5. If no customer ID exists, create one in Stripe and save it in Supabase
+    // Helper to create a fresh customer in Stripe and sync to database
+    const createFreshCustomer = async () => {
+      const existingCustomers = await stripe.customers.list({
+        email: user.email || '',
+        limit: 1,
+      })
+
+      let newId = ''
+      if (existingCustomers.data.length > 0) {
+        newId = existingCustomers.data[0].id
+      } else {
+        const customer = await stripe.customers.create({
+          email: user.email || '',
+          name: profile?.full_name || user.user_metadata?.full_name || 'Valued Traveler',
+          metadata: {
+            userId: user.id
+          }
+        })
+        newId = customer.id
+      }
+
+      await supabase
+        .from('profiles')
+        .update({ stripe_customer_id: newId })
+        .eq('id', user.id)
+
+      await supabase.auth.updateUser({
+        data: { stripe_customer_id: newId }
+      })
+      return newId
+    }
+
     if (!stripeCustomerId) {
       try {
-        const existingCustomers = await stripe.customers.list({
-          email: user.email || '',
-          limit: 1,
-        })
-
-        if (existingCustomers.data.length > 0) {
-          stripeCustomerId = existingCustomers.data[0].id
-        } else {
-          const customer = await stripe.customers.create({
-            email: user.email || '',
-            name: profile?.full_name || user.user_metadata?.full_name || 'Valued Traveler',
-            metadata: {
-              userId: user.id
-            }
-          })
-          stripeCustomerId = customer.id
-        }
-
-        await supabase
-          .from('profiles')
-          .update({ stripe_customer_id: stripeCustomerId })
-          .eq('id', user.id)
-
-        await supabase.auth.updateUser({
-          data: { stripe_customer_id: stripeCustomerId }
-        })
+        stripeCustomerId = await createFreshCustomer()
       } catch (custErr: any) {
         console.error('Failed to register customer in Stripe:', custErr)
         return NextResponse.json({ error: 'Stripe Customer Registration Failed: ' + custErr.message }, { status: 500 })
       }
     }
 
-    // 6. Inline checkout with a new Card tokenized on frontend (paymentMethodId)
-    if (paymentMethodId) {
+    let isRetry = false
+    while (true) {
       try {
-        // Attach payment method to customer
-        try {
-          await stripe.paymentMethods.attach(paymentMethodId, {
+        // 6. Inline checkout with a new Card tokenized on frontend (paymentMethodId)
+        if (paymentMethodId) {
+          // Attach payment method to customer
+          try {
+            await stripe.paymentMethods.attach(paymentMethodId, {
+              customer: stripeCustomerId,
+            })
+          } catch (attachErr: any) {
+            console.error('Failed to attach payment method to customer:', attachErr)
+            // If already attached, ignore error
+            const errMsg = attachErr?.message || ''
+            if (!errMsg.includes('already been attached')) {
+              throw attachErr
+            }
+          }
+
+          // Set default invoice payment method
+          await stripe.customers.update(stripeCustomerId, {
+            invoice_settings: {
+              default_payment_method: paymentMethodId
+            }
+          })
+
+          // Create subscription parameters
+          const subParams: any = {
             customer: stripeCustomerId,
+            items: [{ price: selectedPriceId }],
+            default_payment_method: paymentMethodId,
+            payment_behavior: 'default_incomplete',
+            payment_settings: { save_default_payment_method: 'on_subscription' },
+            expand: ['latest_invoice.payment_intent'],
+            metadata: {
+              userId: user.id,
+              tier: tier
+            }
+          }
+
+          if (coupon) {
+            subParams.coupon = coupon
+          }
+
+          // Create incomplete subscription in Stripe
+          let subscription: Stripe.Subscription
+          try {
+            subscription = await stripe.subscriptions.create(subParams)
+          } catch (subErr: any) {
+            if (subErr.message && subErr.message.includes('No such coupon')) {
+              return NextResponse.json({ error: `The coupon '${coupon}' is not configured/active in your Stripe account.` }, { status: 400 })
+            }
+            throw subErr
+          }
+
+          const invoice = subscription.latest_invoice as any
+          const paymentIntent = invoice?.payment_intent as any
+
+          // If SCA verification is required
+          if (paymentIntent && paymentIntent.status === 'requires_action') {
+            return NextResponse.json({
+              requiresAction: true,
+              paymentIntentClientSecret: paymentIntent.client_secret,
+              subscriptionId: subscription.id
+            })
+          }
+
+          // Update database profile directly since transaction succeeded instantly
+          await supabase
+            .from('profiles')
+            .update({
+              subscription_tier: tier,
+              stripe_subscription_id: subscription.id,
+              updated_at: new Date().toISOString()
+            })
+            .eq('id', user.id)
+
+          // Sync metadata
+          await supabase.auth.updateUser({
+            data: { subscription_tier: tier }
           })
-        } catch (attachErr: any) {
-          console.error('Failed to attach payment method to customer:', attachErr)
-          // If already attached, ignore error
-          if (!attachErr.message.includes('already been attached')) {
-            return NextResponse.json({ error: 'Failed to bind card: ' + attachErr.message }, { status: 400 })
-          }
+
+          return NextResponse.json({ success: true, subscriptionId: subscription.id })
         }
 
-        // Set default invoice payment method
-        await stripe.customers.update(stripeCustomerId, {
-          invoice_settings: {
-            default_payment_method: paymentMethodId
-          }
-        })
-
-        // Create subscription parameters
-        const subParams: any = {
-          customer: stripeCustomerId,
-          items: [{ price: selectedPriceId }],
-          default_payment_method: paymentMethodId,
-          payment_behavior: 'default_incomplete',
-          payment_settings: { save_default_payment_method: 'on_subscription' },
-          expand: ['latest_invoice.payment_intent'],
-          metadata: {
-            userId: user.id,
-            tier: tier
-          }
-        }
-
-        if (coupon) {
-          subParams.coupon = coupon
-        }
-
-        // Create incomplete subscription in Stripe
-        let subscription: Stripe.Subscription
-        try {
-          subscription = await stripe.subscriptions.create(subParams)
-        } catch (subErr: any) {
-          if (subErr.message && subErr.message.includes('No such coupon')) {
-            return NextResponse.json({ error: `The coupon '${coupon}' is not configured/active in your Stripe account.` }, { status: 400 })
-          }
-          throw subErr
-        }
-
-        const invoice = subscription.latest_invoice as any
-        const paymentIntent = invoice?.payment_intent as any
-
-        // If SCA verification is required
-        if (paymentIntent && paymentIntent.status === 'requires_action') {
-          return NextResponse.json({
-            requiresAction: true,
-            paymentIntentClientSecret: paymentIntent.client_secret,
-            subscriptionId: subscription.id
+        // 7. Direct subscribe if customer wants to use their saved card
+        if (useSavedCard) {
+          const paymentMethods = await stripe.paymentMethods.list({
+            customer: stripeCustomerId,
+            type: 'card',
           })
-        }
 
-        // Update database profile directly since transaction succeeded instantly
-        await supabase
-          .from('profiles')
-          .update({
-            subscription_tier: tier,
-            stripe_subscription_id: subscription.id,
-            updated_at: new Date().toISOString()
+          if (paymentMethods.data.length === 0) {
+            return NextResponse.json({ error: 'No saved payment method found. Please link a card first.' }, { status: 400 })
+          }
+
+          const activePaymentMethodId = paymentMethods.data[0].id
+
+          // Set default invoice payment method
+          await stripe.customers.update(stripeCustomerId, {
+            invoice_settings: {
+              default_payment_method: activePaymentMethodId
+            }
           })
-          .eq('id', user.id)
 
-        // Sync metadata
-        await supabase.auth.updateUser({
-          data: { subscription_tier: tier }
-        })
+          // Create subscription parameters
+          const subParams: any = {
+            customer: stripeCustomerId,
+            items: [{ price: selectedPriceId }],
+            default_payment_method: activePaymentMethodId,
+            metadata: {
+              userId: user.id,
+              tier: tier
+            }
+          }
 
-        return NextResponse.json({ success: true, subscriptionId: subscription.id })
+          if (coupon) {
+            subParams.coupon = coupon
+          }
+
+          let subscription: Stripe.Subscription
+          try {
+            subscription = await stripe.subscriptions.create(subParams)
+          } catch (subErr: any) {
+            if (subErr.message && subErr.message.includes('No such coupon')) {
+              return NextResponse.json({ error: `The coupon '${coupon}' is not configured/active in your Stripe account.` }, { status: 400 })
+            }
+            throw subErr
+          }
+
+          // Update database profile
+          await supabase
+            .from('profiles')
+            .update({
+              subscription_tier: tier,
+              stripe_subscription_id: subscription.id,
+              updated_at: new Date().toISOString()
+            })
+            .eq('id', user.id)
+
+          // Sync metadata
+          await supabase.auth.updateUser({
+            data: { subscription_tier: tier }
+          })
+
+          return NextResponse.json({ success: true, subscriptionId: subscription.id })
+        }
+        
+        break
       } catch (err: any) {
-        console.error('Failed to create new subscription inline:', err)
-        return NextResponse.json({ error: err.message || 'Subscription processing failed.' }, { status: 500 })
-      }
-    }
-
-    // 7. Direct subscribe if customer wants to use their saved card
-    if (useSavedCard) {
-      const paymentMethods = await stripe.paymentMethods.list({
-        customer: stripeCustomerId,
-        type: 'card',
-      })
-
-      if (paymentMethods.data.length === 0) {
-        return NextResponse.json({ error: 'No saved payment method found. Please link a card first.' }, { status: 400 })
-      }
-
-      const activePaymentMethodId = paymentMethods.data[0].id
-
-      // Set default invoice payment method
-      await stripe.customers.update(stripeCustomerId, {
-        invoice_settings: {
-          default_payment_method: activePaymentMethodId
+        if (!isRetry && err?.message?.includes('No such customer')) {
+          console.warn(`[Checkout POST] Customer ${stripeCustomerId} not found in Stripe. Regenerating customer and retrying.`)
+          isRetry = true
+          stripeCustomerId = await createFreshCustomer()
+          continue
         }
-      })
-
-      // Create subscription parameters
-      const subParams: any = {
-        customer: stripeCustomerId,
-        items: [{ price: selectedPriceId }],
-        default_payment_method: activePaymentMethodId,
-        metadata: {
-          userId: user.id,
-          tier: tier
-        }
+        throw err
       }
-
-      if (coupon) {
-        subParams.coupon = coupon
-      }
-
-      let subscription: Stripe.Subscription
-      try {
-        subscription = await stripe.subscriptions.create(subParams)
-      } catch (subErr: any) {
-        if (subErr.message && subErr.message.includes('No such coupon')) {
-          return NextResponse.json({ error: `The coupon '${coupon}' is not configured/active in your Stripe account.` }, { status: 400 })
-        }
-        throw subErr
-      }
-
-      // Update database profile
-      await supabase
-        .from('profiles')
-        .update({
-          subscription_tier: tier,
-          stripe_subscription_id: subscription.id,
-          updated_at: new Date().toISOString()
-        })
-        .eq('id', user.id)
-
-      // Sync metadata
-      await supabase.auth.updateUser({
-        data: { subscription_tier: tier }
-      })
-
-      return NextResponse.json({ success: true, subscriptionId: subscription.id })
     }
 
     // 8. Fallback to redirect Stripe checkout session (if card element fails/fallback)

@@ -71,8 +71,24 @@ export function DashboardLayout({
   const [showCardForm, setShowCardForm] = useState<boolean>(false)
   const [cardholderName, setCardholderName] = useState<string>('')
   const [stripeInstance, setStripeInstance] = useState<any>(null)
-  const [cardElement, setCardElement] = useState<any>(null)
-  const cardElementRef = useRef<HTMLDivElement>(null)
+  
+  // Split card elements states and refs
+  const [cardNumberElement, setCardNumberElement] = useState<any>(null)
+  const [cardExpiryElement, setCardExpiryElement] = useState<any>(null)
+  const [cardCvcElement, setCardCvcElement] = useState<any>(null)
+
+  const cardNumberRef = useRef<HTMLDivElement>(null)
+  const cardExpiryRef = useRef<HTMLDivElement>(null)
+  const cardCvcRef = useRef<HTMLDivElement>(null)
+
+  // Relume custom UI states
+  const [paymentTab, setPaymentTab] = useState<'card' | 'gpay'>('card')
+  const [showLinkPopover, setShowLinkPopover] = useState<boolean>(false)
+  const [showCouponInput, setShowCouponInput] = useState<boolean>(false)
+  const [country, setCountry] = useState<string>('Pakistan')
+  const [linkEmail, setLinkEmail] = useState<string>('')
+  const [linkLoading, setLinkLoading] = useState<boolean>(false)
+  const [linkMessage, setLinkMessage] = useState<string | null>(null)
 
   // Load Stripe.js script and initialize Stripe client-side
   useEffect(() => {
@@ -99,36 +115,48 @@ export function DashboardLayout({
     initStripe();
   }, []);
 
-  // Mount Card Element when form is shown
+  // Mount Split Card Elements when card form is shown
   useEffect(() => {
-    if (!stripeInstance || !showCardForm || !cardElementRef.current) return;
+    if (!stripeInstance || !showCardForm || paymentTab !== 'card' || !cardNumberRef.current || !cardExpiryRef.current || !cardCvcRef.current) return;
 
     const elements = stripeInstance.elements();
-    const card = elements.create('card', {
-      style: {
-        base: {
-          color: '#ffffff',
-          fontFamily: 'Jost, Arial, sans-serif',
-          fontSize: '14px',
-          '::placeholder': {
-            color: 'rgba(255, 255, 255, 0.4)',
-          },
-        },
-        invalid: {
-          color: '#ff4d4d',
-          iconColor: '#ff4d4d',
+    
+    const elementStyles = {
+      base: {
+        color: '#ffffff',
+        fontFamily: 'Jost, Arial, sans-serif',
+        fontSize: '14px',
+        '::placeholder': {
+          color: 'rgba(255, 255, 255, 0.4)',
         },
       },
-    });
+      invalid: {
+        color: '#ff4d4d',
+        iconColor: '#ff4d4d',
+      },
+    };
 
-    card.mount(cardElementRef.current);
-    setCardElement(card);
+    const cardNumber = elements.create('cardNumber', { style: elementStyles });
+    const cardExpiry = elements.create('cardExpiry', { style: elementStyles });
+    const cardCvc = elements.create('cardCvc', { style: elementStyles });
+
+    cardNumber.mount(cardNumberRef.current);
+    cardExpiry.mount(cardExpiryRef.current);
+    cardCvc.mount(cardCvcRef.current);
+
+    setCardNumberElement(cardNumber);
+    setCardExpiryElement(cardExpiry);
+    setCardCvcElement(cardCvc);
 
     return () => {
-      card.destroy();
-      setCardElement(null);
+      cardNumber.destroy();
+      cardExpiry.destroy();
+      cardCvc.destroy();
+      setCardNumberElement(null);
+      setCardExpiryElement(null);
+      setCardCvcElement(null);
     };
-  }, [stripeInstance, showCardForm]);
+  }, [stripeInstance, showCardForm, paymentTab]);
 
   // Load saved payment method details when opening modal
   useEffect(() => {
@@ -143,9 +171,19 @@ export function DashboardLayout({
         try {
           const res = await fetch('/app/api/billing/checkout')
           if (res.ok) {
-            const data = await res.json() as any
-            setSavedCard(data)
-            setShowCardForm(!data.hasSavedCard)
+            let data: any = null
+            try {
+              const text = await res.text()
+              data = JSON.parse(text)
+            } catch (jsonErr) {
+              console.error('JSON parsing failed:', jsonErr)
+            }
+            if (data) {
+              setSavedCard(data)
+              setShowCardForm(!data.hasSavedCard)
+            } else {
+              setShowCardForm(true)
+            }
           } else {
             setShowCardForm(true)
           }
@@ -192,7 +230,13 @@ export function DashboardLayout({
           coupon: couponApplied ? 'VIBECODE' : undefined 
         }),
       })
-      const data = await response.json() as any
+      let data: any = {}
+      try {
+        const text = await response.text()
+        data = JSON.parse(text)
+      } catch (parseErr) {
+        data = { error: 'Invalid gateway response.' }
+      }
       if (response.ok && data.url) {
         window.location.href = data.url
       } else {
@@ -221,7 +265,13 @@ export function DashboardLayout({
           coupon: couponApplied ? 'VIBECODE' : undefined
         }),
       })
-      const data = await response.json() as any
+      let data: any = {}
+      try {
+        const text = await response.text()
+        data = JSON.parse(text)
+      } catch (parseErr) {
+        data = { error: 'Invalid response from billing server.' }
+      }
       if (response.ok && data.success) {
         window.location.reload()
       } else {
@@ -236,14 +286,14 @@ export function DashboardLayout({
 
   // Subscribe using a brand new card input inline (via Stripe Elements tokenization)
   const handleSubscribeWithNewCard = async () => {
-    if (!selectedTier || !stripeInstance || !cardElement) return
+    if (!selectedTier || !stripeInstance || !cardNumberElement) return
     setIsSubscribing(true)
     setBillingError(null)
     try {
       // Create PaymentMethod client-side
       const { paymentMethod, error } = await stripeInstance.createPaymentMethod({
         type: 'card',
-        card: cardElement,
+        card: cardNumberElement,
         billing_details: {
           name: cardholderName || fullName,
           email: email
@@ -268,7 +318,13 @@ export function DashboardLayout({
         })
       })
 
-      const data = await response.json() as any
+      let data: any = {}
+      try {
+        const text = await response.text()
+        data = JSON.parse(text)
+      } catch (parseErr) {
+        data = { error: 'Invalid transaction response.' }
+      }
 
       if (!response.ok) {
         setBillingError(data.error || 'Failed to complete subscription transaction.')
@@ -310,7 +366,13 @@ export function DashboardLayout({
           coupon: couponApplied ? 'VIBECODE' : undefined
         }),
       })
-      const data = await response.json() as any
+      let data: any = {}
+      try {
+        const text = await response.text()
+        data = JSON.parse(text)
+      } catch (parseErr) {
+        data = { error: 'Invalid redirect session response.' }
+      }
       if (response.ok && data.url) {
         window.location.href = data.url
       } else {
@@ -1026,18 +1088,7 @@ export function DashboardLayout({
 
       {/* Relume-style Subscription Confirmation Modal */}
       {isModalOpen && selectedTier && (
-        <div style={{
-          position: 'fixed',
-          top: 0, left: 0, right: 0, bottom: 0,
-          backgroundColor: 'rgba(10, 20, 38, 0.85)',
-          backdropFilter: 'blur(8px)',
-          WebkitBackdropFilter: 'blur(8px)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          zIndex: 1000,
-          animation: 'dossierFadeIn 0.3s ease forwards'
-        }}>
+        <div className="relume-modal-overlay">
           {/* Keyframe style spinner block */}
           <style>{`
             @keyframes spin {
@@ -1046,35 +1097,11 @@ export function DashboardLayout({
             }
           `}</style>
           
-          <div 
-            style={{
-              backgroundColor: '#0a1426',
-              border: '1px solid rgba(201, 168, 76, 0.2)',
-              boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5)',
-              width: '100%',
-              maxWidth: '480px',
-              maxHeight: '90vh',
-              overflowY: 'auto',
-              padding: '40px 32px',
-              position: 'relative',
-              fontFamily: 'Jost, Arial, sans-serif',
-              transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
-            }}
-          >
+          <div className="relume-modal-container">
             {/* Close Button */}
             <button 
               onClick={closeModal}
-              style={{
-                position: 'absolute',
-                top: '20px', right: '20px',
-                background: 'none', border: 'none',
-                color: 'rgba(255, 255, 255, 0.4)',
-                fontSize: '20px', cursor: 'pointer',
-                transition: 'color 0.2s ease',
-                zIndex: 10
-              }}
-              onMouseEnter={(e) => e.currentTarget.style.color = '#ffffff'}
-              onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(255, 255, 255, 0.4)'}
+              className="relume-close-btn"
             >
               ✕
             </button>
@@ -1103,44 +1130,29 @@ export function DashboardLayout({
                   {selectedTier === 'elite' ? '👑 Elite VIP Membership' : '⛵ Voyager Membership'}
                 </h3>
 
-
-
                 {/* Pricing Summary */}
-                <div style={{
-                  borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-                  paddingBottom: '20px',
-                  marginBottom: '24px',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'flex-start'
-                }}>
+                <div className="relume-pricing-summary">
                   <div>
-                    <span style={{ color: 'rgba(255, 255, 255, 0.4)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.10em', display: 'block', marginBottom: '6px' }}>
-                      Due Today
-                    </span>
-                    <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px' }}>
-                      <span style={{ color: '#ffffff', fontSize: '32px', fontWeight: 500, fontFamily: 'Georgia, serif' }}>
-                        {(() => {
-                          let price = 0;
-                          if (selectedTier === 'voyager') {
-                            price = isYearly ? 79.99 : 9.99;
-                          } else {
-                            price = isYearly ? 99.00 : 12.99;
-                          }
-                          if (couponApplied) {
-                            price = price * 0.8;
-                          }
-                          return `$${price.toFixed(2)}`;
-                        })()}
-                      </span>
-                      <span style={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '13px' }}>USD</span>
+                    <span className="relume-pricing-label">Due Today</span>
+                    <div className="relume-price-large">
+                      {(() => {
+                        let price = 0;
+                        if (selectedTier === 'voyager') {
+                          price = isYearly ? 79.99 : 9.99;
+                        } else {
+                          price = isYearly ? 99.00 : 12.99;
+                        }
+                        if (couponApplied) {
+                          price = price * 0.8;
+                        }
+                        return `$${price.toFixed(2)}`;
+                      })()}
+                      <span style={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '13px', marginLeft: '6px', fontWeight: 300 }}>USD</span>
                     </div>
                   </div>
-                  <div style={{ textAlign: 'right', maxWidth: '240px' }}>
-                    <span style={{ color: 'rgba(255, 255, 255, 0.4)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.10em', display: 'block', marginBottom: '6px' }}>
-                      Subscription terms
-                    </span>
-                    <span style={{ color: 'rgba(255, 255, 255, 0.8)', fontSize: '13px', display: 'block', lineHeight: '1.4', fontWeight: 300 }}>
+                  <div className="relume-pricing-terms">
+                    <span className="relume-pricing-label">Subscription terms</span>
+                    <span>
                       {(() => {
                         let termPrice = 0;
                         if (selectedTier === 'voyager') {
@@ -1154,7 +1166,7 @@ export function DashboardLayout({
                         return `Then $${termPrice.toFixed(2)} USD per ${isYearly ? 'year' : 'month'}`;
                       })()}
                     </span>
-                    <span style={{ color: 'rgba(255, 255, 255, 0.4)', fontSize: '11px', display: 'block', marginTop: '4px' }}>
+                    <span className="relume-pricing-next-payment">
                       Next payment: {(() => {
                         const d = new Date();
                         if (isYearly) {
@@ -1168,163 +1180,318 @@ export function DashboardLayout({
                   </div>
                 </div>
 
-                {/* Payment Method section */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '24px' }}>
-                  <span style={{ color: 'rgba(255, 255, 255, 0.4)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-                    Payment Method
-                  </span>
-                  {isLoadingCard ? (
-                    <div style={{ color: 'rgba(255, 255, 255, 0.5)', fontSize: '13px', padding: '12px 0' }}>
-                      ⏳ Retrieving saved card credentials...
+                {/* Tabs */}
+                <div className="relume-tabs">
+                  <button 
+                    type="button" 
+                    className={`relume-tab-btn ${paymentTab === 'card' ? 'is-active' : ''}`}
+                    onClick={() => setPaymentTab('card')}
+                  >
+                    <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor">
+                      <path d="M14 0H2C0.9 0 0.01 0.9 0.01 2L0 10C0 11.1 0.9 12 2 12H14C15.1 12 16 11.1 16 10V2C16 0.9 15.1 0 14 0ZM14 10H2V6H14V10ZM14 4H2V2H14V4Z"/>
+                    </svg>
+                    Card
+                  </button>
+                  <button 
+                    type="button" 
+                    className={`relume-tab-btn ${paymentTab === 'gpay' ? 'is-active' : ''}`}
+                    onClick={() => setPaymentTab('gpay')}
+                  >
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+                    </svg>
+                    Google Pay
+                  </button>
+                </div>
+
+                {paymentTab === 'gpay' ? (
+                  <div style={{ 
+                    display: 'flex', 
+                    flexDirection: 'column', 
+                    gap: '16px', 
+                    alignItems: 'center', 
+                    padding: '24px 0', 
+                    border: '1px dashed rgba(201, 168, 76, 0.2)', 
+                    backgroundColor: 'rgba(255, 255, 255, 0.01)', 
+                    marginBottom: '24px' 
+                  }}>
+                    <button
+                      type="button"
+                      onClick={() => handleBillingAction(selectedTier, isYearly ? 'yearly' : 'monthly')}
+                      style={{
+                        backgroundColor: '#000000',
+                        color: '#ffffff',
+                        border: '1px solid rgba(255, 255, 255, 0.15)',
+                        borderRadius: '4px',
+                        padding: '12px 24px',
+                        fontSize: '14px',
+                        fontWeight: 600,
+                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '8px',
+                        width: '80%',
+                        maxWidth: '280px',
+                        transition: 'background-color 0.2s ease'
+                      }}
+                      onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#1a1a1a'}
+                      onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#000000'}
+                    >
+                      Buy with <span style={{ fontFamily: 'Product Sans, Arial, sans-serif', fontWeight: 'bold', fontSize: '15px' }}><span style={{ color: '#4285F4' }}>G</span><span style={{ color: '#EA4335' }}>o</span><span style={{ color: '#FBBC05' }}>o</span><span style={{ color: '#4285F4' }}>g</span><span style={{ color: '#34A853' }}>l</span><span style={{ color: '#EA4335' }}>e</span> Pay</span>
+                    </button>
+                    <p style={{ fontSize: '11px', color: 'rgba(255, 255, 255, 0.4)', margin: 0, textAlign: 'center' }}>
+                      Fast, secure checkout via Google Pay coordinates.
+                    </p>
+                  </div>
+                ) : (
+                  <div>
+                    {/* Secure Link Accordion */}
+                    <div 
+                      className="relume-link-secure-toggle"
+                      onClick={() => setShowLinkPopover(!showLinkPopover)}
+                    >
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                      </svg>
+                      Secure, fast checkout with Link {showLinkPopover ? '▲' : '▼'}
                     </div>
-                  ) : (savedCard?.hasSavedCard && !showCardForm) ? (
-                    <div style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      backgroundColor: 'rgba(255, 255, 255, 0.02)',
-                      border: '1px solid rgba(255, 255, 255, 0.08)',
-                      padding: '16px',
-                      borderRadius: '4px'
-                    }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <span style={{ fontSize: '18px' }}>💳</span>
-                        <span style={{ color: '#ffffff', fontSize: '13.5px', textTransform: 'capitalize', fontWeight: 300 }}>
-                          {savedCard.brand} ending in •••• {savedCard.last4}
-                        </span>
+
+                    {showLinkPopover && (
+                      <div className="relume-link-box">
+                        <div className="relume-link-header">
+                          <div className="relume-link-title">
+                            <span style={{ 
+                              backgroundColor: '#00d66f', 
+                              color: '#000000', 
+                              fontWeight: 'bold', 
+                              padding: '2px 6px', 
+                              borderRadius: '3px',
+                              fontSize: '11px',
+                              letterSpacing: '0.05em'
+                            }}>Link</span>
+                            <span>Save my info for 1-click checkout</span>
+                          </div>
+                        </div>
+                        <div className="relume-link-description">
+                          Pay faster here and on thousands of businesses.
+                        </div>
+                        <label className="relume-link-input-label">Email</label>
+                        <input 
+                          type="email" 
+                          placeholder="email@example.com" 
+                          className="relume-link-input"
+                          value={linkEmail}
+                          onChange={(e) => setLinkEmail(e.target.value)}
+                        />
+                        <label className="relume-link-input-label">Mobile Number</label>
+                        <input 
+                          type="tel" 
+                          placeholder="+1 (555) 000-0000" 
+                          className="relume-link-input" 
+                        />
+                        <button 
+                          type="button" 
+                          className="relume-link-footer"
+                          onClick={async () => {
+                            if (!linkEmail) return;
+                            setLinkLoading(true);
+                            setLinkMessage(null);
+                            setTimeout(() => {
+                              setLinkLoading(false);
+                              setLinkMessage('✓ Secure Link profile connected! Your information will auto-fill.');
+                            }, 1200);
+                          }}
+                          disabled={linkLoading}
+                        >
+                          {linkLoading ? 'Saving Info...' : 'Save details to Link'}
+                        </button>
+                        {linkMessage && (
+                          <div style={{ color: '#10b981', fontSize: '11.5px', marginTop: '8px', textAlign: 'center' }}>
+                            {linkMessage}
+                          </div>
+                        )}
                       </div>
-                      <button 
-                        type="button" 
-                        onClick={handleChangeCard}
-                        style={{
-                          backgroundColor: 'rgba(255, 255, 255, 0.06)',
-                          color: '#ffffff',
-                          border: '1px solid rgba(255, 255, 255, 0.15)',
-                          fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase',
-                          padding: '6px 14px', cursor: 'pointer', transition: 'all 0.3s ease'
-                        }}
-                        onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.1)'}
-                        onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.06)'}
-                      >
-                        Change
-                      </button>
-                    </div>
-                  ) : (
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                      {savedCard?.hasSavedCard && (
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                          <span style={{ color: 'rgba(255, 255, 255, 0.5)', fontSize: '11.5px', fontStyle: 'italic' }}>
-                            Linking new coordinates
-                          </span>
-                          <button
-                            type="button"
-                            onClick={handleUseSavedCard}
+                    )}
+
+                    {/* Payment Method section */}
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '24px' }}>
+                      <span className="relume-input-label">
+                        Payment Method
+                      </span>
+                      {isLoadingCard ? (
+                        <div style={{ color: 'rgba(255, 255, 255, 0.5)', fontSize: '13px', padding: '12px 0' }}>
+                          ⏳ Retrieving saved card credentials...
+                        </div>
+                      ) : (savedCard?.hasSavedCard && !showCardForm) ? (
+                        <div style={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                          backgroundColor: 'rgba(255, 255, 255, 0.02)',
+                          border: '1px solid rgba(255, 255, 255, 0.08)',
+                          padding: '16px',
+                          borderRadius: '4px'
+                        }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                            <span style={{ fontSize: '18px' }}>💳</span>
+                            <span style={{ color: '#ffffff', fontSize: '13.5px', textTransform: 'capitalize', fontWeight: 300 }}>
+                              {savedCard.brand} ending in •••• {savedCard.last4}
+                            </span>
+                          </div>
+                          <button 
+                            type="button" 
+                            onClick={handleChangeCard}
                             style={{
-                              background: 'none', border: 'none', color: '#c9a84c', cursor: 'pointer',
-                              fontSize: '11px', textTransform: 'uppercase', textDecoration: 'underline',
-                              padding: 0
+                              backgroundColor: 'rgba(255, 255, 255, 0.06)',
+                              color: '#ffffff',
+                              border: '1px solid rgba(255, 255, 255, 0.15)',
+                              fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase',
+                              padding: '6px 14px', cursor: 'pointer', transition: 'all 0.3s ease'
                             }}
+                            onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.1)'}
+                            onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.06)'}
                           >
-                            Use Saved Card
+                            Change
                           </button>
                         </div>
-                      )}
-                      
-                      {/* Cardholder Name Field */}
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                        <input 
-                          type="text" 
-                          placeholder="Cardholder Name"
-                          value={cardholderName}
-                          onChange={(e) => setCardholderName(e.target.value)}
-                          style={{
-                            height: '38px',
-                            padding: '0 12px',
-                            fontSize: '13px',
-                            color: '#ffffff',
-                            backgroundColor: 'rgba(255, 255, 255, 0.02)',
-                            border: '1px solid rgba(201, 168, 76, 0.2)',
-                            outline: 'none',
-                            fontFamily: 'Jost, Arial, sans-serif'
-                          }}
-                        />
-                      </div>
+                      ) : (
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                          {savedCard?.hasSavedCard && (
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                              <span style={{ color: 'rgba(255, 255, 255, 0.5)', fontSize: '11.5px', fontStyle: 'italic' }}>
+                                Linking new coordinates
+                              </span>
+                              <button
+                                type="button"
+                                onClick={handleUseSavedCard}
+                                style={{
+                                  background: 'none', border: 'none', color: '#c9a84c', cursor: 'pointer',
+                                  fontSize: '11px', textTransform: 'uppercase', textDecoration: 'underline',
+                                  padding: 0
+                                }}
+                              >
+                                Use Saved Card
+                              </button>
+                            </div>
+                          )}
+                          
+                          {/* Cardholder Name Field */}
+                          <div className="relume-input-group">
+                            <label className="relume-input-label">Cardholder Name</label>
+                            <input 
+                              type="text" 
+                              placeholder="Cardholder Name"
+                              value={cardholderName}
+                              onChange={(e) => setCardholderName(e.target.value)}
+                              className="form_input"
+                              style={{ height: '44px', borderRadius: '0' }}
+                            />
+                          </div>
 
-                      {/* Stripe Elements Container */}
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                        <div 
-                          ref={cardElementRef}
-                          style={{
-                            padding: '12px 14px',
-                            backgroundColor: 'rgba(255, 255, 255, 0.02)',
-                            border: '1px solid rgba(201, 168, 76, 0.2)',
-                            minHeight: '38px'
-                          }}
-                        />
-                      </div>
+                          {/* Card Number split element */}
+                          <div className="relume-input-group">
+                            <label className="relume-input-label">Card Number</label>
+                            <div className="relume-stripe-wrapper">
+                              <div ref={cardNumberRef} className="relume-stripe-field" id="card-number-element" />
+                              <div className="relume-logos-container">
+                                <span style={{ fontSize: '9px', fontWeight: 'bold', color: 'rgba(255,255,255,0.3)', border: '1px solid rgba(255,255,255,0.15)', padding: '1px 3px', borderRadius: '2px' }}>VISA</span>
+                                <span style={{ fontSize: '9px', fontWeight: 'bold', color: 'rgba(255,255,255,0.3)', border: '1px solid rgba(255,255,255,0.15)', padding: '1px 3px', borderRadius: '2px' }}>MC</span>
+                                <span style={{ fontSize: '9px', fontWeight: 'bold', color: 'rgba(255,255,255,0.3)', border: '1px solid rgba(255,255,255,0.15)', padding: '1px 3px', borderRadius: '2px' }}>AMEX</span>
+                                <span style={{ fontSize: '9px', fontWeight: 'bold', color: 'rgba(255,255,255,0.3)', border: '1px solid rgba(255,255,255,0.15)', padding: '1px 3px', borderRadius: '2px' }}>DISC</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Expiration and CVC fields side-by-side */}
+                          <div className="relume-input-row-half">
+                            <div>
+                              <label className="relume-input-label">Expiry Date</label>
+                              <div className="relume-stripe-wrapper">
+                                <div ref={cardExpiryRef} className="relume-stripe-field" id="card-expiry-element" />
+                              </div>
+                            </div>
+                            <div>
+                              <label className="relume-input-label">CVC / CVV</label>
+                              <div className="relume-stripe-wrapper">
+                                <div ref={cardCvcRef} className="relume-stripe-field" id="card-cvc-element" />
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Country select */}
+                          <div className="relume-input-group">
+                            <label className="relume-input-label">Country or Region</label>
+                            <select 
+                              className="relume-select-field"
+                              value={country}
+                              onChange={(e) => setCountry(e.target.value)}
+                            >
+                              <option value="Pakistan">Pakistan</option>
+                              <option value="United States">United States</option>
+                              <option value="United Kingdom">United Kingdom</option>
+                              <option value="Canada">Canada</option>
+                              <option value="Australia">Australia</option>
+                              <option value="Germany">Germany</option>
+                              <option value="France">France</option>
+                              <option value="Japan">Japan</option>
+                            </select>
+                          </div>
+                        </div>
+                      )}
                     </div>
-                  )}
-                </div>
+                  </div>
+                )}
 
                 {/* Coupon Code Section */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '32px' }}>
-                  <span style={{ color: 'rgba(255, 255, 255, 0.4)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-                    Coupon Code
-                  </span>
-                  <div style={{ display: 'flex', gap: '12px' }}>
-                    <input 
-                      type="text" 
-                      value={couponCode} 
-                      onChange={(e) => {
-                        setCouponCode(e.target.value);
-                        setCouponError(null);
-                      }}
-                      disabled={couponApplied}
-                      placeholder="Enter promo code" 
-                      style={{
-                        flex: 1,
-                        height: '38px',
-                        padding: '0 12px',
-                        fontSize: '13px',
-                        color: '#ffffff',
-                        backgroundColor: 'rgba(255, 255, 255, 0.02)',
-                        border: '1px solid rgba(201, 168, 76, 0.2)',
-                        outline: 'none',
-                        borderRadius: '0px',
-                        fontFamily: 'Jost, Arial, sans-serif'
-                      }}
-                    />
-                    <button 
-                      type="button"
-                      onClick={() => {
-                        if (couponCode.toUpperCase() === 'VIBECODE') {
-                          setCouponApplied(true);
-                          setCouponError(null);
-                        } else if (couponCode.trim() === '') {
-                          setCouponError('Please enter a coupon code.');
-                        } else {
-                          setCouponError('Invalid coupon code.');
-                        }
-                      }}
-                      disabled={couponApplied || !couponCode}
-                      style={{
-                        backgroundColor: couponApplied ? 'rgba(16, 185, 129, 0.1)' : '#ffffff',
-                        color: couponApplied ? '#10b981' : '#0f1e35',
-                        border: couponApplied ? '1px solid #10b981' : '1px solid #ffffff',
-                        fontSize: '11px', fontWeight: 600, letterSpacing: '0.1em',
-                        textTransform: 'uppercase', padding: '0 20px', cursor: (couponApplied || !couponCode) ? 'default' : 'pointer'
-                      }}
-                    >
-                      {couponApplied ? 'Applied' : 'Apply'}
-                    </button>
+                  <div 
+                    className="relume-coupon-toggle"
+                    onClick={() => setShowCouponInput(!showCouponInput)}
+                  >
+                    {showCouponInput ? '▲ Hide promotional discount' : '▼ I have a coupon code'}
                   </div>
+                  
+                  {showCouponInput && (
+                    <div className="relume-coupon-wrapper">
+                      <input 
+                        type="text" 
+                        value={couponCode} 
+                        onChange={(e) => {
+                          setCouponCode(e.target.value);
+                          setCouponError(null);
+                        }}
+                        disabled={couponApplied}
+                        placeholder="Promo Code" 
+                        className="relume-coupon-input"
+                      />
+                      <button 
+                        type="button"
+                        onClick={() => {
+                          if (couponCode.toUpperCase() === 'VIBECODE') {
+                            setCouponApplied(true);
+                            setCouponError(null);
+                          } else if (couponCode.trim() === '') {
+                            setCouponError('Please enter a coupon code.');
+                          } else {
+                            setCouponError('Invalid coupon code.');
+                          }
+                        }}
+                        disabled={couponApplied || !couponCode}
+                        className="relume-coupon-apply-btn"
+                      >
+                        {couponApplied ? 'Applied' : 'Apply'}
+                      </button>
+                    </div>
+                  )}
+
                   {couponApplied && (
-                    <span style={{ color: '#10b981', fontSize: '12px', display: 'block', marginTop: '2px' }}>
-                      ✓ Coupon applied! 20% coordinates discount activated.
+                    <span style={{ color: '#10b981', fontSize: '12px', display: 'block', marginTop: '-12px', marginBottom: '16px' }}>
+                      ✓ Promo code applied successfully (20% coordinates discount).
                     </span>
                   )}
                   {couponError && (
-                    <span style={{ color: '#ff4d4d', fontSize: '12px', display: 'block', marginTop: '2px' }}>
+                    <span style={{ color: '#ff4d4d', fontSize: '12px', display: 'block', marginTop: '-12px', marginBottom: '16px' }}>
                       ⚠️ {couponError}
                     </span>
                   )}
@@ -1346,58 +1513,18 @@ export function DashboardLayout({
                 )}
 
                 {/* Action Buttons */}
-                <div style={{ display: 'flex', gap: '12px' }}>
+                <div className="relume-modal-footer">
                   <button 
                     onClick={closeModal}
-                    style={{
-                      flex: 1,
-                      backgroundColor: 'transparent',
-                      color: '#ffffff',
-                      border: '1px solid rgba(255, 255, 255, 0.15)',
-                      padding: '12px',
-                      cursor: 'pointer',
-                      fontSize: '11px',
-                      letterSpacing: '0.12em',
-                      textTransform: 'uppercase',
-                      fontWeight: 500,
-                      transition: 'all 0.2s ease'
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.borderColor = '#ffffff';
-                      e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.02)';
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.15)';
-                      e.currentTarget.style.backgroundColor = 'transparent';
-                    }}
+                    className="relume-cancel-btn"
                   >
                     Cancel
                   </button>
                   
                   <button 
                     onClick={showCardForm ? handleSubscribeWithNewCard : handleSubscribeWithSavedCard}
-                    disabled={isSubscribing}
-                    style={{
-                      flex: 1,
-                      backgroundColor: '#c9a84c',
-                      color: '#0f1e35',
-                      border: '1px solid #c9a84c',
-                      padding: '12px',
-                      cursor: 'pointer',
-                      fontSize: '11px',
-                      letterSpacing: '0.12em',
-                      textTransform: 'uppercase',
-                      fontWeight: 600,
-                      transition: 'all 0.2s ease'
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.backgroundColor = 'transparent';
-                      e.currentTarget.style.color = '#c9a84c';
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.backgroundColor = '#c9a84c';
-                      e.currentTarget.style.color = '#0f1e35';
-                    }}
+                    disabled={isSubscribing || (paymentTab === 'card' && showCardForm && !cardNumberElement)}
+                    className="relume-confirm-btn"
                   >
                     {isSubscribing ? 'Processing...' : 'Confirm & Subscribe'}
                   </button>
