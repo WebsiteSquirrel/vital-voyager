@@ -5,8 +5,14 @@ import { DEVLINK_SCOPE_CLASS } from '@/webflow/devlinkScope'
 import { Navbar } from '@/webflow/Navbar'
 import { Footer } from '@/webflow/Footer'
 import { DashboardLayout } from './DashboardLayout'
+import type { Metadata } from 'next'
 import { syncSubscriptionWithStripe } from '@/lib/stripe-sync'
 import Stripe from 'stripe'
+
+export const metadata: Metadata = {
+  title: "Dashboard",
+  description: "Access your custom traveler profile, billing credentials, and monthly destination previews.",
+}
 
 export const dynamic = 'force-dynamic'
 
