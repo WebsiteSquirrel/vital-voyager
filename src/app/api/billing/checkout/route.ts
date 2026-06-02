@@ -12,6 +12,47 @@ const stripe = new Stripe(stripeSecretKey, {
 
 export const dynamic = 'force-dynamic'
 
+export async function GET(request: NextRequest) {
+  try {
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
+    if (!user) {
+      return NextResponse.json({ error: 'Unauthorized traveler' }, { status: 401 })
+    }
+
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('*')
+      .eq('id', user.id)
+      .single()
+
+    const stripeCustomerId = profile?.stripe_customer_id || user.user_metadata?.stripe_customer_id
+    if (!stripeCustomerId) {
+      return NextResponse.json({ hasSavedCard: false })
+    }
+
+    const paymentMethods = await stripe.paymentMethods.list({
+      customer: stripeCustomerId,
+      type: 'card',
+    })
+
+    if (paymentMethods.data.length > 0) {
+      const pm = paymentMethods.data[0]
+      return NextResponse.json({
+        hasSavedCard: true,
+        brand: pm.card?.brand,
+        last4: pm.card?.last4,
+        id: pm.id
+      })
+    }
+
+    return NextResponse.json({ hasSavedCard: false })
+  } catch (error: any) {
+    console.error('[Checkout GET] Error retrieving card details:', error)
+    return NextResponse.json({ error: error.message }, { status: 500 })
+  }
+}
+
 export async function POST(request: NextRequest) {
   try {
     const supabase = await createClient()
@@ -26,11 +67,13 @@ export async function POST(request: NextRequest) {
     const body = await request.json() as any
     const tier = body?.tier
     const billingCycle = body?.billingCycle || 'monthly'
+    const useSavedCard = body?.useSavedCard === true
+
     if (!tier || (tier !== 'voyager' && tier !== 'elite')) {
       return NextResponse.json({ error: 'Invalid plan tier requested' }, { status: 400 })
     }
 
-    // 3. Resolve Stripe Price IDs (from environment variables or fallbacks)
+    // 3. Resolve Stripe Price IDs
     let selectedPriceId = ''
     if (tier === 'voyager') {
       selectedPriceId = billingCycle === 'yearly'
@@ -45,7 +88,7 @@ export async function POST(request: NextRequest) {
     if (!process.env.STRIPE_SECRET_KEY) {
       console.error('STRIPE_SECRET_KEY is missing in your environment configuration!')
       return NextResponse.json({
-        error: 'Stripe secret key is not configured. Please add STRIPE_SECRET_KEY to your Webflow Cloud Environment variables.'
+        error: 'Stripe secret key is not configured. Please configure it in your environment variables.'
       }, { status: 500 })
     }
 
@@ -69,7 +112,6 @@ export async function POST(request: NextRequest) {
     // 5. If no customer ID exists, create one in Stripe and save it in Supabase
     if (!stripeCustomerId) {
       try {
-        // Search Stripe first to avoid creating duplicate customer accounts
         const existingCustomers = await stripe.customers.list({
           email: user.email || '',
           limit: 1,
@@ -77,7 +119,6 @@ export async function POST(request: NextRequest) {
 
         if (existingCustomers.data.length > 0) {
           stripeCustomerId = existingCustomers.data[0].id
-          console.log(`[Checkout API] Found existing Stripe Customer for ${user.id}: ${stripeCustomerId}`)
         } else {
           const customer = await stripe.customers.create({
             email: user.email || '',
@@ -87,16 +128,13 @@ export async function POST(request: NextRequest) {
             }
           })
           stripeCustomerId = customer.id
-          console.log(`[Checkout API] Registered new Stripe Customer for ${user.id}: ${stripeCustomerId}`)
         }
 
-        // Update database row in background
         await supabase
           .from('profiles')
           .update({ stripe_customer_id: stripeCustomerId })
           .eq('id', user.id)
 
-        // Resilient Fallback: Sync Stripe Customer ID directly into user's auth metadata so it is loaded instantly on session
         await supabase.auth.updateUser({
           data: { stripe_customer_id: stripeCustomerId }
         })
@@ -106,13 +144,61 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // 6. Define relative origin for domain-agnostic redirects
+    // 6. Direct subscribe if customer wants to use their saved card
+    if (useSavedCard) {
+      const paymentMethods = await stripe.paymentMethods.list({
+        customer: stripeCustomerId,
+        type: 'card',
+      })
+
+      if (paymentMethods.data.length === 0) {
+        return NextResponse.json({ error: 'No saved payment method found. Please link a card first.' }, { status: 400 })
+      }
+
+      const paymentMethodId = paymentMethods.data[0].id
+
+      // Set default invoice payment method
+      await stripe.customers.update(stripeCustomerId, {
+        invoice_settings: {
+          default_payment_method: paymentMethodId
+        }
+      })
+
+      // Create subscription directly
+      const subscription = await stripe.subscriptions.create({
+        customer: stripeCustomerId,
+        items: [{ price: selectedPriceId }],
+        default_payment_method: paymentMethodId,
+        metadata: {
+          userId: user.id,
+          tier: tier
+        }
+      })
+
+      // Update database profile
+      await supabase
+        .from('profiles')
+        .update({
+          subscription_tier: tier,
+          stripe_subscription_id: subscription.id,
+          updated_at: new Date().toISOString()
+        })
+        .eq('id', user.id)
+
+      // Sync metadata
+      await supabase.auth.updateUser({
+        data: { subscription_tier: tier }
+      })
+
+      return NextResponse.json({ success: true, subscriptionId: subscription.id })
+    }
+
+    // 7. Define relative origin for domain-agnostic redirects
     const host = request.headers.get('host') || ''
     const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
     const origin = isLocal ? `http://${host}` : 'https://vital-voyager-github.webflow.io'
 
-    // 7. Create secure Stripe checkout session for embedded UI mode
-    // Cast options as any to bypass local Node SDK version type limits (Stripe API handles dynamic embedded modes natively)
+    // 8. Create redirect Stripe checkout session
     const session = await stripe.checkout.sessions.create({
       customer: stripeCustomerId,
       payment_method_types: ['card'],
@@ -123,15 +209,15 @@ export async function POST(request: NextRequest) {
         },
       ],
       mode: 'subscription',
-      ui_mode: 'embedded',
-      return_url: `${origin}/app/dashboard?tab=billing&checkout_success=true&session_id={CHECKOUT_SESSION_ID}`,
+      success_url: `${origin}/app/dashboard?tab=billing&checkout_success=true&session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${origin}/app/dashboard?tab=billing&checkout_cancel=true`,
       metadata: {
         userId: user.id,
         tier: tier
       }
-    } as any)
+    })
 
-    return NextResponse.json({ clientSecret: session.client_secret })
+    return NextResponse.json({ url: session.url })
   } catch (error: any) {
     console.error('Checkout creation error:', error)
     return NextResponse.json(
