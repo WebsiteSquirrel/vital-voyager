@@ -72,13 +72,14 @@ export function DashboardLayout({
   const [cardholderName, setCardholderName] = useState<string>('')
   const [stripeInstance, setStripeInstance] = useState<any>(null)
   const [cardElement, setCardElement] = useState<any>(null)
+  const cardElementRef = useRef<HTMLDivElement>(null)
 
   // Load Stripe.js script and initialize Stripe client-side
   useEffect(() => {
     if (typeof window === 'undefined') return;
     
     const initStripe = async () => {
-      const pubKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || '';
+      const pubKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || 'pk_test_51TcD4uLsWiQQYuVYl02YOEj1Bt5WAXC9OCQtxRo0Nk3MOTF7jgmZtOuOG2PEn5KuD7kYqYQaDCgnLUuDdb9K3wSf004n3vKplp';
       if ((window as any).Stripe) {
         const stripe = (window as any).Stripe(pubKey);
         setStripeInstance(stripe);
@@ -100,48 +101,34 @@ export function DashboardLayout({
 
   // Mount Card Element when form is shown
   useEffect(() => {
-    if (!stripeInstance || !showCardForm) return;
+    if (!stripeInstance || !showCardForm || !cardElementRef.current) return;
 
-    // Small delay to ensure container element is rendered in DOM
-    const timer = setTimeout(() => {
-      const container = document.getElementById('card-element');
-      if (!container) return;
-
-      const elements = stripeInstance.elements();
-      const card = elements.create('card', {
-        style: {
-          base: {
-            color: '#ffffff',
-            fontFamily: 'Jost, Arial, sans-serif',
-            fontSize: '14px',
-            '::placeholder': {
-              color: 'rgba(255, 255, 255, 0.4)',
-            },
-          },
-          invalid: {
-            color: '#ff4d4d',
-            iconColor: '#ff4d4d',
+    const elements = stripeInstance.elements();
+    const card = elements.create('card', {
+      style: {
+        base: {
+          color: '#ffffff',
+          fontFamily: 'Jost, Arial, sans-serif',
+          fontSize: '14px',
+          '::placeholder': {
+            color: 'rgba(255, 255, 255, 0.4)',
           },
         },
-      });
+        invalid: {
+          color: '#ff4d4d',
+          iconColor: '#ff4d4d',
+        },
+      },
+    });
 
-      card.mount('#card-element');
-      setCardElement(card);
-    }, 100);
+    card.mount(cardElementRef.current);
+    setCardElement(card);
 
     return () => {
-      clearTimeout(timer);
+      card.destroy();
+      setCardElement(null);
     };
   }, [stripeInstance, showCardForm]);
-
-  // Clean up Card Element on unmount
-  useEffect(() => {
-    return () => {
-      if (cardElement) {
-        cardElement.destroy();
-      }
-    };
-  }, [cardElement]);
 
   // Load saved payment method details when opening modal
   useEffect(() => {
@@ -1116,37 +1103,7 @@ export function DashboardLayout({
                   {selectedTier === 'elite' ? '👑 Elite VIP Membership' : '⛵ Voyager Membership'}
                 </h3>
 
-                {/* Billing Cycle Toggle */}
-                <div style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  margin: '0 0 24px 0',
-                  borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-                  paddingBottom: '20px'
-                }}>
-                  <span style={{ color: 'rgba(255, 255, 255, 0.7)', fontSize: '13.5px', fontWeight: 300 }}>
-                    Yearly Billing (Save over 20%)
-                  </span>
-                  <button 
-                    type="button"
-                    onClick={() => {
-                      setIsYearly(!isYearly);
-                    }}
-                    style={{
-                      width: '48px', height: '24px', borderRadius: '12px',
-                      backgroundColor: isYearly ? '#10b981' : 'rgba(255, 255, 255, 0.12)',
-                      border: 'none', cursor: 'pointer', position: 'relative',
-                      transition: 'all 0.3s ease', padding: 0
-                    }}
-                  >
-                    <div style={{
-                      width: '18px', height: '18px', borderRadius: '50%', backgroundColor: '#ffffff',
-                      position: 'absolute', top: '3px', left: isYearly ? '27px' : '3px',
-                      transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
-                    }} />
-                  </button>
-                </div>
+
 
                 {/* Pricing Summary */}
                 <div style={{
@@ -1296,7 +1253,7 @@ export function DashboardLayout({
                       {/* Stripe Elements Container */}
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                         <div 
-                          id="card-element" 
+                          ref={cardElementRef}
                           style={{
                             padding: '12px 14px',
                             backgroundColor: 'rgba(255, 255, 255, 0.02)',
