@@ -25,14 +25,22 @@ export async function POST(request: NextRequest) {
     // 2. Parse tier request
     const body = await request.json() as any
     const tier = body?.tier
+    const billingCycle = body?.billingCycle || 'monthly'
     if (!tier || (tier !== 'voyager' && tier !== 'elite')) {
       return NextResponse.json({ error: 'Invalid plan tier requested' }, { status: 400 })
     }
 
     // 3. Resolve Stripe Price IDs (from environment variables or fallbacks)
-    const voyagerPriceId = process.env.NEXT_PUBLIC_STRIPE_VOYAGER_PRICE_ID || 'price_1TdbbELsWiQQYuVYHJrYpYPa'
-    const elitePriceId = process.env.NEXT_PUBLIC_STRIPE_ELITE_PRICE_ID || 'price_1TdbbSLsWiQQYuVYc2bXXghr'
-    const selectedPriceId = tier === 'elite' ? elitePriceId : voyagerPriceId
+    let selectedPriceId = ''
+    if (tier === 'voyager') {
+      selectedPriceId = billingCycle === 'yearly'
+        ? (process.env.NEXT_PUBLIC_STRIPE_VOYAGER_YEARLY_PRICE_ID || 'price_voyager_yearly_placeholder')
+        : (process.env.NEXT_PUBLIC_STRIPE_VOYAGER_PRICE_ID || 'price_1TdbbELsWiQQYuVYHJrYpYPa')
+    } else {
+      selectedPriceId = billingCycle === 'yearly'
+        ? (process.env.NEXT_PUBLIC_STRIPE_ELITE_PRICE_ID || 'price_1TdbbSLsWiQQYuVYc2bXXghr')
+        : (process.env.NEXT_PUBLIC_STRIPE_ELITE_MONTHLY_PRICE_ID || 'price_elite_monthly_placeholder')
+    }
 
     if (!process.env.STRIPE_SECRET_KEY) {
       console.error('STRIPE_SECRET_KEY is missing in your environment configuration!')

@@ -230,6 +230,7 @@ export async function updateProfile(formData: FormData) {
   const phone = formData.get('phone') as string
   const emergencyContactName = formData.get('emergencyContactName') as string
   const emergencyContactPhone = formData.get('emergencyContactPhone') as string
+  const avatarUrl = formData.get('avatarUrl') as string
 
   // Update profiles table in public database
   const { error } = await supabase
@@ -239,6 +240,7 @@ export async function updateProfile(formData: FormData) {
       phone: phone || '',
       emergency_contact_name: emergencyContactName || '',
       emergency_contact_phone: emergencyContactPhone || '',
+      avatar_url: avatarUrl || '',
       updated_at: new Date().toISOString(),
     })
     .eq('id', user.id)
@@ -253,11 +255,89 @@ export async function updateProfile(formData: FormData) {
     data: {
       full_name: fullName || '',
       phone: phone || '',
+      avatar_url: avatarUrl || '',
     }
   })
 
   // Trigger server-side revalidation of the dashboard layout
   revalidatePath('/dashboard')
+
+  return { success: true }
+}
+
+/**
+ * Initiates an email update in Supabase Auth and updates public database
+ */
+export async function updateEmail(formData: FormData) {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+
+  if (!user) {
+    return { error: 'You must be logged in to update your email.' }
+  }
+
+  const email = formData.get('email') as string
+  if (!email) {
+    return { error: 'Email address is required.' }
+  }
+
+  const { error } = await supabase.auth.updateUser({ email })
+
+  if (error) {
+    console.error('Email update error:', error.message)
+    return { error: error.message }
+  }
+
+  // Sync to database profile record
+  await supabase
+    .from('profiles')
+    .update({ email })
+    .eq('id', user.id)
+
+  revalidatePath('/dashboard')
+  return { success: true }
+}
+
+/**
+ * Re-authenticates the user with their existing password, and updates it with the new password
+ */
+export async function changePassword(formData: FormData) {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+
+  if (!user) {
+    return { error: 'You must be logged in to change your password.' }
+  }
+
+  const existingPassword = formData.get('existingPassword') as string
+  const newPassword = formData.get('newPassword') as string
+  const confirmPassword = formData.get('confirmPassword') as string
+
+  if (!existingPassword || !newPassword || !confirmPassword) {
+    return { error: 'All password fields are required.' }
+  }
+
+  if (newPassword !== confirmPassword) {
+    return { error: 'New password and confirm password do not match.' }
+  }
+
+  // Verify existing password via temporary sign in check
+  const { error: signInError } = await supabase.auth.signInWithPassword({
+    email: user.email || '',
+    password: existingPassword,
+  })
+
+  if (signInError) {
+    return { error: 'Existing password is incorrect.' }
+  }
+
+  // Update password in Supabase Auth
+  const { error } = await supabase.auth.updateUser({ password: newPassword })
+
+  if (error) {
+    console.error('Password update error:', error.message)
+    return { error: error.message }
+  }
 
   return { success: true }
 }
