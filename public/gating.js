@@ -154,6 +154,29 @@
         from { opacity: 0; transform: translateY(-3px); }
         to { opacity: 1; transform: translateY(0); }
       }
+
+      /* Default blurs/hides on gated content to prevent unauthenticated data leaks and visual pops */
+      [data-tier-gate] > *:not(.dossier-lock-overlay) {
+        filter: blur(14px) !important;
+        pointer-events: none !important;
+        user-select: none !important;
+        opacity: 0.5 !important;
+        transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      }
+      [data-tier-gate][data-gate-action="hide"] {
+        display: none !important;
+      }
+
+      /* Authorized coordinates resolve visual blurs/hides smoothly */
+      .dossier-authorized > *:not(.dossier-lock-overlay) {
+        filter: none !important;
+        pointer-events: auto !important;
+        user-select: auto !important;
+        opacity: 1 !important;
+      }
+      .dossier-authorized[data-gate-action="hide"] {
+        display: revert !important;
+      }
     `;
     const styleNode = document.createElement('style');
     styleNode.innerHTML = css;
@@ -252,105 +275,84 @@
 
       // If user is authorized via the dynamic preview limit
       if (isThisDestination && previewAllowed) {
-        if (gateAction === 'hide') {
-          el.style.display = '';
-        } else {
-          el.classList.remove('dossier-gated-container');
-          Array.from(el.children).forEach(child => {
-            child.classList.remove('dossier-gated-blurred');
-          });
-          const existingOverlay = el.querySelector('.dossier-lock-overlay');
-          if (existingOverlay) existingOverlay.remove();
-        }
+        el.classList.add('dossier-authorized');
+        el.classList.remove('dossier-gated-container');
+        const existingOverlay = el.querySelector('.dossier-lock-overlay');
+        if (existingOverlay) existingOverlay.remove();
         return;
       }
 
       // If user does not meet the necessary weight limit
       if (userTierWeight < requiredWeight) {
-        if (gateAction === 'hide') {
-          el.style.setProperty('display', 'none', 'important');
-        } else {
-          // Default: beautiful glassmorphic blur
-          el.classList.add('dossier-gated-container');
-          
-          // Add blur CSS class to child elements to create depth
-          Array.from(el.children).forEach(child => {
-            if (!child.classList.contains('dossier-lock-overlay')) {
-              child.classList.add('dossier-gated-blurred');
-            }
-          });
+        // Default: beautiful glassmorphic blur container setup (excluding lock text)
+        el.classList.add('dossier-gated-container');
 
-          // Create the Overlay Node
-          const overlay = document.createElement('div');
-          overlay.className = 'dossier-lock-overlay';
+        // Create the Overlay Node
+        const overlay = document.createElement('div');
+        overlay.className = 'dossier-lock-overlay';
 
-          // Tailor CTAs and copy based on user status (Guest vs Explorer)
-          let titleText = '🔒 ACCESS ARCHIVE SECURED';
-          let subtitleText = `${requiredTier} Tier Required`;
-          let descriptionText = 'This detailed country briefing, emergency medical clinic directory, and health vaccination checklists are locked. Authorized access is granted to premium tiers.';
-          let primaryBtnText = 'Upgrade Passport';
-          let primaryBtnHref = '/app/dashboard';
-          let secondaryBtn = '';
+        // Tailor CTAs and copy based on user status (Guest vs Explorer)
+        let titleText = '🔒 ACCESS ARCHIVE SECURED';
+        let subtitleText = `${requiredTier} Tier Required`;
+        let descriptionText = 'This detailed country briefing, emergency medical clinic directory, and health vaccination checklists are locked. Authorized access is granted to premium tiers.';
+        let primaryBtnText = 'Upgrade Passport';
+        let primaryBtnHref = '/app/dashboard';
+        let secondaryBtn = '';
 
-          if (!userState.authenticated) {
-            // Guest State Custom Message
-            titleText = '🔒 MEDICAL BRIEF SECURED';
-            subtitleText = 'AUTHENTICATION MANDATORY';
-            descriptionText = 'Register an account to initialize your country dossier passport, or sign in to verify active standard Voyager access.';
-            primaryBtnText = 'Start Free Account';
-            primaryBtnHref = '/app/signup';
-            secondaryBtn = `<a href="/app/login" class="dossier-lock-btn-secondary">Sign In</a>`;
-          } else if (userState.tier === 'explorer') {
-            if (isThisDestination && previewDetails?.reason === 'limit_reached') {
-              // Explorer has exhausted monthly previews limit
-              titleText = '🔒 FREE PREVIEWS EXHAUSTED';
-              subtitleText = '3 / 3 MONTHLY LIMIT REACHED';
-              descriptionText = 'You have used all 3 free destination previews for this month. Upgrade to Voyager for unlimited coordinates, vaccine checkers, and real-time medical dossiers.';
-              primaryBtnText = 'Upgrade to Voyager';
-              primaryBtnHref = '/app/dashboard?tab=billing';
-            } else {
-              // Logged in Explorer Tier Custom Message
-              titleText = '🔒 VOYAGER PORTAL LOCKED';
-              subtitleText = 'UPGRADE REQUIRED';
-              descriptionText = 'Your Explorer plan preview does not cover this travel dossier. Upgrade your coordinates to unlock full directories and real-time medical vectors.';
-              primaryBtnText = 'Upgrade to Voyager';
-              primaryBtnHref = '/app/dashboard'; // The dashboard billing tab manages upgrades
-            }
-          } else if (userState.tier === 'voyager' && requiredTier === 'elite') {
-            // Logged in Voyager viewing Elite exclusive material
-            titleText = '👑 ELITE HEALTH VAULT';
-            subtitleText = 'ELITE PLAN MANDATORY';
-            descriptionText = 'This content is exclusive to annual Elite members, including priority medical director consulting tools.';
-            primaryBtnText = 'Upgrade to Elite';
-            primaryBtnHref = '/app/dashboard';
+        if (!userState.authenticated) {
+          // Guest State Custom Message
+          titleText = '🔒 MEDICAL BRIEF SECURED';
+          subtitleText = 'AUTHENTICATION MANDATORY';
+          descriptionText = 'Register an account to initialize your country dossier passport, or sign in to verify active standard Voyager access.';
+          primaryBtnText = 'Start Free Account';
+          primaryBtnHref = '/app/signup';
+          secondaryBtn = `<a href="/app/login" class="dossier-lock-btn-secondary">Sign In</a>`;
+        } else if (userState.tier === 'explorer') {
+          if (isThisDestination && previewDetails?.reason === 'limit_reached') {
+            // Explorer has exhausted monthly previews limit
+            titleText = '🔒 FREE PREVIEWS EXHAUSTED';
+            subtitleText = '3 / 3 MONTHLY LIMIT REACHED';
+            descriptionText = 'You have used all 3 free destination previews for this month. Upgrade to Voyager for unlimited coordinates, vaccine checkers, and real-time medical dossiers.';
+            primaryBtnText = 'Upgrade to Voyager';
+            primaryBtnHref = '/app/dashboard?tab=billing';
+          } else {
+            // Logged in Explorer Tier Custom Message
+            titleText = '🔒 VOYAGER PORTAL LOCKED';
+            subtitleText = 'UPGRADE REQUIRED';
+            descriptionText = 'Your Explorer plan preview does not cover this travel dossier. Upgrade your coordinates to unlock full directories and real-time medical vectors.';
+            primaryBtnText = 'Upgrade to Voyager';
+            primaryBtnHref = '/app/dashboard'; // The dashboard billing tab manages upgrades
           }
+        } else if (userState.tier === 'voyager' && requiredTier === 'elite') {
+          // Logged in Voyager viewing Elite exclusive material
+          titleText = '👑 ELITE HEALTH VAULT';
+          subtitleText = 'ELITE PLAN MANDATORY';
+          descriptionText = 'This content is exclusive to annual Elite members, including priority medical director consulting tools.';
+          primaryBtnText = 'Upgrade to Elite';
+          primaryBtnHref = '/app/dashboard';
+        }
 
-          overlay.innerHTML = `
-            <div class="dossier-lock-icon">🔒</div>
-            <h3 class="dossier-lock-title">${titleText}</h3>
-            <span class="dossier-lock-tagline">${subtitleText}</span>
-            <p class="dossier-lock-description">${descriptionText}</p>
-            <div class="dossier-lock-button-group">
-              <a href="${primaryBtnHref}" class="dossier-lock-btn">${primaryBtnText}</a>
-              ${secondaryBtn}
-            </div>
-          `;
+        overlay.innerHTML = `
+          <div class="dossier-lock-icon">🔒</div>
+          <h3 class="dossier-lock-title">${titleText}</h3>
+          <span class="dossier-lock-tagline">${subtitleText}</span>
+          <p class="dossier-lock-description">${descriptionText}</p>
+          <div class="dossier-lock-button-group">
+            <a href="${primaryBtnHref}" class="dossier-lock-btn">${primaryBtnText}</a>
+            ${secondaryBtn}
+          </div>
+        `;
 
-          // Append overlay over the content
+        // Append overlay over the content if it doesn't already exist
+        if (!el.querySelector('.dossier-lock-overlay')) {
           el.appendChild(overlay);
         }
       } else {
         // Authorized: ensure standard display and strip any old locked styling
-        if (gateAction === 'hide') {
-          el.style.display = '';
-        } else {
-          el.classList.remove('dossier-gated-container');
-          Array.from(el.children).forEach(child => {
-            child.classList.remove('dossier-gated-blurred');
-          });
-          const existingOverlay = el.querySelector('.dossier-lock-overlay');
-          if (existingOverlay) existingOverlay.remove();
-        }
+        el.classList.add('dossier-authorized');
+        el.classList.remove('dossier-gated-container');
+        const existingOverlay = el.querySelector('.dossier-lock-overlay');
+        if (existingOverlay) existingOverlay.remove();
       }
     });
   };

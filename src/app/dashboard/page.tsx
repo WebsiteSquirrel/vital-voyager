@@ -46,6 +46,28 @@ export default async function DashboardPage({
     console.warn('Profile database query bypassed, using session metadata fallback:', err)
   }
 
+  // 3b. Query destination previews logged by this user in the current calendar month
+  const startOfMonth = new Date()
+  startOfMonth.setDate(1)
+  startOfMonth.setHours(0, 0, 0, 0)
+  const startOfMonthISO = startOfMonth.toISOString()
+
+  let previews: any[] = []
+  try {
+    const { data, error } = await supabase
+      .from('destination_previews')
+      .select('*')
+      .eq('user_id', user.id)
+      .gte('viewed_at', startOfMonthISO)
+      .order('viewed_at', { ascending: false })
+
+    if (!error && data) {
+      previews = data
+    }
+  } catch (err) {
+    console.warn('Previews database query bypassed:', err)
+  }
+
   // 4. Resolve variables safely
   const fullName = profile?.full_name || user.user_metadata?.full_name || 'Valued Traveler'
   const email = profile?.email || user.email
@@ -211,6 +233,7 @@ export default async function DashboardPage({
           autoCheckoutTier={null}
           isEmailVerified={isEmailVerified}
           stripeError={stripeError}
+          previews={previews}
         />
       </main>
 

@@ -43,9 +43,23 @@ To prevent **layout shift (CLS)** or sudden visual jumps as the page loads, the 
 >     display: none !important;
 >     opacity: 0;
 >   }
+> 
+>   /* Prevent premium content exposure by blurring gated elements immediately on load */
+>   [data-tier-gate] > *:not(.dossier-lock-overlay) {
+>     filter: blur(14px) !important;
+>     pointer-events: none !important;
+>     user-select: none !important;
+>     opacity: 0.5 !important;
+>     transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
+>   }
+>   
+>   /* Prevent layout shift for hidden gating options */
+>   [data-tier-gate][data-gate-action="hide"] {
+>     display: none !important;
+>   }
 > </style>
 > ```
-> Once the SDK determines the traveler's status, it resolves the visibility and triggers a premium CSS fade-in animation.
+> Once the SDK determines the traveler's status, it resolves the visibility (via the `.dossier-authorized` class) and triggers a premium CSS fade-in animation.
 
 ### Supported Attributes & Values:
 

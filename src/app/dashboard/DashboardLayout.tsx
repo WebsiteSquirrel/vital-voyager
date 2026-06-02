@@ -13,6 +13,7 @@ interface DashboardLayoutProps {
   autoCheckoutTier?: string | null
   isEmailVerified: boolean
   stripeError: boolean
+  previews?: any[]
 }
 
 export function DashboardLayout({
@@ -24,6 +25,7 @@ export function DashboardLayout({
   autoCheckoutTier = null,
   isEmailVerified,
   stripeError,
+  previews = [],
 }: DashboardLayoutProps) {
   const [resendStatus, setResendStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [resendMessage, setResendMessage] = useState<string | null>(null)
@@ -45,7 +47,7 @@ export function DashboardLayout({
       setResendMessage('Failed to connect to authentication server.')
     }
   }
-  const [activeTab, setActiveTab] = useState<'profile' | 'billing'>(
+  const [activeTab, setActiveTab] = useState<'profile' | 'billing' | 'previews'>(
     (defaultTab === 'billing' || stripeError) ? 'billing' : 'profile'
   )
   const [billingLoading, setBillingLoading] = useState<boolean>(false)
@@ -124,6 +126,14 @@ export function DashboardLayout({
             className={`sidebar-nav-item ${activeTab === 'billing' ? 'is-active' : ''}`}
           >
             💳 Membership & Billing
+          </button>
+          
+          <button 
+            type="button"
+            onClick={() => setActiveTab('previews')}
+            className={`sidebar-nav-item ${activeTab === 'previews' ? 'is-active' : ''}`}
+          >
+            🌍 Destination Previews
           </button>
         </nav>
 
@@ -530,6 +540,215 @@ export function DashboardLayout({
               </div>
             </div>
 
+          </div>
+        )}
+
+        {/* Active Content: PREVIEWS */}
+        {activeTab === 'previews' && (
+          <div>
+            <div className="dashboard-icon-wrap">
+              <span style={{ color: '#c9a84c', fontSize: '24px' }}>🌍</span>
+            </div>
+            <span className="dashboard-tagline">Explorer Previews Ledger</span>
+            <h2 className="dashboard-title">Destination Previews</h2>
+            
+            <p className="dashboard-description">
+              Verify your active monthly destination dossier coordinates. Under the Explorer plan, you are granted 3 unique destination previews every calendar month.
+            </p>
+
+            {tier === 'voyager' || tier === 'elite' ? (
+              /* Unlimited access card for Voyager and Elite members */
+              <div style={{
+                backgroundColor: 'rgba(201, 168, 76, 0.03)',
+                border: '1px solid #c9a84c',
+                padding: '32px 24px',
+                textAlign: 'center',
+                fontFamily: 'Jost, Arial, sans-serif'
+              }}>
+                <span style={{ fontSize: '32px', color: '#c9a84c', display: 'block', marginBottom: '16px' }}>👑</span>
+                <h3 style={{ color: '#ffffff', textTransform: 'uppercase', letterSpacing: '0.15em', fontSize: '15px', margin: '0 0 8px 0', fontWeight: 500 }}>
+                  Unlimited Archive Access Active
+                </h3>
+                <p style={{ color: 'rgba(255, 255, 255, 0.7)', fontSize: '13px', margin: '0 0 24px 0', lineHeight: '1.6', fontWeight: 300 }}>
+                  As an active {tier.toUpperCase()} traveler, you have unlimited, unrestricted coordinates access. No preview limits are applied to your account.
+                </p>
+                <a 
+                  href="/destinations"
+                  style={{
+                    display: 'inline-block',
+                    backgroundColor: '#c9a84c',
+                    color: '#0f1e35',
+                    border: '1px solid #c9a84c',
+                    fontSize: '11px',
+                    letterSpacing: '0.15em',
+                    textTransform: 'uppercase',
+                    padding: '12px 24px',
+                    fontWeight: 600,
+                    textDecoration: 'none',
+                    transition: 'all 0.3s ease'
+                  }}
+                >
+                  Explore Archives ➔
+                </a>
+              </div>
+            ) : (
+              /* Explorer limits progress dashboard */
+              <div>
+                {/* Previews Progress Tracker */}
+                {(() => {
+                  const uniquePrevs = Array.from(new Set(previews.map(p => p.destination_slug)))
+                  const count = uniquePrevs.length
+                  const remaining = Math.max(0, 3 - count)
+                  const percent = Math.min(100, (count / 3) * 100)
+                  
+                  return (
+                    <div style={{
+                      backgroundColor: 'rgba(255, 255, 255, 0.02)',
+                      border: '1px solid rgba(255, 255, 255, 0.08)',
+                      padding: '24px',
+                      marginBottom: '32px',
+                      fontFamily: 'Jost, Arial, sans-serif'
+                    }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+                        <span style={{ fontSize: '12px', color: 'rgba(255, 255, 255, 0.5)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+                          Current Month Previews
+                        </span>
+                        <span style={{ fontSize: '14px', color: '#c9a84c', fontWeight: 600 }}>
+                          {count} of 3 Used
+                        </span>
+                      </div>
+                      
+                      {/* Bar indicator */}
+                      <div style={{ height: '4px', backgroundColor: 'rgba(255, 255, 255, 0.1)', width: '100%', marginBottom: '16px', position: 'relative', overflow: 'hidden' }}>
+                        <div style={{ height: '100%', backgroundColor: '#c9a84c', width: `${percent}%`, transition: 'width 0.4s ease' }} />
+                      </div>
+
+                      <p style={{ margin: 0, fontSize: '12.5px', color: 'rgba(255, 255, 255, 0.7)', lineHeight: '1.5', fontWeight: 300 }}>
+                        {remaining > 0 ? (
+                          `You have ${remaining} unique destination preview${remaining > 1 ? 's' : ''} left for this month. Once coordinates are opened, they remain unlocked for the rest of the month.`
+                        ) : (
+                          "You have used all 3 free destination previews for this month. Upgrade to Voyager to unlock the entire catalog immediately."
+                        )}
+                      </p>
+                    </div>
+                  )
+                })()}
+
+                {/* Previews List */}
+                <h3 style={{
+                  color: '#ffffff',
+                  fontSize: '11px',
+                  letterSpacing: '0.15em',
+                  textTransform: 'uppercase',
+                  fontWeight: 600,
+                  marginBottom: '16px',
+                  fontFamily: 'Jost, Arial, sans-serif'
+                }}>
+                  Unlocked Destinations History
+                </h3>
+
+                {previews.length === 0 ? (
+                  /* Empty state */
+                  <div style={{
+                    border: '1px dashed rgba(255, 255, 255, 0.15)',
+                    padding: '40px 24px',
+                    textAlign: 'center',
+                    fontFamily: 'Jost, Arial, sans-serif'
+                  }}>
+                    <span style={{ fontSize: '24px', display: 'block', marginBottom: '12px' }}>🗺️</span>
+                    <p style={{ color: 'rgba(255, 255, 255, 0.5)', fontSize: '13px', margin: '0 0 16px 0', fontWeight: 300 }}>
+                      No destination dossiers have been previewed yet in this calendar month.
+                    </p>
+                    <a 
+                      href="/destinations"
+                      style={{
+                        display: 'inline-block',
+                        border: '1px solid rgba(201, 168, 76, 0.4)',
+                        color: '#c9a84c',
+                        backgroundColor: 'transparent',
+                        fontSize: '11px',
+                        letterSpacing: '0.12em',
+                        textTransform: 'uppercase',
+                        padding: '10px 20px',
+                        textDecoration: 'none',
+                        transition: 'all 0.3s ease'
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.borderColor = '#c9a84c';
+                        e.currentTarget.style.backgroundColor = 'rgba(201, 168, 76, 0.03)';
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.borderColor = 'rgba(201, 168, 76, 0.4)';
+                        e.currentTarget.style.backgroundColor = 'transparent';
+                      }}
+                    >
+                      Browse Catalog
+                    </a>
+                  </div>
+                ) : (
+                  /* History Grid */
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '16px', fontFamily: 'Jost, Arial, sans-serif' }}>
+                    {(() => {
+                      const seen = new Set();
+                      const uniquePreviews = previews.filter(p => {
+                        const duplicate = seen.has(p.destination_slug);
+                        seen.add(p.destination_slug);
+                        return !duplicate;
+                      });
+
+                      return uniquePreviews.map((p) => {
+                        const dynamicSlug = p.destination_slug.toLowerCase().replace(/\s+/g, '-');
+                        const unlockedDate = new Date(p.viewed_at).toLocaleDateString(undefined, {
+                          month: 'short',
+                          day: 'numeric',
+                          year: 'numeric'
+                        });
+
+                        return (
+                          <a 
+                            key={p.id}
+                            href={`/destinations/${dynamicSlug}`}
+                            style={{
+                              border: '1px solid rgba(255, 255, 255, 0.08)',
+                              backgroundColor: 'rgba(255, 255, 255, 0.01)',
+                              padding: '20px',
+                              textDecoration: 'none',
+                              display: 'flex',
+                              flexDirection: 'column',
+                              justifyContent: 'space-between',
+                              height: '110px',
+                              transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
+                            }}
+                            onMouseEnter={(e) => {
+                              e.currentTarget.style.borderColor = 'rgba(201, 168, 76, 0.4)';
+                              e.currentTarget.style.backgroundColor = 'rgba(201, 168, 76, 0.01)';
+                              e.currentTarget.style.transform = 'translateY(-2px)';
+                            }}
+                            onMouseLeave={(e) => {
+                              e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.08)';
+                              e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.01)';
+                              e.currentTarget.style.transform = 'none';
+                            }}
+                          >
+                            <div>
+                              <span style={{ fontSize: '11px', color: '#c9a84c', textTransform: 'uppercase', letterSpacing: '0.12em', display: 'block', marginBottom: '6px', fontWeight: 500 }}>
+                                🔓 Unlocked
+                              </span>
+                              <span style={{ fontSize: '16px', color: '#ffffff', fontWeight: 500, display: 'block' }}>
+                                {p.destination_slug}
+                              </span>
+                            </div>
+                            <span style={{ fontSize: '11.5px', color: 'rgba(255, 255, 255, 0.4)', fontWeight: 300 }}>
+                              Opened: {unlockedDate}
+                            </span>
+                          </a>
+                        );
+                      });
+                    })()}
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         )}
 
