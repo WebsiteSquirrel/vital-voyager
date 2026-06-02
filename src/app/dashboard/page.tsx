@@ -46,6 +46,28 @@ export default async function DashboardPage({
     console.warn('Profile database query bypassed, using session metadata fallback:', err)
   }
 
+  // Self-healing check: If avatar_url is stored in auth user_metadata, it causes cookie bloat and 502 errors.
+  // Move it to public profiles table and nullify it in auth metadata to heal the user session.
+  if (user?.user_metadata?.avatar_url) {
+    try {
+      console.log(`[Self-Healing] Moving avatar_url from user_metadata to profiles for user ${user.id}`)
+      if (profile && !profile.avatar_url) {
+        await supabase
+          .from('profiles')
+          .update({ avatar_url: user.user_metadata.avatar_url })
+          .eq('id', user.id)
+        profile.avatar_url = user.user_metadata.avatar_url
+      }
+      await supabase.auth.updateUser({
+        data: {
+          avatar_url: null
+        }
+      })
+    } catch (err) {
+      console.warn('[Self-Healing] Failed to clean up user_metadata avatar_url:', err)
+    }
+  }
+
   // 3b. Query destination previews logged by this user in the current calendar month
   const startOfMonth = new Date()
   startOfMonth.setDate(1)

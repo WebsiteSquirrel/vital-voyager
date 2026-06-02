@@ -911,7 +911,7 @@ export function DashboardLayout({
               border: '1px solid rgba(201, 168, 76, 0.2)',
               boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5)',
               width: '100%',
-              maxWidth: clientSecret ? '520px' : '460px',
+              maxWidth: clientSecret ? '850px' : '460px',
               maxHeight: '90vh',
               overflowY: 'auto',
               padding: '32px',

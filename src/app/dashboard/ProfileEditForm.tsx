@@ -241,10 +241,16 @@ export function ProfileEditForm({
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '32px', marginTop: '24px' }}>
+    <div style={{
+      display: 'grid',
+      gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 370px), 1fr))',
+      gap: '24px',
+      marginTop: '24px',
+      alignItems: 'start'
+    }}>
       
       {/* SECTION 1: PROFILE INFORMATION */}
-      <form onSubmit={handleProfileSubmit} style={{ backgroundColor: 'rgba(255, 255, 255, 0.01)', border: '1px solid rgba(255, 255, 255, 0.08)', padding: '28px', fontFamily: 'Jost, Arial, sans-serif' }}>
+      <form onSubmit={handleProfileSubmit} style={{ backgroundColor: 'rgba(255, 255, 255, 0.01)', border: '1px solid rgba(255, 255, 255, 0.08)', padding: '24px', fontFamily: 'Jost, Arial, sans-serif' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '16px' }}>
           <h3 style={{ color: '#ffffff', fontSize: '18px', fontWeight: 400, margin: 0 }}>Profile</h3>
           <button 
@@ -368,8 +374,10 @@ export function ProfileEditForm({
         </div>
       </form>
 
-      {/* SECTION 2: EMAIL COORDINATES */}
-      <form onSubmit={handleEmailSubmit} style={{ backgroundColor: 'rgba(255, 255, 255, 0.01)', border: '1px solid rgba(255, 255, 255, 0.08)', padding: '28px', fontFamily: 'Jost, Arial, sans-serif' }}>
+      {/* COLUMN 2: EMAIL & PASSWORD */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+        {/* SECTION 2: EMAIL COORDINATES */}
+        <form onSubmit={handleEmailSubmit} style={{ backgroundColor: 'rgba(255, 255, 255, 0.01)', border: '1px solid rgba(255, 255, 255, 0.08)', padding: '24px', fontFamily: 'Jost, Arial, sans-serif' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '16px' }}>
           <h3 style={{ color: '#ffffff', fontSize: '18px', fontWeight: 400, margin: 0 }}>Email</h3>
           <button 
@@ -412,10 +420,10 @@ export function ProfileEditForm({
             type="email" 
           />
         </div>
-      </form>
+        </form>
 
-      {/* SECTION 3: CHANGE PASSWORD */}
-      <form id="password-form" onSubmit={handlePasswordSubmit} style={{ backgroundColor: 'rgba(255, 255, 255, 0.01)', border: '1px solid rgba(255, 255, 255, 0.08)', padding: '28px', fontFamily: 'Jost, Arial, sans-serif' }}>
+        {/* SECTION 3: CHANGE PASSWORD */}
+        <form id="password-form" onSubmit={handlePasswordSubmit} style={{ backgroundColor: 'rgba(255, 255, 255, 0.01)', border: '1px solid rgba(255, 255, 255, 0.08)', padding: '24px', fontFamily: 'Jost, Arial, sans-serif' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '16px' }}>
           <h3 style={{ color: '#ffffff', fontSize: '18px', fontWeight: 400, margin: 0 }}>Change Password</h3>
           <button 
@@ -481,7 +489,8 @@ export function ProfileEditForm({
             />
           </div>
         </div>
-      </form>
+        </form>
+      </div>
 
     </div>
   )

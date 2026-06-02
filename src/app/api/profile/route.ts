@@ -44,11 +44,13 @@ export async function POST(request: NextRequest) {
       }
 
       // Also sync to auth metadata so user session stays fresh
+      // Note: We explicitly set avatar_url to null in user_metadata to avoid
+      // cookie size explosion (502 Bad Gateway). Avatars are stored in public.profiles.
       await supabase.auth.updateUser({
         data: {
           full_name: fullName || '',
           phone: phone || '',
-          avatar_url: avatarUrl || '',
+          avatar_url: null,
         }
       })
 
