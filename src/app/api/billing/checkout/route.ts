@@ -111,7 +111,8 @@ export async function POST(request: NextRequest) {
     const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
     const origin = isLocal ? `http://${host}` : 'https://vital-voyager-github.webflow.io'
 
-    // 7. Create secure Stripe checkout session
+    // 7. Create secure Stripe checkout session for embedded UI mode
+    // Cast options as any to bypass local Node SDK version type limits (Stripe API handles dynamic embedded modes natively)
     const session = await stripe.checkout.sessions.create({
       customer: stripeCustomerId,
       payment_method_types: ['card'],
@@ -122,15 +123,15 @@ export async function POST(request: NextRequest) {
         },
       ],
       mode: 'subscription',
-      success_url: `${origin}/app/dashboard?tab=billing&checkout_success=true&session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}/app/dashboard?tab=billing&checkout_cancel=true`,
+      ui_mode: 'embedded',
+      return_url: `${origin}/app/dashboard?tab=billing&checkout_success=true&session_id={CHECKOUT_SESSION_ID}`,
       metadata: {
         userId: user.id,
         tier: tier
       }
-    })
+    } as any)
 
-    return NextResponse.json({ url: session.url })
+    return NextResponse.json({ clientSecret: session.client_secret })
   } catch (error: any) {
     console.error('Checkout creation error:', error)
     return NextResponse.json(

@@ -1,7 +1,6 @@
 'use client'
 
-import React, { useActionState, useEffect, useState, useRef } from 'react'
-import { updateProfile, updateEmail, changePassword } from '../auth/actions'
+import React, { useEffect, useState, useRef } from 'react'
 
 interface ProfileEditFormProps {
   initialFullName: string
@@ -26,55 +25,128 @@ export function ProfileEditForm({
 
   // Status/Notice States
   const [profileSuccess, setProfileSuccess] = useState(false)
+  const [profileError, setProfileError] = useState<string | null>(null)
+  const [isProfilePending, setIsProfilePending] = useState(false)
+
   const [emailSuccess, setEmailSuccess] = useState(false)
+  const [emailError, setEmailError] = useState<string | null>(null)
+  const [isEmailPending, setIsEmailPending] = useState(false)
+
   const [passwordSuccess, setPasswordSuccess] = useState(false)
+  const [passwordError, setPasswordError] = useState<string | null>(null)
+  const [isPasswordPending, setIsPasswordPending] = useState(false)
 
   // 1. Profile Update Handler
-  const [profileState, profileAction, isProfilePending] = useActionState(
-    async (prevState: any, formData: FormData) => {
-      setProfileSuccess(false)
-      // Inject the compressed base64 avatar URL string
-      formData.set('avatarUrl', avatarUrl)
-      const res = await updateProfile(formData)
-      if (res?.success) {
+  const handleProfileSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setProfileSuccess(false)
+    setProfileError(null)
+    setIsProfilePending(true)
+
+    const formData = new FormData(e.currentTarget)
+    const fullName = formData.get('fullName') as string
+    const phone = formData.get('phone') as string
+    const emergencyContactName = formData.get('emergencyContactName') as string
+    const emergencyContactPhone = formData.get('emergencyContactPhone') as string
+
+    try {
+      const res = await fetch('/app/api/profile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'update-profile',
+          fullName,
+          phone,
+          emergencyContactName,
+          emergencyContactPhone,
+          avatarUrl,
+        })
+      })
+
+      const data = (await res.json()) as { success?: boolean; error?: string }
+      if (res.ok && data.success) {
         setProfileSuccess(true)
-        return null
+      } else {
+        setProfileError(data.error || 'Failed to update profile coordinates.')
       }
-      return res
-    },
-    null
-  )
+    } catch (err) {
+      setProfileError('Failed to connect to the server.')
+    } finally {
+      setIsProfilePending(false)
+    }
+  }
 
   // 2. Email Update Handler
-  const [emailState, emailAction, isEmailPending] = useActionState(
-    async (prevState: any, formData: FormData) => {
-      setEmailSuccess(false)
-      const res = await updateEmail(formData)
-      if (res?.success) {
+  const handleEmailSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setEmailSuccess(false)
+    setEmailError(null)
+    setIsEmailPending(true)
+
+    const formData = new FormData(e.currentTarget)
+    const email = formData.get('email') as string
+
+    try {
+      const res = await fetch('/app/api/profile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'update-email',
+          email,
+        })
+      })
+
+      const data = (await res.json()) as { success?: boolean; error?: string }
+      if (res.ok && data.success) {
         setEmailSuccess(true)
-        return null
+      } else {
+        setEmailError(data.error || 'Failed to update email address.')
       }
-      return res
-    },
-    null
-  )
+    } catch (err) {
+      setEmailError('Failed to connect to the server.')
+    } finally {
+      setIsEmailPending(false)
+    }
+  }
 
   // 3. Password Update Handler
-  const [passwordState, passwordAction, isPasswordPending] = useActionState(
-    async (prevState: any, formData: FormData) => {
-      setPasswordSuccess(false)
-      const res = await changePassword(formData)
-      if (res?.success) {
+  const handlePasswordSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setPasswordSuccess(false)
+    setPasswordError(null)
+    setIsPasswordPending(true)
+
+    const formData = new FormData(e.currentTarget)
+    const existingPassword = formData.get('existingPassword') as string
+    const newPassword = formData.get('newPassword') as string
+    const confirmPassword = formData.get('confirmPassword') as string
+
+    try {
+      const res = await fetch('/app/api/profile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'change-password',
+          existingPassword,
+          newPassword,
+          confirmPassword,
+        })
+      })
+
+      const data = (await res.json()) as { success?: boolean; error?: string }
+      if (res.ok && data.success) {
         setPasswordSuccess(true)
-        // Reset password fields on success
         const passwordForm = document.getElementById('password-form') as HTMLFormElement
         if (passwordForm) passwordForm.reset()
-        return null
+      } else {
+        setPasswordError(data.error || 'Failed to change password.')
       }
-      return res
-    },
-    null
-  )
+    } catch (err) {
+      setPasswordError('Failed to connect to the server.')
+    } finally {
+      setIsPasswordPending(false)
+    }
+  }
 
   // Handle Client-Side Resizing & Compression (Base64 JPEG conversion)
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -139,7 +211,7 @@ export function ProfileEditForm({
     <div style={{ display: 'flex', flexDirection: 'column', gap: '32px', marginTop: '24px' }}>
       
       {/* SECTION 1: PROFILE INFORMATION */}
-      <form action={profileAction} style={{ backgroundColor: 'rgba(255, 255, 255, 0.01)', border: '1px solid rgba(255, 255, 255, 0.08)', padding: '28px', fontFamily: 'Jost, Arial, sans-serif' }}>
+      <form onSubmit={handleProfileSubmit} style={{ backgroundColor: 'rgba(255, 255, 255, 0.01)', border: '1px solid rgba(255, 255, 255, 0.08)', padding: '28px', fontFamily: 'Jost, Arial, sans-serif' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '16px' }}>
           <h3 style={{ color: '#ffffff', fontSize: '18px', fontWeight: 400, margin: 0 }}>Profile</h3>
           <button 
@@ -164,9 +236,9 @@ export function ProfileEditForm({
             ✓ Profile coordinates updated successfully!
           </div>
         )}
-        {profileState?.error && (
+        {profileError && (
           <div style={{ border: '1px solid rgba(255, 77, 77, 0.3)', backgroundColor: 'rgba(255, 77, 77, 0.05)', color: '#ff4d4d', padding: '12px', marginBottom: '16px', fontSize: '13px' }}>
-            ⚠️ {profileState.error}
+            ⚠️ {profileError}
           </div>
         )}
 
@@ -264,7 +336,7 @@ export function ProfileEditForm({
       </form>
 
       {/* SECTION 2: EMAIL COORDINATES */}
-      <form action={emailAction} style={{ backgroundColor: 'rgba(255, 255, 255, 0.01)', border: '1px solid rgba(255, 255, 255, 0.08)', padding: '28px', fontFamily: 'Jost, Arial, sans-serif' }}>
+      <form onSubmit={handleEmailSubmit} style={{ backgroundColor: 'rgba(255, 255, 255, 0.01)', border: '1px solid rgba(255, 255, 255, 0.08)', padding: '28px', fontFamily: 'Jost, Arial, sans-serif' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '16px' }}>
           <h3 style={{ color: '#ffffff', fontSize: '18px', fontWeight: 400, margin: 0 }}>Email</h3>
           <button 
@@ -289,9 +361,9 @@ export function ProfileEditForm({
             ✓ Verification email sent to new coordinates. Please verify your inbox!
           </div>
         )}
-        {emailState?.error && (
+        {emailError && (
           <div style={{ border: '1px solid rgba(255, 77, 77, 0.3)', backgroundColor: 'rgba(255, 77, 77, 0.05)', color: '#ff4d4d', padding: '12px', marginBottom: '16px', fontSize: '13px' }}>
-            ⚠️ {emailState.error}
+            ⚠️ {emailError}
           </div>
         )}
 
@@ -310,7 +382,7 @@ export function ProfileEditForm({
       </form>
 
       {/* SECTION 3: CHANGE PASSWORD */}
-      <form id="password-form" action={passwordAction} style={{ backgroundColor: 'rgba(255, 255, 255, 0.01)', border: '1px solid rgba(255, 255, 255, 0.08)', padding: '28px', fontFamily: 'Jost, Arial, sans-serif' }}>
+      <form id="password-form" onSubmit={handlePasswordSubmit} style={{ backgroundColor: 'rgba(255, 255, 255, 0.01)', border: '1px solid rgba(255, 255, 255, 0.08)', padding: '28px', fontFamily: 'Jost, Arial, sans-serif' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '16px' }}>
           <h3 style={{ color: '#ffffff', fontSize: '18px', fontWeight: 400, margin: 0 }}>Change Password</h3>
           <button 
@@ -335,9 +407,9 @@ export function ProfileEditForm({
             ✓ Password updated successfully!
           </div>
         )}
-        {passwordState?.error && (
+        {passwordError && (
           <div style={{ border: '1px solid rgba(255, 77, 77, 0.3)', backgroundColor: 'rgba(255, 77, 77, 0.05)', color: '#ff4d4d', padding: '12px', marginBottom: '16px', fontSize: '13px' }}>
-            ⚠️ {passwordState.error}
+            ⚠️ {passwordError}
           </div>
         )}
 

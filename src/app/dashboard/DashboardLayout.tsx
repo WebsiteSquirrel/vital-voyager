@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { signout, resendVerificationEmail } from '../auth/actions'
 import { ProfileEditForm } from './ProfileEditForm'
 
@@ -58,6 +58,71 @@ export function DashboardLayout({
   const [selectedTier, setSelectedTier] = useState<'voyager' | 'elite' | null>(null)
   const [isYearly, setIsYearly] = useState<boolean>(false)
 
+  // Stripe Embedded Checkout state
+  const [stripeLoaded, setStripeLoaded] = useState<boolean>(false)
+  const [clientSecret, setClientSecret] = useState<string | null>(null)
+  const [isStripeLoading, setIsStripeLoading] = useState<boolean>(false)
+  const checkoutRef = useRef<any>(null)
+
+  // Dynamically load Stripe.js from official CDN
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      if ((window as any).Stripe) {
+        setStripeLoaded(true)
+        return
+      }
+      const script = document.createElement('script')
+      script.src = 'https://js.stripe.com/v3/'
+      script.async = true
+      script.onload = () => {
+        setStripeLoaded(true)
+      }
+      document.body.appendChild(script)
+    }
+  }, [])
+
+  // Initialize embedded Stripe payment element
+  useEffect(() => {
+    if (clientSecret && stripeLoaded && typeof window !== 'undefined') {
+      const initCheckout = async () => {
+        try {
+          const stripeKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || 'pk_test_placeholder'
+          const stripe = (window as any).Stripe(stripeKey)
+          
+          if (checkoutRef.current) {
+            checkoutRef.current.destroy()
+            checkoutRef.current = null
+          }
+
+          const checkout = await stripe.initEmbeddedCheckout({
+            clientSecret,
+          })
+          
+          checkout.mount('#stripe-checkout-container')
+          checkoutRef.current = checkout
+        } catch (err) {
+          console.error('Failed to initialize embedded checkout:', err)
+          setBillingError('Failed to initialize secure payment form. Please try again.')
+          setClientSecret(null)
+        }
+      }
+      
+      const timer = setTimeout(initCheckout, 100)
+      return () => clearTimeout(timer)
+    }
+  }, [clientSecret, stripeLoaded])
+
+  const closeModal = () => {
+    if (checkoutRef.current) {
+      checkoutRef.current.destroy()
+      checkoutRef.current = null
+    }
+    setClientSecret(null)
+    setIsModalOpen(false)
+    setIsStripeLoading(false)
+  }
+
+  // Handle standard redirect actions (e.g. portal) or start embedded checkout flow
   const handleBillingAction = async (action: 'voyager' | 'elite' | 'portal', cycle: 'monthly' | 'yearly' = 'monthly') => {
     setBillingLoading(true)
     setBillingError(null)
@@ -81,11 +146,35 @@ export function DashboardLayout({
     }
   }
 
+  const startEmbeddedCheckout = async (tier: 'voyager' | 'elite', cycle: 'monthly' | 'yearly' = 'monthly') => {
+    setIsStripeLoading(true)
+    setBillingError(null)
+    try {
+      const response = await fetch('/app/api/billing/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tier, billingCycle: cycle }),
+      })
+      const data = await response.json() as any
+      if (response.ok && data.clientSecret) {
+        setClientSecret(data.clientSecret)
+      } else {
+        setBillingError(data.error || 'Failed to initialize secure checkout session')
+      }
+    } catch (err: any) {
+      setBillingError('Stripe connection interrupted. Please try again.')
+    } finally {
+      setIsStripeLoading(false)
+    }
+  }
+
   // Automatically trigger billing actions (Stripe Checkout redirect) on registration callback
   useEffect(() => {
     if (autoCheckoutTier && (autoCheckoutTier === 'voyager' || autoCheckoutTier === 'elite')) {
       const timer = setTimeout(() => {
-        handleBillingAction(autoCheckoutTier as 'voyager' | 'elite')
+        setSelectedTier(autoCheckoutTier as 'voyager' | 'elite')
+        setIsYearly(autoCheckoutTier === 'elite')
+        setIsModalOpen(true)
       }, 500)
       return () => clearTimeout(timer)
     }
@@ -794,26 +883,36 @@ export function DashboardLayout({
           zIndex: 1000,
           animation: 'dossierFadeIn 0.3s ease forwards'
         }}>
+          {/* Keyframe style spinner block */}
+          <style>{`
+            @keyframes spin {
+              0% { transform: rotate(0deg); }
+              100% { transform: rotate(360deg); }
+            }
+          `}</style>
+          
           <div style={{
             backgroundColor: '#0a1426',
             border: '1px solid rgba(201, 168, 76, 0.2)',
             boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5)',
             width: '100%',
-            maxWidth: '460px',
+            maxWidth: clientSecret ? '520px' : '460px',
             padding: '32px',
             position: 'relative',
-            fontFamily: 'Jost, Arial, sans-serif'
+            fontFamily: 'Jost, Arial, sans-serif',
+            transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
           }}>
             {/* Close Button */}
             <button 
-              onClick={() => setIsModalOpen(false)}
+              onClick={closeModal}
               style={{
                 position: 'absolute',
                 top: '20px', right: '20px',
                 background: 'none', border: 'none',
                 color: 'rgba(255, 255, 255, 0.4)',
                 fontSize: '20px', cursor: 'pointer',
-                transition: 'color 0.2s ease'
+                transition: 'color 0.2s ease',
+                zIndex: 10
               }}
               onMouseEnter={(e) => e.currentTarget.style.color = '#ffffff'}
               onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(255, 255, 255, 0.4)'}
@@ -821,178 +920,168 @@ export function DashboardLayout({
               ✕
             </button>
 
-            {/* Modal Title */}
-            <h3 style={{
-              color: '#ffffff',
-              fontSize: '22px',
-              fontWeight: 500,
-              margin: '0 0 24px 0',
-              letterSpacing: '0.02em'
-            }}>
-              {selectedTier === 'elite' ? '👑 Elite VIP Membership' : '⛵ Voyager Membership'}
-            </h3>
-
-            {/* Discount Toggle */}
-            <div style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              backgroundColor: 'rgba(255, 255, 255, 0.02)',
-              padding: '16px',
-              border: '1px solid rgba(255, 255, 255, 0.05)',
-              marginBottom: '24px'
-            }}>
+            {isStripeLoading ? (
+              <div style={{ padding: '40px 0', textAlign: 'center' }}>
+                <div style={{ fontSize: '32px', display: 'inline-block', marginBottom: '16px', animation: 'spin 1.2s linear infinite' }}>⏳</div>
+                <h4 style={{ color: '#ffffff', textTransform: 'uppercase', letterSpacing: '0.12em', fontSize: '13px', margin: '0 0 8px 0', fontWeight: 500 }}>
+                  Initializing Secure Payment Terminal
+                </h4>
+                <p style={{ color: 'rgba(255, 255, 255, 0.5)', fontSize: '12px', margin: 0, fontWeight: 300 }}>
+                  Generating encrypted transaction coordinates...
+                </p>
+              </div>
+            ) : clientSecret ? (
               <div>
-                <span style={{ color: '#ffffff', fontSize: '13.5px', display: 'block', fontWeight: 500 }}>
-                  Yearly Billing
-                </span>
-                <span style={{ color: '#c9a84c', fontSize: '11px', display: 'block', letterSpacing: '0.05em', fontWeight: 600 }}>
-                  SAVE 17% ANNUALLY
-                </span>
-              </div>
-              
-              {/* Toggle Switch */}
-              <label style={{
-                position: 'relative',
-                display: 'inline-block',
-                width: '46px',
-                height: '24px',
-                cursor: 'pointer'
-              }}>
-                <input 
-                  type="checkbox"
-                  checked={isYearly}
-                  onChange={(e) => setIsYearly(e.target.checked)}
-                  style={{ opacity: 0, width: 0, height: 0 }} 
-                />
-                <span style={{
-                  position: 'absolute',
-                  top: 0, left: 0, right: 0, bottom: 0,
-                  backgroundColor: isYearly ? '#c9a84c' : 'rgba(255, 255, 255, 0.1)',
-                  borderRadius: '24px',
-                  transition: '0.3s'
-                }}>
-                  <span style={{
-                    position: 'absolute',
-                    height: '18px', width: '18px',
-                    left: isYearly ? '24px' : '3px',
-                    bottom: '3px',
-                    backgroundColor: '#0a1426',
-                    borderRadius: '50%',
-                    transition: '0.3s'
-                  }} />
-                </span>
-              </label>
-            </div>
-
-            {/* Pricing Summary */}
-            <div style={{
-              borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-              paddingBottom: '20px',
-              marginBottom: '20px'
-            }}>
-              <span style={{ color: 'rgba(255, 255, 255, 0.5)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', display: 'block', marginBottom: '8px' }}>
-                Due Today
-              </span>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
-                <span style={{ color: '#ffffff', fontSize: '36px', fontWeight: 500, fontFamily: 'Georgia, serif' }}>
-                  {selectedTier === 'elite' 
-                    ? (isYearly ? '$199' : '$19.99') 
-                    : (isYearly ? '$99' : '$9.99')
-                  }
-                </span>
-                <span style={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '14px' }}>USD</span>
-              </div>
-              <p style={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '13px', margin: '12px 0 0 0', lineHeight: '1.6', fontWeight: 300 }}>
-                {selectedTier === 'elite' ? (
-                  isYearly 
-                    ? 'Then $199.00 USD per year. Cancel anytime.' 
-                    : 'Then $19.99 USD per month. Cancel anytime.'
-                ) : (
-                  isYearly 
-                    ? 'Then $99.00 USD per year. Cancel anytime.' 
-                    : 'Then $9.99 USD per month. Cancel anytime.'
-                )}
-              </p>
-            </div>
-
-            {/* Payment Method Preview */}
-            <div style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              marginBottom: '32px'
-            }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{ fontSize: '18px' }}>💳</span>
-                <span style={{ color: '#ffffff', fontSize: '13px', fontWeight: 300 }}>
-                  Secure Stripe Checkout
-                </span>
-              </div>
-              <span style={{ color: '#c9a84c', fontSize: '11px', fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase' }}>
-                PCI COMPLIANT
-              </span>
-            </div>
-
-            {/* Action Buttons */}
-            <div style={{ display: 'flex', gap: '12px' }}>
-              <button 
-                onClick={() => setIsModalOpen(false)}
-                style={{
-                  flex: 1,
-                  backgroundColor: 'transparent',
+                <h3 style={{
                   color: '#ffffff',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
-                  padding: '12px',
-                  cursor: 'pointer',
-                  fontSize: '11px',
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
+                  fontSize: '20px',
                   fontWeight: 500,
-                  transition: 'all 0.2s ease'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = '#ffffff';
-                  e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.02)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.15)';
-                  e.currentTarget.style.backgroundColor = 'transparent';
-                }}
-              >
-                Cancel
-              </button>
-              
-              <button 
-                onClick={() => {
-                  setIsModalOpen(false);
-                  handleBillingAction(selectedTier, isYearly ? 'yearly' : 'monthly');
-                }}
-                style={{
-                  flex: 1,
-                  backgroundColor: '#c9a84c',
-                  color: '#0f1e35',
-                  border: '1px solid #c9a84c',
-                  padding: '12px',
-                  cursor: 'pointer',
-                  fontSize: '11px',
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
-                  fontWeight: 600,
-                  transition: 'all 0.2s ease'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = 'transparent';
-                  e.currentTarget.style.color = '#c9a84c';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = '#c9a84c';
-                  e.currentTarget.style.color = '#0f1e35';
-                }}
-              >
-                Confirm & Subscribe
-              </button>
-            </div>
+                  margin: '0 0 8px 0',
+                  letterSpacing: '0.02em',
+                  textTransform: 'uppercase'
+                }}>
+                  💳 Secure Checkout
+                </h3>
+                <p style={{ color: 'rgba(255, 255, 255, 0.5)', fontSize: '12px', margin: '0 0 24px 0', fontWeight: 300 }}>
+                  Enter your card credentials below to authorize {selectedTier === 'elite' ? 'Elite VIP' : 'Voyager'} access.
+                </p>
+
+                {/* Stripe Checkout Container */}
+                <div id="stripe-checkout-container" style={{ minHeight: '350px', backgroundColor: 'transparent' }}></div>
+
+                <div style={{ marginTop: '16px', borderTop: '1px solid rgba(255, 255, 255, 0.08)', paddingTop: '16px', textAlign: 'center' }}>
+                  <button 
+                    onClick={closeModal}
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      color: 'rgba(255, 255, 255, 0.4)',
+                      fontSize: '11px',
+                      letterSpacing: '0.12em',
+                      textTransform: 'uppercase',
+                      cursor: 'pointer',
+                      fontWeight: 500,
+                      transition: 'color 0.2s ease'
+                    }}
+                    onMouseEnter={(e) => e.currentTarget.style.color = '#ffffff'}
+                    onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(255, 255, 255, 0.4)'}
+                  >
+                    Cancel Transaction
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div>
+                {/* Modal Title */}
+                <h3 style={{
+                  color: '#ffffff',
+                  fontSize: '22px',
+                  fontWeight: 500,
+                  margin: '0 0 24px 0',
+                  letterSpacing: '0.02em'
+                }}>
+                  {selectedTier === 'elite' ? '👑 Elite VIP Membership' : '⛵ Voyager Membership'}
+                </h3>
+
+                {/* Pricing Summary */}
+                <div style={{
+                  borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+                  paddingBottom: '20px',
+                  marginBottom: '20px'
+                }}>
+                  <span style={{ color: 'rgba(255, 255, 255, 0.5)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', display: 'block', marginBottom: '8px' }}>
+                    Due Today
+                  </span>
+                  <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
+                    <span style={{ color: '#ffffff', fontSize: '36px', fontWeight: 500, fontFamily: 'Georgia, serif' }}>
+                      {selectedTier === 'elite' ? '$99' : '$9.99'}
+                    </span>
+                    <span style={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '14px' }}>USD</span>
+                  </div>
+                  <p style={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '13px', margin: '12px 0 0 0', lineHeight: '1.6', fontWeight: 300 }}>
+                    {selectedTier === 'elite' 
+                      ? 'Then $99.00 USD per year. Cancel anytime.' 
+                      : 'Then $9.99 USD per month. Cancel anytime.'
+                    }
+                  </p>
+                </div>
+
+                {/* Payment Method Preview */}
+                <div style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  marginBottom: '32px'
+                }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <span style={{ fontSize: '18px' }}>💳</span>
+                    <span style={{ color: '#ffffff', fontSize: '13px', fontWeight: 300 }}>
+                      Secure Stripe Checkout
+                    </span>
+                  </div>
+                  <span style={{ color: '#c9a84c', fontSize: '11px', fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+                    PCI COMPLIANT
+                  </span>
+                </div>
+
+                {/* Action Buttons */}
+                <div style={{ display: 'flex', gap: '12px' }}>
+                  <button 
+                    onClick={closeModal}
+                    style={{
+                      flex: 1,
+                      backgroundColor: 'transparent',
+                      color: '#ffffff',
+                      border: '1px solid rgba(255, 255, 255, 0.15)',
+                      padding: '12px',
+                      cursor: 'pointer',
+                      fontSize: '11px',
+                      letterSpacing: '0.12em',
+                      textTransform: 'uppercase',
+                      fontWeight: 500,
+                      transition: 'all 0.2s ease'
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.borderColor = '#ffffff';
+                      e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.02)';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.15)';
+                      e.currentTarget.style.backgroundColor = 'transparent';
+                    }}
+                  >
+                    Cancel
+                  </button>
+                  
+                  <button 
+                    onClick={() => startEmbeddedCheckout(selectedTier, isYearly ? 'yearly' : 'monthly')}
+                    style={{
+                      flex: 1,
+                      backgroundColor: '#c9a84c',
+                      color: '#0f1e35',
+                      border: '1px solid #c9a84c',
+                      padding: '12px',
+                      cursor: 'pointer',
+                      fontSize: '11px',
+                      letterSpacing: '0.12em',
+                      textTransform: 'uppercase',
+                      fontWeight: 600,
+                      transition: 'all 0.2s ease'
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.backgroundColor = 'transparent';
+                      e.currentTarget.style.color = '#c9a84c';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.backgroundColor = '#c9a84c';
+                      e.currentTarget.style.color = '#0f1e35';
+                    }}
+                  >
+                    Confirm & Subscribe
+                  </button>
+                </div>
+              </div>
+            )}
 
           </div>
         </div>
