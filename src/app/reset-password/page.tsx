@@ -13,7 +13,7 @@ export default async function ResetPasswordPage() {
   const { data: { user } } = await supabase.auth.getUser()
 
   if (!user) {
-    redirect('/app/login')
+    redirect('/login')
   }
 
   return <ResetPasswordForm />

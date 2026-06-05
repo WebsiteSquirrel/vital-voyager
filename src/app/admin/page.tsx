@@ -30,7 +30,7 @@ export default async function AdminPage() {
   const { data: { user } } = await supabase.auth.getUser()
 
   if (!user) {
-    redirect('/app/login')
+    redirect('/login')
   }
 
   // 1. Authorize Admin coordinates
@@ -41,7 +41,7 @@ export default async function AdminPage() {
     .single()
 
   if (profileError || !profile?.is_admin) {
-    redirect('/app/dashboard')
+    redirect('/dashboard')
   }
 
   // 2. Fetch all registered traveler profiles using administrative client (RLS bypass)
