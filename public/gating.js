@@ -27,16 +27,18 @@
 
   const hasCachedSession = !!(cachedUser && cachedUser.authenticated);
 
-  // Inject initial CSS hiding rules before page paint to prevent layout jerk
+  // Inject pre-paint CSS to prevent layout jerk/shift.
+  // We show the CORRECT element at opacity:0 (keeping layout stable),
+  // and hide the wrong one with display:none. The smooth fade fires after JS resolves.
   const flickerStyle = document.createElement('style');
   flickerStyle.id = 'vv-flicker-guard';
   flickerStyle.innerHTML = `
     ${hasCachedSession ? `
       [data-auth="guest"] { display: none !important; }
-      [data-auth="authenticated"] { display: inline-block !important; }
+      [data-auth="authenticated"], [data-auth="logout"] { display: inline-block !important; opacity: 0; }
     ` : `
-      [data-auth="authenticated"] { display: none !important; }
-      [data-auth="guest"] { display: inline-block !important; }
+      [data-auth="authenticated"], [data-auth="logout"] { display: none !important; }
+      [data-auth="guest"] { display: inline-block !important; opacity: 0; }
     `}
   `;
   document.documentElement.appendChild(flickerStyle);
@@ -179,16 +181,20 @@
       /* Hide all data-auth elements by default to prevent layout jerks/shifts */
       [data-auth] {
         display: none !important;
-        opacity: 0;
       }
-      /* Class to elegantly render resolved buttons with a smooth fade-in */
+      /* Step 2: In-layout but invisible — no layout shift, no jerk */
       .auth-resolved {
         display: inline-block !important;
-        animation: authResolveFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+        opacity: 0;
       }
-      @keyframes authResolveFade {
-        from { opacity: 0; transform: translateY(-3px); }
-        to { opacity: 1; transform: translateY(0); }
+      /* Step 3: Added on next paint frame — triggers smooth CSS transition */
+      .auth-visible {
+        opacity: 1 !important;
+        transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      }
+      /* Block-level containers (dropdown wrappers etc.) */
+      .auth-resolved.w-dropdown {
+        display: block !important;
       }
 
       /* Default blurs/hides on gated content to prevent unauthenticated data leaks and visual pops */
@@ -378,21 +384,50 @@
       const guard = document.getElementById('vv-flicker-guard');
       if (guard) guard.remove();
 
+      // Smooth show: element enters layout at opacity:0, then fades in on next paint
+      function showElement(el) {
+        el.classList.remove('auth-visible');
+        el.classList.add('auth-resolved');
+        // Double rAF: first frame = visible in layout at opacity:0
+        // second frame = CSS transition kicks in to opacity:1
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            el.classList.add('auth-visible');
+          });
+        });
+      }
+
+      // Smooth hide: fade to opacity:0, then pull from layout after transition ends
+      function hideElement(el) {
+        if (!el.classList.contains('auth-resolved')) return; // already hidden
+        el.classList.remove('auth-visible');
+        const onEnd = () => {
+          el.classList.remove('auth-resolved');
+          el.removeEventListener('transitionend', onEnd);
+        };
+        el.addEventListener('transitionend', onEnd);
+        setTimeout(() => {
+          el.classList.remove('auth-resolved');
+          el.removeEventListener('transitionend', onEnd);
+        }, 400);
+      }
+
       // A. Handle Authentication Button Visibility (data-auth attributes)
       const authElements = document.querySelectorAll('[data-auth]');
       authElements.forEach(el => {
         const action = el.getAttribute('data-auth');
         if (action === 'guest') {
-          // Shown only to logged-out users
           if (!userState.authenticated) {
-            el.classList.add('auth-resolved');
+            showElement(el);
+          } else {
+            hideElement(el);
           }
         } else if (action === 'authenticated' || action === 'logout') {
-          // Shown only to logged-in users
           if (userState.authenticated) {
-            el.classList.add('auth-resolved');
+            showElement(el);
+          } else {
+            hideElement(el);
           }
-          // If action is logout, bind redirect and cache clearance
           if (action === 'logout') {
             if (el.tagName.toLowerCase() === 'a') {
               el.setAttribute('href', '/app/api/auth/signout');

@@ -1177,12 +1177,30 @@ select.form_input option {
 /* -----------------------------------------
    Dynamic Gating and Authentication CSS
    ----------------------------------------- */
+
+/* Step 1: Hidden from layout by default */
 [data-auth] {
   display: none !important;
 }
+
+/*
+  Step 2: When JS resolves the element, add it to layout but invisible.
+  IMPORTANT: display cannot be transitioned — so we first show it at opacity:0,
+  then let auth-visible trigger the opacity animation on the next paint frame.
+*/
 .auth-resolved {
   display: inline-block !important;
+  opacity: 0;
 }
 
+/* Step 3: JS adds this class on the next animation frame, triggering the smooth fade */
+.auth-visible {
+  opacity: 1 !important;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
 
-
+/* Ensure block-level containers (like dropdown wrappers) display correctly */
+.auth-resolved[style*="display"],
+.auth-resolved.w-dropdown {
+  display: block !important;
+}

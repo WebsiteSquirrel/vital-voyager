@@ -176,20 +176,50 @@ export function ProfileBinder() {
 
       // Resolve Auth Gating (data-auth="guest" vs data-auth="authenticated" vs data-auth="logout")
       const isAuthenticated = !!state.authenticated
+
+      // Smooth show: add to layout at opacity:0, then fade to opacity:1 on next paint
+      function showElement(el: any) {
+        el.classList.remove('auth-visible')
+        el.classList.add('auth-resolved')
+        // Double rAF: first frame makes the element visible in layout (opacity:0),
+        // second frame triggers the CSS transition to opacity:1
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            el.classList.add('auth-visible')
+          })
+        })
+      }
+
+      // Smooth hide: fade out, then remove from layout after transition
+      function hideElement(el: any) {
+        el.classList.remove('auth-visible')
+        // Wait for the opacity transition to finish before removing from layout
+        const onEnd = () => {
+          el.classList.remove('auth-resolved')
+          el.removeEventListener('transitionend', onEnd)
+        }
+        el.addEventListener('transitionend', onEnd)
+        // Safety fallback in case transitionend doesn't fire (e.g. no prior transition)
+        setTimeout(() => {
+          el.classList.remove('auth-resolved')
+          el.removeEventListener('transitionend', onEnd)
+        }, 400)
+      }
+
       const authElements = document.querySelectorAll('[data-auth]')
       authElements.forEach((el: any) => {
         const action = el.getAttribute('data-auth')
         if (action === 'guest') {
           if (!isAuthenticated) {
-            el.classList.add('auth-resolved')
+            showElement(el)
           } else {
-            el.classList.remove('auth-resolved')
+            hideElement(el)
           }
         } else if (action === 'authenticated' || action === 'logout') {
           if (isAuthenticated) {
-            el.classList.add('auth-resolved')
+            showElement(el)
           } else {
-            el.classList.remove('auth-resolved')
+            hideElement(el)
           }
           if (action === 'logout') {
             if (el.tagName.toLowerCase() === 'a') {
