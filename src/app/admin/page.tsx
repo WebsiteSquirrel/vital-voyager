@@ -55,17 +55,49 @@ export default async function AdminPage() {
     console.error('[Admin Panel] Failed to load traveler profiles:', fetchError.message)
   }
 
-  const initialProfiles = (profiles || []).map(p => ({
-    id: p.id,
-    email: p.email || '',
-    full_name: p.full_name || '',
-    phone: p.phone || '',
-    emergency_contact_name: p.emergency_contact_name || '',
-    emergency_contact_phone: p.emergency_contact_phone || '',
-    subscription_tier: p.subscription_tier || 'explorer',
-    updated_at: p.updated_at || '',
-    is_admin: !!p.is_admin
-  }))
+  // 3. Fetch previews logs for the current calendar month to calculate active preview counts
+  const startOfMonth = new Date()
+  startOfMonth.setDate(1)
+  startOfMonth.setHours(0, 0, 0, 0)
+  const startOfMonthISO = startOfMonth.toISOString()
+
+  let allPreviews: any[] = []
+  try {
+    const { data: previewsData, error: previewsError } = await adminClient
+      .from('destination_previews')
+      .select('user_id, destination_slug')
+      .gte('viewed_at', startOfMonthISO)
+    
+    if (!previewsError && previewsData) {
+      allPreviews = previewsData
+    }
+  } catch (err) {
+    console.error('[Admin Panel] Failed to query preview logs:', err)
+  }
+
+  const previewCountsMap: { [userId: string]: Set<string> } = {}
+  allPreviews.forEach((p: any) => {
+    if (!previewCountsMap[p.user_id]) {
+      previewCountsMap[p.user_id] = new Set()
+    }
+    previewCountsMap[p.user_id].add(p.destination_slug)
+  })
+
+  const initialProfiles = (profiles || []).map(p => {
+    const previewCount = previewCountsMap[p.id]?.size || 0
+    return {
+      id: p.id,
+      email: p.email || '',
+      full_name: p.full_name || '',
+      phone: p.phone || '',
+      emergency_contact_name: p.emergency_contact_name || '',
+      emergency_contact_phone: p.emergency_contact_phone || '',
+      subscription_tier: p.subscription_tier || 'explorer',
+      updated_at: p.updated_at || '',
+      is_admin: !!p.is_admin,
+      preview_count: previewCount
+    }
+  })
 
   return (
     <div className={`${DEVLINK_SCOPE_CLASS} dashboard-wrapper`}>

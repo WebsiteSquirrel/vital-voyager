@@ -13,6 +13,7 @@ interface Profile {
   subscription_tier: string
   updated_at: string
   is_admin: boolean
+  preview_count: number
 }
 
 export function AdminDashboard({ initialProfiles }: { initialProfiles: Profile[] }) {
@@ -203,71 +204,79 @@ export function AdminDashboard({ initialProfiles }: { initialProfiles: Profile[]
                 </td>
               </tr>
             ) : (
-              filteredProfiles.map((p, idx) => (
-                <tr key={p.id} style={{ 
-                  borderBottom: idx === filteredProfiles.length - 1 ? 'none' : '1px solid rgba(255, 255, 255, 0.05)',
-                  backgroundColor: p.is_admin ? 'rgba(201, 168, 76, 0.02)' : 'transparent',
-                  transition: 'background-color 0.2s ease'
-                }}
-                >
-                  <td style={{ padding: '16px' }}>
-                    <span style={{ fontSize: '13px', fontWeight: 500, color: '#ffffff', display: 'block' }}>
-                      {p.full_name || 'Anonymous Traveler'} {p.is_admin && <span style={{ fontSize: '9px', color: '#c9a84c', border: '1px solid #c9a84c', padding: '1px 4px', marginLeft: '6px', textTransform: 'uppercase', letterSpacing: '0.08em', borderRadius: '2px' }}>Admin</span>}
-                    </span>
-                    <span style={{ fontSize: '11.5px', color: 'rgba(255, 255, 255, 0.4)', display: 'block', marginTop: '2px' }}>
-                      ID: {p.id.slice(0, 8)}...
-                    </span>
-                  </td>
-                  <td style={{ padding: '16px' }}>
-                    <span style={{ fontSize: '13px', color: 'rgba(255, 255, 255, 0.8)', display: 'block' }}>{p.email}</span>
-                    <span style={{ fontSize: '12px', color: 'rgba(255, 255, 255, 0.5)', display: 'block', marginTop: '2px' }}>{p.phone || 'No phone registered'}</span>
-                  </td>
-                  <td style={{ padding: '16px' }}>
-                    <span style={{ fontSize: '13px', color: 'rgba(255, 255, 255, 0.8)', display: 'block' }}>
-                      {p.emergency_contact_name || '—'}
-                    </span>
-                    <span style={{ fontSize: '12px', color: 'rgba(255, 255, 255, 0.5)', display: 'block', marginTop: '2px' }}>
-                      {p.emergency_contact_phone || ''}
-                    </span>
-                  </td>
-                  <td style={{ padding: '16px' }}>
-                    <span style={{ 
-                      fontSize: '11px', 
-                      color: p.subscription_tier === 'elite' ? '#c9a84c' : p.subscription_tier === 'voyager' ? '#ffffff' : 'rgba(255, 255, 255, 0.6)', 
-                      border: `1px solid ${p.subscription_tier === 'elite' ? '#c9a84c' : p.subscription_tier === 'voyager' ? 'rgba(255, 255, 255, 0.4)' : 'rgba(255, 255, 255, 0.15)'}`, 
-                      padding: '4px 10px',
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.08em',
-                      fontWeight: p.subscription_tier === 'elite' ? 600 : 500,
-                      display: 'inline-block'
-                    }}>
-                      {p.subscription_tier === 'elite' ? '👑 ELITE VIP' : p.subscription_tier === 'voyager' ? '⛵ VOYAGER' : '🛡️ EXPLORER'}
-                    </span>
-                  </td>
-                  <td style={{ padding: '16px' }}>
-                    <button
-                      type="button"
-                      onClick={() => handleResetPreviews(p.id, p.full_name || p.email)}
-                      disabled={isPending || p.subscription_tier !== 'explorer'}
-                      style={{
-                        backgroundColor: 'transparent',
-                        color: p.subscription_tier === 'explorer' ? '#c9a84c' : 'rgba(255, 255, 255, 0.25)',
-                        border: `1px solid ${p.subscription_tier === 'explorer' ? 'rgba(201, 168, 76, 0.4)' : 'rgba(255, 255, 255, 0.1)'}`,
-                        padding: '6px 14px',
-                        fontSize: '11px',
-                        fontWeight: 500,
+              filteredProfiles.map((p, idx) => {
+                const canReset = p.subscription_tier === 'explorer' && (p.preview_count || 0) > 0
+                return (
+                  <tr key={p.id} style={{ 
+                    borderBottom: idx === filteredProfiles.length - 1 ? 'none' : '1px solid rgba(255, 255, 255, 0.05)',
+                    backgroundColor: p.is_admin ? 'rgba(201, 168, 76, 0.02)' : 'transparent',
+                    transition: 'background-color 0.2s ease'
+                  }}
+                  >
+                    <td style={{ padding: '16px' }}>
+                      <span style={{ fontSize: '13px', fontWeight: 500, color: '#ffffff', display: 'block' }}>
+                        {p.full_name || 'Anonymous Traveler'} {p.is_admin && <span style={{ fontSize: '9px', color: '#c9a84c', border: '1px solid #c9a84c', padding: '1px 4px', marginLeft: '6px', textTransform: 'uppercase', letterSpacing: '0.08em', borderRadius: '2px' }}>Admin</span>}
+                      </span>
+                      <span style={{ fontSize: '11.5px', color: 'rgba(255, 255, 255, 0.4)', display: 'block', marginTop: '2px' }}>
+                        ID: {p.id.slice(0, 8)}...
+                      </span>
+                    </td>
+                    <td style={{ padding: '16px' }}>
+                      <span style={{ fontSize: '13px', color: 'rgba(255, 255, 255, 0.8)', display: 'block' }}>{p.email}</span>
+                      <span style={{ fontSize: '12px', color: 'rgba(255, 255, 255, 0.5)', display: 'block', marginTop: '2px' }}>{p.phone || 'No phone registered'}</span>
+                    </td>
+                    <td style={{ padding: '16px' }}>
+                      <span style={{ fontSize: '13px', color: 'rgba(255, 255, 255, 0.8)', display: 'block' }}>
+                        {p.emergency_contact_name || '—'}
+                      </span>
+                      <span style={{ fontSize: '12px', color: 'rgba(255, 255, 255, 0.5)', display: 'block', marginTop: '2px' }}>
+                        {p.emergency_contact_phone || ''}
+                      </span>
+                    </td>
+                    <td style={{ padding: '16px' }}>
+                      <span style={{ 
+                        fontSize: '11px', 
+                        color: p.subscription_tier === 'elite' ? '#c9a84c' : p.subscription_tier === 'voyager' ? '#ffffff' : 'rgba(255, 255, 255, 0.6)', 
+                        border: `1px solid ${p.subscription_tier === 'elite' ? '#c9a84c' : p.subscription_tier === 'voyager' ? 'rgba(255, 255, 255, 0.4)' : 'rgba(255, 255, 255, 0.15)'}`, 
+                        padding: '4px 10px',
                         textTransform: 'uppercase',
                         letterSpacing: '0.08em',
-                        cursor: p.subscription_tier === 'explorer' ? 'pointer' : 'default',
-                        transition: 'all 0.3s ease',
-                        fontFamily: 'Jost, Arial, sans-serif'
-                      }}
-                    >
-                      Reset Previews
-                    </button>
-                  </td>
-                </tr>
-              ))
+                        fontWeight: p.subscription_tier === 'elite' ? 600 : 500,
+                        display: 'inline-block'
+                      }}>
+                        {p.subscription_tier === 'elite' ? '👑 ELITE VIP' : p.subscription_tier === 'voyager' ? '⛵ VOYAGER' : '🛡️ EXPLORER'}
+                      </span>
+                    </td>
+                    <td style={{ padding: '16px' }}>
+                      {p.subscription_tier === 'explorer' && (
+                        <span style={{ fontSize: '12px', color: 'rgba(255, 255, 255, 0.4)', display: 'block', marginBottom: '6px' }}>
+                          {p.preview_count || 0} / 3 Previews Used
+                        </span>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => handleResetPreviews(p.id, p.full_name || p.email)}
+                        disabled={isPending || !canReset}
+                        style={{
+                          backgroundColor: 'transparent',
+                          color: canReset ? '#c9a84c' : 'rgba(255, 255, 255, 0.25)',
+                          border: `1px solid ${canReset ? 'rgba(201, 168, 76, 0.4)' : 'rgba(255, 255, 255, 0.1)'}`,
+                          padding: '6px 14px',
+                          fontSize: '11px',
+                          fontWeight: 500,
+                          textTransform: 'uppercase',
+                          letterSpacing: '0.08em',
+                          cursor: canReset ? 'pointer' : 'default',
+                          transition: 'all 0.3s ease',
+                          fontFamily: 'Jost, Arial, sans-serif'
+                        }}
+                      >
+                        Reset Previews
+                      </button>
+                    </td>
+                  </tr>
+                )
+              })
             )}
           </tbody>
         </table>

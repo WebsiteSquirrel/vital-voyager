@@ -66,6 +66,7 @@ export async function resetUserPreviews(targetUserId: string) {
     }
     
     revalidatePath('/dashboard')
+    revalidatePath('/admin')
     return { success: true }
   } catch (err: any) {
     return { success: false, error: err.message || 'Server Action Failure' }
