@@ -156,7 +156,7 @@ export function Navbar({}: NavbarProps) {
                   data-auth={"guest"}
                   id={"start-button"}
                   options={{
-                    href: "/app",
+                    href: "/app/signup",
                   }}
                 >
                   {"Start free"}
@@ -206,6 +206,7 @@ export function Navbar({}: NavbarProps) {
                   <Block className={"topbar1_dropdown-divider"} tag={"div"} />
                   <DropdownLink
                     className={"topbar1_dropdown-link"}
+                    data-auth={"logout"}
                     options={{
                       href: "#",
                     }}
