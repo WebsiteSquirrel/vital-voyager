@@ -121,20 +121,35 @@ export function ProfileBinder() {
 
       elements.forEach((el: any) => {
         if (isImage) {
+          // Crossfade helper: hides placeholder instantly, preloads real image in
+          // memory, then swaps src and fades in once ready — zero placeholder flash.
+          const applyAvatar = (imgEl: any) => {
+            if (imgEl.getAttribute('data-avatar-loaded') === value) return // already set
+            imgEl.setAttribute('data-avatar-loaded', value)
+            imgEl.style.opacity = '0'
+            imgEl.style.transition = 'opacity 0.3s ease'
+            const preload = new window.Image()
+            preload.onload = () => {
+              imgEl.src = value
+              requestAnimationFrame(() => { imgEl.style.opacity = '1' })
+            }
+            preload.onerror = () => {
+              imgEl.src = value
+              imgEl.style.opacity = '1'
+            }
+            preload.src = value
+          }
+
           if (el.tagName.toLowerCase() === 'img') {
-            el.setAttribute('src', value)
+            applyAvatar(el)
           } else {
-            // Check if there is an image inside
             const innerImg = el.querySelector('img')
             if (innerImg) {
-              innerImg.setAttribute('src', value)
+              applyAvatar(innerImg)
             } else {
-              // Set background image
               el.style.backgroundImage = `url(${value})`
               el.style.backgroundSize = 'cover'
               el.style.backgroundPosition = 'center'
-              
-              // Hide placeholder content elements (like SVGs or fallback icons)
               Array.from(el.children).forEach((child: any) => {
                 child.style.display = 'none'
               })

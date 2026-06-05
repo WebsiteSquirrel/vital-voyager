@@ -600,18 +600,36 @@
 
         elements.forEach(el => {
           if (isImage) {
+            // Crossfade helper: instantly hides the placeholder, preloads the real
+            // image in memory, then swaps src and fades in once ready — no flash.
+            const applyAvatar = (imgEl) => {
+              if (imgEl.getAttribute('data-avatar-loaded') === value) return; // already set
+              imgEl.setAttribute('data-avatar-loaded', value);
+              imgEl.style.opacity = '0';
+              imgEl.style.transition = 'opacity 0.3s ease';
+              const preload = new Image();
+              preload.onload = () => {
+                imgEl.src = value;
+                requestAnimationFrame(() => { imgEl.style.opacity = '1'; });
+              };
+              preload.onerror = () => {
+                // Fallback: just set src if preload fails
+                imgEl.src = value;
+                imgEl.style.opacity = '1';
+              };
+              preload.src = value;
+            };
+
             if (el.tagName.toLowerCase() === 'img') {
-              el.setAttribute('src', value);
+              applyAvatar(el);
             } else {
               const innerImg = el.querySelector('img');
               if (innerImg) {
-                innerImg.setAttribute('src', value);
+                applyAvatar(innerImg);
               } else {
                 el.style.backgroundImage = `url(${value})`;
                 el.style.backgroundSize = 'cover';
                 el.style.backgroundPosition = 'center';
-                
-                // Hide placeholders
                 Array.from(el.children).forEach(child => {
                   child.style.display = 'none';
                 });
@@ -622,6 +640,7 @@
           }
         });
       };
+
 
       bindField(
         '[data-user-name], [data-user-field="name"], [data-user-field="fullName"]',
