@@ -52,7 +52,7 @@ export function Footer({}: FooterProps) {
                         height={"auto"}
                         loading={"lazy"}
                         src={
-                          "https://cdn.prod.website-files.com/69c58f1c9feb0fd10e618599/69ef7e03b588612fc191694e_Full%20Logo_Gold.png"
+                          "https://cdn.prod.website-files.com/69c58f1c9feb0fd10e618599/6a21b6d5ef2bbc3cd59ad60c_Full%20Logo_Gold.png"
                         }
                         width={"auto"}
                       />
