@@ -168,6 +168,47 @@ When travelers on the **Explorer (Free)** tier have used all 3 of their monthly 
      * `lock` (default): Blurs card contents and displays a small gold lock overlay with an "Upgrade" CTA.
      * `hide`: Instantly hides the card from the grid entirely.
 
+
+---
+
+## 👤 5. Dynamic Profile Attributes (User Name, Info, Avatar, etc.)
+
+You can display the logged-in traveler's name, email, subscription tier, phone number, or avatar image dynamically anywhere on your Webflow marketing pages or custom portal.
+
+### Supported Attributes & Fields:
+
+Add these attributes to any element in Webflow, and the gating script will automatically populate the data:
+
+| Field | Supported Attributes | Target Behavior |
+| :--- | :--- | :--- |
+| **User Name** | `data-user-name`, `data-user-field="name"`, `data-user-field="fullName"` | Sets the text content of the element to the user's full name. |
+| **Email Address** | `data-user-email`, `data-user-field="email"` | Sets the text content of the element to the user's email address. |
+| **Subscription Tier** | `data-user-tier`, `data-user-field="tier"` | Sets the text content to their active tier (e.g. `EXPLORER`, `VOYAGER`, `ELITE`). |
+| **Phone Number** | `data-user-phone`, `data-user-field="phone"` | Sets the text content to their phone coordinates. |
+| **Profile Image (Avatar)** | `data-user-avatar`, `data-user-field="avatar"`, `data-user-field="image"` | If placed on an `<img>`, updates its `src`. Otherwise, sets the element's CSS `background-image` to the user's avatar URL and hides placeholder icons inside. |
+
+---
+
+### Custom Webflow Attribute Examples:
+
+#### 1. Displaying the Profile Image in the Navbar:
+Create a circular `div` link in Webflow to represent the profile icon, and add the attribute:
+* **Name:** `data-user-avatar`
+* **Value:** `true`
+
+```html
+<!-- The SDK automatically loads the avatar image and hides default placeholder SVGs/text -->
+<div data-user-avatar class="navbar-profile-circle">
+  <svg class="placeholder-icon">...</svg>
+</div>
+```
+
+#### 2. Welcome Message (Personalized text):
+Add the attribute `data-user-name` to a text span:
+```html
+<h2>Welcome back, <span data-user-name>Traveler</span>!</h2>
+```
+
 ---
 
 ## 🔧 Developer Customization Options

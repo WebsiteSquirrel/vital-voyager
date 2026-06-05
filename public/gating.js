@@ -294,6 +294,8 @@
             fullName: data.fullName,
             email: data.email,
             tier: data.tier || 'explorer',
+            avatarUrl: data.avatarUrl || '',
+            phone: data.phone || '',
             unlockedDestinations: data.unlockedDestinations || []
           };
         }
@@ -496,6 +498,61 @@
           }
         });
       }
+
+      // D. Handle Dynamic Profile Attributes Binding
+      const bindField = (selector, getValue, isImage = false) => {
+        const elements = document.querySelectorAll(selector);
+        if (elements.length === 0) return;
+
+        const value = getValue(userState);
+        if (!value) return;
+
+        elements.forEach(el => {
+          if (isImage) {
+            if (el.tagName.toLowerCase() === 'img') {
+              el.setAttribute('src', value);
+            } else {
+              const innerImg = el.querySelector('img');
+              if (innerImg) {
+                innerImg.setAttribute('src', value);
+              } else {
+                el.style.backgroundImage = `url(${value})`;
+                el.style.backgroundSize = 'cover';
+                el.style.backgroundPosition = 'center';
+                
+                // Hide placeholders
+                Array.from(el.children).forEach(child => {
+                  child.style.display = 'none';
+                });
+              }
+            }
+          } else {
+            el.textContent = value;
+          }
+        });
+      };
+
+      bindField(
+        '[data-user-name], [data-user-field="name"], [data-user-field="fullName"]',
+        state => state.fullName
+      );
+      bindField(
+        '[data-user-email], [data-user-field="email"]',
+        state => state.email
+      );
+      bindField(
+        '[data-user-tier], [data-user-field="tier"]',
+        state => state.tier.toUpperCase()
+      );
+      bindField(
+        '[data-user-phone], [data-user-field="phone"]',
+        state => state.phone
+      );
+      bindField(
+        '[data-user-avatar], [data-user-field="avatar"], [data-user-field="image"], [data-user-field="avatarUrl"]',
+        state => state.avatarUrl,
+        true
+      );
 
       // Reconnect observer to monitor for any subsequent DOM modifications
       if (observer) {

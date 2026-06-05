@@ -252,9 +252,6 @@ export function DashboardLayout({
         {/* Active Content: PROFILE */}
         {activeTab === 'profile' && (
           <div>
-            <div className="dashboard-icon-wrap">
-              <span style={{ color: '#c9a84c', fontSize: '24px' }}>👤</span>
-            </div>
             <span className="dashboard-tagline">Secure Profile Dossier</span>
             <h2 className="dashboard-title">Traveler Coordinates</h2>
             
@@ -338,9 +335,6 @@ export function DashboardLayout({
               </div>
             )}
 
-            <div className="dashboard-icon-wrap">
-              <span style={{ color: '#c9a84c', fontSize: '24px' }}>💳</span>
-            </div>
             <span className="dashboard-tagline">Voyage Account Subscriptions</span>
             <h2 className="dashboard-title">Membership Tiers & Plans</h2>
 
@@ -576,12 +570,8 @@ export function DashboardLayout({
           </div>
         )}
 
-        {/* Active Content: PREVIEWS */}
         {activeTab === 'previews' && (
           <div>
-            <div className="dashboard-icon-wrap">
-              <span style={{ color: '#c9a84c', fontSize: '24px' }}>🌍</span>
-            </div>
             <span className="dashboard-tagline">Explorer Previews Ledger</span>
             <h2 className="dashboard-title">Destination Previews</h2>
             

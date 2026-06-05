@@ -3,6 +3,7 @@ import "./globals.css";
 import { DevLinkProvider } from "@/webflow/DevLinkProvider";
 import { DevLinkFontTags } from "@/webflow/webflow_modules/DevLinkFontTags";
 import { GlobalStyles } from "@/webflow/GlobalStyles";
+import { ProfileBinder } from "@/app/components/ProfileBinder";
 
 export const metadata: Metadata = {
   title: {
@@ -25,6 +26,7 @@ export default function RootLayout({
       <body className="antialiased">
         <DevLinkProvider>
           <GlobalStyles />
+          <ProfileBinder />
           {/* Add here any Navbar or Header you want to be present on all pages */}
           {children}
           {/* Add here any Footer you want to be present on all pages */}

@@ -39,6 +39,8 @@ export async function GET(request: NextRequest) {
     // 3. Resolve user details and tier
     const fullName = profile?.full_name || user.user_metadata?.full_name || 'Valued Traveler'
     const email = profile?.email || user.email || ''
+    const avatarUrl = profile?.avatar_url || ''
+    const phone = profile?.phone || ''
     let tier = (profile?.subscription_tier || user.user_metadata?.subscription_tier || 'explorer').toLowerCase()
 
     // Real-time Stripe subscription sync validation (to catch cancellations/downgrades instantly)
@@ -74,6 +76,8 @@ export async function GET(request: NextRequest) {
       fullName,
       email,
       tier,
+      avatarUrl,
+      phone,
       unlockedDestinations
     })
   } catch (error: any) {
