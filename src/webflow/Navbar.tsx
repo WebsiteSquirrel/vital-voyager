@@ -165,7 +165,7 @@ export function Navbar({}: NavbarProps) {
               <DropdownWrapper
                 className={"topbar1_menu-dropdown"}
                 data-w-id={"8c2c9b35-0902-eff6-a902-fa90cb9861f0"}
-                delay={"200"}
+                delay={200}
                 hover={false}
                 tag={"div"}
               >
