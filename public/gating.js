@@ -660,10 +660,15 @@
       }, 50); // batch and debounce modifications
     });
 
-    // Run initial gating rules immediately using cached state
-    applyGatingRules();
+    // Only apply rules immediately if we have a known cached state.
+    // If there's no cache (first visit, cleared storage, incognito), keep the flicker
+    // guard visible and let the API response be the first and only call — preventing
+    // the "guest button flash" when an authenticated user has an empty cache.
+    if (cachedUser && cachedUser.authenticated) {
+      applyGatingRules();
+    }
 
-    // Fetch fresh user session state from Next.js relative endpoint in the background
+    // Fetch fresh user session state from Next.js in the background
     (async () => {
       try {
         const response = await fetch('/app/api/auth/session');
@@ -681,7 +686,7 @@
             };
 
             const stateChanged = JSON.stringify(userState) !== JSON.stringify(freshState);
-            if (stateChanged) {
+            if (stateChanged || !cachedUser) {
               userState = freshState;
               try {
                 localStorage.setItem('vv_profile_cache', JSON.stringify(freshState));
@@ -689,8 +694,9 @@
               applyGatingRules();
             }
           } else {
+            // User is not authenticated — only re-render if state actually changed
             const stateChanged = userState.authenticated !== false;
-            if (stateChanged) {
+            if (stateChanged || !cachedUser) {
               userState = {
                 authenticated: false,
                 fullName: '',
@@ -707,8 +713,9 @@
             }
           }
         } else {
+          // API error — treat as not authenticated
           const stateChanged = userState.authenticated !== false;
-          if (stateChanged) {
+          if (stateChanged || !cachedUser) {
             userState = {
               authenticated: false,
               fullName: '',
@@ -726,6 +733,10 @@
         }
       } catch (err) {
         console.warn('[Vital Voyager SDK] Failed to connect with auth API.', err);
+        // On network error, fall back to cached state or guest
+        if (!cachedUser) {
+          applyGatingRules();
+        }
       }
     })();
   };
