@@ -263,3 +263,68 @@ export async function changePassword(formData: FormData) {
   return { success: true }
 }
 
+/**
+ * Initiates a password reset email request via Supabase Auth
+ */
+export async function forgotPassword(formData: FormData) {
+  const email = formData.get('email') as string
+
+  if (!email) {
+    return { error: 'Email address is required.' }
+  }
+
+  const supabase = await createClient()
+  
+  // Resolve base host based on incoming headers to support local/webflow redirects
+  const headersList = await headers()
+  const host = headersList.get('host') || 'localhost:3000'
+  const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
+  const baseHost = isLocal ? `http://${host}` : 'https://vital-voyager-github.webflow.io'
+  
+  const redirectTo = `${baseHost}/app/auth/callback?next=/app/reset-password`
+
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo,
+  })
+
+  if (error) {
+    console.error('Forgot password error:', error.message)
+    return { error: error.message }
+  }
+
+  return { success: true }
+}
+
+/**
+ * Updates the password for the current authenticated user session
+ */
+export async function resetPassword(formData: FormData) {
+  const password = formData.get('password') as string
+  const confirmPassword = formData.get('confirmPassword') as string
+
+  if (!password || !confirmPassword) {
+    return { error: 'Both password fields are required.' }
+  }
+
+  if (password !== confirmPassword) {
+    return { error: 'Passwords do not match.' }
+  }
+
+  const supabase = await createClient()
+
+  // Ensure user is authenticated before changing password
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) {
+    return { error: 'Unauthorized: Authentication session required.' }
+  }
+
+  const { error } = await supabase.auth.updateUser({ password })
+
+  if (error) {
+    console.error('Password reset update error:', error.message)
+    return { error: error.message }
+  }
+
+  return { success: true }
+}
+

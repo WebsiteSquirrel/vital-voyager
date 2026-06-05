@@ -36,6 +36,38 @@ export function ProfileEditForm({
   const [passwordError, setPasswordError] = useState<string | null>(null)
   const [isPasswordPending, setIsPasswordPending] = useState(false)
 
+  const [resetSuccess, setResetSuccess] = useState(false)
+  const [resetError, setResetError] = useState<string | null>(null)
+  const [isResetPending, setIsResetPending] = useState(false)
+
+  // Send Reset Password Email Handler
+  const handleSendResetEmail = async () => {
+    setResetSuccess(false)
+    setResetError(null)
+    setIsResetPending(true)
+
+    try {
+      const res = await fetch('/app/api/profile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'send-reset-email',
+        })
+      })
+
+      const data = await res.json() as { success?: boolean; error?: string }
+      if (res.ok && data.success) {
+        setResetSuccess(true)
+      } else {
+        setResetError(data.error || 'Failed to send recovery email.')
+      }
+    } catch (err: any) {
+      setResetError(err.message || 'Connection failed.')
+    } finally {
+      setIsResetPending(false)
+    }
+  }
+
   // 1. Profile Update Handler
   const handleProfileSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -232,6 +264,13 @@ export function ProfileEditForm({
     }
   }, [passwordSuccess])
 
+  useEffect(() => {
+    if (resetSuccess) {
+      const t = setTimeout(() => setResetSuccess(false), 5000)
+      return () => clearTimeout(t)
+    }
+  }, [resetSuccess])
+
   // Get Initials from Full Name
   const getInitials = () => {
     if (!initialFullName) return 'KK'
@@ -426,20 +465,37 @@ export function ProfileEditForm({
         <form id="password-form" onSubmit={handlePasswordSubmit} style={{ backgroundColor: 'rgba(255, 255, 255, 0.01)', border: '1px solid rgba(255, 255, 255, 0.08)', padding: '24px', fontFamily: 'Jost, Arial, sans-serif' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '16px' }}>
           <h3 style={{ color: '#ffffff', fontSize: '18px', fontWeight: 400, margin: 0 }}>Change Password</h3>
-          <button 
-            type="submit" 
-            disabled={isPasswordPending}
-            style={{
-              backgroundColor: isPasswordPending ? 'rgba(255, 255, 255, 0.1)' : '#c9a84c',
-              color: isPasswordPending ? 'rgba(255, 255, 255, 0.4)' : '#0f1e35',
-              border: `1px solid ${isPasswordPending ? 'rgba(255, 255, 255, 0.1)' : '#c9a84c'}`,
-              fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', fontWeight: 600,
-              padding: '8px 20px', cursor: isPasswordPending ? 'default' : 'pointer',
-              transition: 'all 0.3s ease'
-            }}
-          >
-            {isPasswordPending ? 'Updating...' : 'Update password'}
-          </button>
+          <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+            <button 
+              type="button"
+              onClick={handleSendResetEmail}
+              disabled={isResetPending}
+              style={{
+                backgroundColor: 'transparent',
+                color: '#c9a84c',
+                border: '1px solid rgba(201, 168, 76, 0.4)',
+                fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', fontWeight: 500,
+                padding: '8px 20px', cursor: isResetPending ? 'default' : 'pointer',
+                transition: 'all 0.3s ease'
+              }}
+            >
+              {isResetPending ? 'Sending...' : 'Reset via Email'}
+            </button>
+            <button 
+              type="submit" 
+              disabled={isPasswordPending}
+              style={{
+                backgroundColor: isPasswordPending ? 'rgba(255, 255, 255, 0.1)' : '#c9a84c',
+                color: isPasswordPending ? 'rgba(255, 255, 255, 0.4)' : '#0f1e35',
+                border: `1px solid ${isPasswordPending ? 'rgba(255, 255, 255, 0.1)' : '#c9a84c'}`,
+                fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', fontWeight: 600,
+                padding: '8px 20px', cursor: isPasswordPending ? 'default' : 'pointer',
+                transition: 'all 0.3s ease'
+              }}
+            >
+              {isPasswordPending ? 'Updating...' : 'Update password'}
+            </button>
+          </div>
         </div>
 
         {/* Password Banners */}
@@ -451,6 +507,18 @@ export function ProfileEditForm({
         {passwordError && (
           <div style={{ border: '1px solid #ef4444', backgroundColor: 'rgba(239, 68, 68, 0.06)', color: '#ef4444', padding: '12px 16px', marginBottom: '20px', fontSize: '13.5px', fontFamily: 'Jost, Arial, sans-serif', fontWeight: 400 }}>
             ⚠️ {passwordError}
+          </div>
+        )}
+
+        {/* Reset Password Email Banners */}
+        {resetSuccess && (
+          <div style={{ border: '1px solid #10b981', backgroundColor: 'rgba(16, 185, 129, 0.06)', color: '#10b981', padding: '12px 16px', marginBottom: '20px', fontSize: '13.5px', fontFamily: 'Jost, Arial, sans-serif', fontWeight: 400 }}>
+            ✓ Password reset email sent! Please check your inbox.
+          </div>
+        )}
+        {resetError && (
+          <div style={{ border: '1px solid #ef4444', backgroundColor: 'rgba(239, 68, 68, 0.06)', color: '#ef4444', padding: '12px 16px', marginBottom: '20px', fontSize: '13.5px', fontFamily: 'Jost, Arial, sans-serif', fontWeight: 400 }}>
+            ⚠️ {resetError}
           </div>
         )}
 

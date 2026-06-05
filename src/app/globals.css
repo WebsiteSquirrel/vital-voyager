@@ -1174,5 +1174,15 @@ select.form_input option {
   cursor: not-allowed;
 }
 
+/* -----------------------------------------
+   Dynamic Gating and Authentication CSS
+   ----------------------------------------- */
+[data-auth] {
+  display: none !important;
+}
+.auth-resolved {
+  display: inline-block !important;
+}
+
 
 

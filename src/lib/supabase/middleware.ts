@@ -56,7 +56,7 @@ export async function updateSession(request: NextRequest) {
 
   // If traveler is already logged in and attempts to access guest pages (/login or /signup),
   // redirect them instantly to the secure dashboard.
-  if (user && (path === '/login' || path === '/signup')) {
+  if (user && (path === '/login' || path === '/signup' || path === '/forgot-password')) {
     const basePath = request.nextUrl.basePath || ''
     const host = request.headers.get('host') || ''
     const isLocal = host.includes('localhost') || host.includes('127.0.0.1')

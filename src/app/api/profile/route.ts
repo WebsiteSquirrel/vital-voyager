@@ -113,6 +113,24 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: true })
     }
 
+    if (action === 'send-reset-email') {
+      const host = request.headers.get('host') || 'localhost:3000'
+      const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
+      const baseHost = isLocal ? `http://${host}` : 'https://vital-voyager-github.webflow.io'
+      const redirectTo = `${baseHost}/app/auth/callback?next=/app/reset-password`
+
+      const { error } = await supabase.auth.resetPasswordForEmail(user.email || '', {
+        redirectTo,
+      })
+
+      if (error) {
+        console.error('Password reset request error:', error.message)
+        return NextResponse.json({ error: error.message }, { status: 500 })
+      }
+
+      return NextResponse.json({ success: true })
+    }
+
     return NextResponse.json({ error: 'Invalid action parameter' }, { status: 400 })
   } catch (error: any) {
     console.error('[Profile API] Server error:', error)

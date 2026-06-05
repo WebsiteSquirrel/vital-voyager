@@ -164,6 +164,7 @@ export function Navbar({}: NavbarProps) {
               </Block>
               <DropdownWrapper
                 className={"topbar1_menu-dropdown"}
+                data-auth={"authenticated"}
                 data-w-id={"8c2c9b35-0902-eff6-a902-fa90cb9861f0"}
                 delay={200}
                 hover={false}
@@ -180,7 +181,7 @@ export function Navbar({}: NavbarProps) {
                     height={"auto"}
                     loading={"lazy"}
                     src={
-                      "https://cdn.prod.website-files.com/69c58f1c9feb0fd10e618599/69c58f209feb0fd10e61865b_placeholder-image.svg"
+                      "https://cdn.prod.website-files.com/69c58f1c9feb0fd10e618599/6a2320aaf848de9cb770b9b8_bxbxsusercircle%20(1).svg"
                     }
                     width={"auto"}
                   />
@@ -192,7 +193,15 @@ export function Navbar({}: NavbarProps) {
                       href: "/app/dashboard",
                     }}
                   >
-                    {"My Profile"}
+                    {"Profile Settings"}
+                  </DropdownLink>
+                  <DropdownLink
+                    className={"topbar1_dropdown-link"}
+                    options={{
+                      href: "/app/dashboard?tab=billing",
+                    }}
+                  >
+                    {"View Plans"}
                   </DropdownLink>
                   <Block className={"topbar1_dropdown-divider"} tag={"div"} />
                   <DropdownLink

@@ -654,20 +654,13 @@
     margin-top: 0.5rem;
     padding-top: 0.5rem;
     padding-bottom: 0.5rem;
-    border: 1px solid
-      var(
-        --border-color--border-primary\<deleted\|relume-variable-border-color-1\>
-      );
-    background-color: var(
-      --base-color-neutral--white\<deleted\|relume-variable-color-neutral-2\>
-    );
+    background-color: var(--_primitives---colors--navy);
+    color: var(--_primitives---colors--white);
   }
   .topbar1_dropdown-divider {
     height: 1px;
     margin: 0.5rem 1rem;
-    background-color: var(
-      --base-color-neutral--black\<deleted\|relume-variable-color-neutral-1\>
-    );
+    background-color: var(--_primitives---colors--white);
   }
   .topbar1_dropdown-toggle {
     padding: 0rem;

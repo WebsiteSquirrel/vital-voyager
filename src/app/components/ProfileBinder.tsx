@@ -7,10 +7,32 @@ export function ProfileBinder() {
   const pathname = usePathname()
   const [profileState, setProfileState] = useState<any>(null)
 
+  // 1. Try to load cached profile from localStorage immediately on mount
+  useEffect(() => {
+    try {
+      const cached = localStorage.getItem('vv_profile_cache')
+      if (cached) {
+        setProfileState(JSON.parse(cached))
+      }
+    } catch {
+      console.warn('[ProfileBinder] Failed to load cached profile')
+    }
+  }, [])
+
+  // 2. Clear cache on login/signup pages to prevent residual guest states
+  useEffect(() => {
+    if (pathname === '/login' || pathname === '/signup') {
+      try {
+        localStorage.removeItem('vv_profile_cache')
+      } catch {}
+      setProfileState({ authenticated: false })
+    }
+  }, [pathname])
+
+  // 3. Load session and profile data from our Next.js API in the background
   useEffect(() => {
     let active = true
 
-    // Load session and profile data from our Next.js API
     async function loadProfile() {
       try {
         const response = await fetch('/app/api/auth/session')
@@ -18,16 +40,31 @@ export function ProfileBinder() {
           const data = await response.json() as any
           if (active) {
             if (data.authenticated) {
-              setProfileState({
+              const newState = {
                 fullName: data.fullName,
                 email: data.email,
                 tier: data.tier,
                 avatarUrl: data.avatarUrl,
-                phone: data.phone
-              })
+                phone: data.phone,
+                authenticated: true
+              }
+              setProfileState(newState)
+              try {
+                localStorage.setItem('vv_profile_cache', JSON.stringify(newState))
+              } catch {}
             } else {
-              setProfileState(null)
+              setProfileState({ authenticated: false })
+              try {
+                localStorage.removeItem('vv_profile_cache')
+              } catch {}
             }
+          }
+        } else {
+          if (active) {
+            setProfileState({ authenticated: false })
+            try {
+              localStorage.removeItem('vv_profile_cache')
+            } catch {}
           }
         }
       } catch (err) {
@@ -50,8 +87,9 @@ export function ProfileBinder() {
     }
   }, [pathname])
 
+  // 4. Perform dynamic data binding & authentication gating resolution
   useEffect(() => {
-    if (!profileState) return
+    const state = profileState || { authenticated: false }
 
     // Helper function to bind a profile field to matching DOM elements
     function bindField(
@@ -62,7 +100,7 @@ export function ProfileBinder() {
       const elements = document.querySelectorAll(selector)
       if (elements.length === 0) return
 
-      const value = getValue(profileState)
+      const value = getValue(state)
       if (!value) return
 
       elements.forEach((el: any) => {
@@ -92,38 +130,58 @@ export function ProfileBinder() {
       })
     }
 
-    // Execute bindings
+    // Execute bindings and show/hide data-auth elements
     const runBindings = () => {
-      // 1. Bind Name
+      // Bind Name
       bindField(
         '[data-user-name], [data-user-field="name"], [data-user-field="fullName"]',
-        state => state.fullName
+        s => s.fullName
       )
 
-      // 2. Bind Email
+      // Bind Email
       bindField(
         '[data-user-email], [data-user-field="email"]',
-        state => state.email
+        s => s.email
       )
 
-      // 3. Bind Tier
+      // Bind Tier
       bindField(
         '[data-user-tier], [data-user-field="tier"]',
-        state => state.tier ? state.tier.toUpperCase() : 'EXPLORER'
+        s => s.tier ? s.tier.toUpperCase() : 'EXPLORER'
       )
 
-      // 4. Bind Phone
+      // Bind Phone
       bindField(
         '[data-user-phone], [data-user-field="phone"]',
-        state => state.phone
+        s => s.phone
       )
 
-      // 5. Bind Avatar
+      // Bind Avatar
       bindField(
         '[data-user-avatar], [data-user-field="avatar"], [data-user-field="image"], [data-user-field="avatarUrl"]',
-        state => state.avatarUrl,
+        s => s.avatarUrl,
         true
       )
+
+      // Resolve Auth Gating (data-auth="guest" vs data-auth="authenticated")
+      const isAuthenticated = !!state.authenticated
+      const authElements = document.querySelectorAll('[data-auth]')
+      authElements.forEach((el: any) => {
+        const action = el.getAttribute('data-auth')
+        if (action === 'guest') {
+          if (!isAuthenticated) {
+            el.classList.add('auth-resolved')
+          } else {
+            el.classList.remove('auth-resolved')
+          }
+        } else if (action === 'authenticated') {
+          if (isAuthenticated) {
+            el.classList.add('auth-resolved')
+          } else {
+            el.classList.remove('auth-resolved')
+          }
+        }
+      })
     }
 
     // Run immediately

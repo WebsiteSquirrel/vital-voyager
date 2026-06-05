@@ -63,9 +63,17 @@ export function LoginForm() {
 
                   {/* Password Field */}
                   <div className="form_field-wrapper">
-                    <label htmlFor="Password" className="text-style-tagline is-form-label">
-                      Password
-                    </label>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                      <label htmlFor="Password" className="text-style-tagline is-form-label" style={{ marginBottom: 0 }}>
+                        Password
+                      </label>
+                      <Link 
+                        href="/forgot-password" 
+                        style={{ fontSize: '11px', color: 'var(--gold)', textDecoration: 'underline', letterSpacing: '0.05em', textTransform: 'uppercase', fontWeight: 600 }}
+                      >
+                        Forgot password?
+                      </Link>
+                    </div>
                     <input 
                       className="form_input w-input" 
                       maxLength={256} 
