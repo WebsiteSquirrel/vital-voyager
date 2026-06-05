@@ -78,7 +78,7 @@ export async function GET(request: Request) {
 
       // Check if redirectUrl points to an approved domain
       if (isApprovedDomain(redirectUrl, request.headers.get('host'))) {
-        return new Response(null, {
+        return new NextResponse(null, {
           status: 307,
           headers: {
             Location: redirectUrl.toString(),
