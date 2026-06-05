@@ -58,6 +58,53 @@ export function AdminDashboard({ initialProfiles }: { initialProfiles: Profile[]
 
   return (
     <div style={{ fontFamily: 'Jost, Arial, sans-serif' }}>
+      <style>{`
+        @media (max-width: 768px) {
+          .table-wrapper {
+            border: none !important;
+            background-color: transparent !important;
+            overflow-x: visible !important;
+          }
+          .responsive-table {
+            min-width: 100% !important;
+          }
+          .responsive-table thead {
+            display: none !important;
+          }
+          .responsive-table tbody, 
+          .responsive-table tr, 
+          .responsive-table td {
+            display: block !important;
+            width: 100% !important;
+            box-sizing: border-box;
+          }
+          .responsive-table tr {
+            margin-bottom: 24px !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            background-color: rgba(255, 255, 255, 0.02) !important;
+            padding: 16px !important;
+          }
+          .responsive-table td {
+            padding: 12px 0 !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+            text-align: left !important;
+          }
+          .responsive-table td:last-child {
+            border-bottom: none !important;
+            padding-bottom: 0 !important;
+          }
+          .responsive-table td::before {
+            content: attr(data-label);
+            display: block;
+            font-size: 9px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #c9a84c;
+            margin-bottom: 6px;
+          }
+        }
+      `}</style>
 
       {/* Analytics Summary Cards */}
       <div style={{ 
@@ -185,8 +232,8 @@ export function AdminDashboard({ initialProfiles }: { initialProfiles: Profile[]
       )}
 
       {/* Responsive Table Grid */}
-      <div style={{ overflowX: 'auto', border: '1px solid rgba(255, 255, 255, 0.08)', backgroundColor: 'rgba(255, 255, 255, 0.01)' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', minWidth: '800px' }}>
+      <div className="table-wrapper" style={{ overflowX: 'auto', border: '1px solid rgba(255, 255, 255, 0.08)', backgroundColor: 'rgba(255, 255, 255, 0.01)' }}>
+        <table className="responsive-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', minWidth: '800px' }}>
           <thead>
             <tr style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.08)', backgroundColor: 'rgba(255, 255, 255, 0.02)' }}>
               <th style={{ padding: '16px', fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255, 255, 255, 0.5)', fontWeight: 500 }}>Traveler</th>
@@ -213,7 +260,7 @@ export function AdminDashboard({ initialProfiles }: { initialProfiles: Profile[]
                     transition: 'background-color 0.2s ease'
                   }}
                   >
-                    <td style={{ padding: '16px' }}>
+                    <td style={{ padding: '16px' }} data-label="Traveler">
                       <span style={{ fontSize: '13px', fontWeight: 500, color: '#ffffff', display: 'block' }}>
                         {p.full_name || 'Anonymous Traveler'} {p.is_admin && <span style={{ fontSize: '9px', color: '#c9a84c', border: '1px solid #c9a84c', padding: '1px 4px', marginLeft: '6px', textTransform: 'uppercase', letterSpacing: '0.08em', borderRadius: '2px' }}>Admin</span>}
                       </span>
@@ -221,11 +268,11 @@ export function AdminDashboard({ initialProfiles }: { initialProfiles: Profile[]
                         ID: {p.id.slice(0, 8)}...
                       </span>
                     </td>
-                    <td style={{ padding: '16px' }}>
+                    <td style={{ padding: '16px' }} data-label="Contact Coordinates">
                       <span style={{ fontSize: '13px', color: 'rgba(255, 255, 255, 0.8)', display: 'block' }}>{p.email}</span>
                       <span style={{ fontSize: '12px', color: 'rgba(255, 255, 255, 0.5)', display: 'block', marginTop: '2px' }}>{p.phone || 'No phone registered'}</span>
                     </td>
-                    <td style={{ padding: '16px' }}>
+                    <td style={{ padding: '16px' }} data-label="Emergency Contacts">
                       <span style={{ fontSize: '13px', color: 'rgba(255, 255, 255, 0.8)', display: 'block' }}>
                         {p.emergency_contact_name || '—'}
                       </span>
@@ -233,7 +280,7 @@ export function AdminDashboard({ initialProfiles }: { initialProfiles: Profile[]
                         {p.emergency_contact_phone || ''}
                       </span>
                     </td>
-                    <td style={{ padding: '16px' }}>
+                    <td style={{ padding: '16px' }} data-label="Subscription Tier">
                       <span style={{ 
                         fontSize: '11px', 
                         color: p.subscription_tier === 'elite' ? '#c9a84c' : p.subscription_tier === 'voyager' ? '#ffffff' : 'rgba(255, 255, 255, 0.6)', 
@@ -247,7 +294,7 @@ export function AdminDashboard({ initialProfiles }: { initialProfiles: Profile[]
                         {p.subscription_tier === 'elite' ? '👑 ELITE VIP' : p.subscription_tier === 'voyager' ? '⛵ VOYAGER' : '🛡️ EXPLORER'}
                       </span>
                     </td>
-                    <td style={{ padding: '16px' }}>
+                    <td style={{ padding: '16px' }} data-label="Admin Actions">
                       {p.subscription_tier === 'explorer' && (
                         <span style={{ fontSize: '12px', color: 'rgba(255, 255, 255, 0.4)', display: 'block', marginBottom: '6px' }}>
                           {p.preview_count || 0} / 3 Previews Used
