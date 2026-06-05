@@ -5,6 +5,31 @@
  * Works dynamically and domain-agnostically with the Supabase & Next.js backend.
  */
 (function () {
+  // 0. Synchronously resolve cached authentication to prevent rendering flicker (jerk/shift)
+  let cachedUser = null;
+  try {
+    const cached = localStorage.getItem('vv_profile_cache');
+    if (cached) {
+      cachedUser = JSON.parse(cached);
+    }
+  } catch (e) {}
+
+  const hasCachedSession = !!(cachedUser && cachedUser.authenticated);
+
+  // Inject initial CSS hiding rules before page paint to prevent layout jerk
+  const flickerStyle = document.createElement('style');
+  flickerStyle.id = 'vv-flicker-guard';
+  flickerStyle.innerHTML = `
+    ${hasCachedSession ? `
+      [data-auth="guest"] { display: none !important; }
+      [data-auth="authenticated"] { display: inline-block !important; }
+    ` : `
+      [data-auth="authenticated"] { display: none !important; }
+      [data-auth="guest"] { display: inline-block !important; }
+    `}
+  `;
+  document.documentElement.appendChild(flickerStyle);
+
   // 1. Inject Premium Gating CSS Styles dynamically
   const injectStyles = () => {
     const css = `
@@ -280,28 +305,21 @@
       fullName: '',
       email: '',
       tier: 'guest',
-      unlockedDestinations: []
+      unlockedDestinations: [],
+      avatarUrl: '',
+      phone: ''
     };
 
-    // Fetch user session state from Next.js relative endpoint
-    try {
-      const response = await fetch('/app/api/auth/session');
-      if (response.ok) {
-        const data = await response.json();
-        if (data.authenticated) {
-          userState = {
-            authenticated: true,
-            fullName: data.fullName,
-            email: data.email,
-            tier: data.tier || 'explorer',
-            avatarUrl: data.avatarUrl || '',
-            phone: data.phone || '',
-            unlockedDestinations: data.unlockedDestinations || []
-          };
-        }
-      }
-    } catch (err) {
-      console.warn('[Vital Voyager SDK] Failed to connect with auth API. Restricting premium panels by default.', err);
+    if (cachedUser && cachedUser.authenticated) {
+      userState = {
+        authenticated: true,
+        fullName: cachedUser.fullName || '',
+        email: cachedUser.email || '',
+        tier: cachedUser.tier || 'explorer',
+        avatarUrl: cachedUser.avatarUrl || '',
+        phone: cachedUser.phone || '',
+        unlockedDestinations: cachedUser.unlockedDestinations || []
+      };
     }
 
     const userTierWeight = TIER_WEIGHTS[userState.tier] || 0;
@@ -344,6 +362,10 @@
       if (observer) {
         observer.disconnect();
       }
+
+      // Remove flicker guard once we apply the rules
+      const guard = document.getElementById('vv-flicker-guard');
+      if (guard) guard.remove();
 
       // A. Handle Authentication Button Visibility (data-auth attributes)
       const authElements = document.querySelectorAll('[data-auth]');
@@ -569,8 +591,74 @@
       }, 50); // batch and debounce modifications
     });
 
-    // Run initial gating rules
+    // Run initial gating rules immediately using cached state
     applyGatingRules();
+
+    // Fetch fresh user session state from Next.js relative endpoint in the background
+    (async () => {
+      try {
+        const response = await fetch('/app/api/auth/session');
+        if (response.ok) {
+          const data = await response.json();
+          if (data.authenticated) {
+            const freshState = {
+              authenticated: true,
+              fullName: data.fullName,
+              email: data.email,
+              tier: data.tier || 'explorer',
+              avatarUrl: data.avatarUrl || '',
+              phone: data.phone || '',
+              unlockedDestinations: data.unlockedDestinations || []
+            };
+
+            const stateChanged = JSON.stringify(userState) !== JSON.stringify(freshState);
+            if (stateChanged) {
+              userState = freshState;
+              try {
+                localStorage.setItem('vv_profile_cache', JSON.stringify(freshState));
+              } catch (e) {}
+              applyGatingRules();
+            }
+          } else {
+            const stateChanged = userState.authenticated !== false;
+            if (stateChanged) {
+              userState = {
+                authenticated: false,
+                fullName: '',
+                email: '',
+                tier: 'guest',
+                unlockedDestinations: [],
+                avatarUrl: '',
+                phone: ''
+              };
+              try {
+                localStorage.removeItem('vv_profile_cache');
+              } catch (e) {}
+              applyGatingRules();
+            }
+          }
+        } else {
+          const stateChanged = userState.authenticated !== false;
+          if (stateChanged) {
+            userState = {
+              authenticated: false,
+              fullName: '',
+              email: '',
+              tier: 'guest',
+              unlockedDestinations: [],
+              avatarUrl: '',
+              phone: ''
+            };
+            try {
+              localStorage.removeItem('vv_profile_cache');
+            } catch (e) {}
+            applyGatingRules();
+          }
+        }
+      } catch (err) {
+        console.warn('[Vital Voyager SDK] Failed to connect with auth API.', err);
+      }
+    })();
   };
 
   // Run on page load
