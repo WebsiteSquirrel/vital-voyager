@@ -56,8 +56,9 @@ export async function GET(request: Request) {
     const { error } = await supabase.auth.exchangeCodeForSession(code)
     
     if (!error) {
-      const forwardedHost = request.headers.get('x-forwarded-host')
-      const isLocalEnv = process.env.NODE_ENV === 'development'
+      const host = request.headers.get('host') || ''
+      const isLocalEnv = host.includes('localhost') || host.includes('127.0.0.1')
+      const baseHost = isLocalEnv ? origin : 'https://vital-voyager-github.webflow.io'
       
       // Standardize the next parameter: if it's an absolute URL, parse it; otherwise treat it as a relative path
       let redirectUrl: URL
@@ -65,14 +66,11 @@ export async function GET(request: Request) {
         if (redirectPath.startsWith('http://') || redirectPath.startsWith('https://')) {
           redirectUrl = new URL(redirectPath)
         } else {
-          // If next is a relative path, resolve it against the target host
-          const baseHost = isLocalEnv ? origin : (forwardedHost ? `https://${forwardedHost}` : origin)
           // Clean up double slashes to prevent schema-relative malicious paths
           const cleanPath = redirectPath.replace(/^[/\\]+/, '/')
           redirectUrl = new URL(cleanPath, baseHost)
         }
       } catch (e) {
-        const baseHost = isLocalEnv ? origin : (forwardedHost ? `https://${forwardedHost}` : origin)
         redirectUrl = new URL('/app/dashboard', baseHost)
       }
 
