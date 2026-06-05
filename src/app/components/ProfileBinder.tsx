@@ -2,36 +2,33 @@
 
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
-import { createClient } from '@/lib/supabase/client'
 
 export function ProfileBinder() {
   const pathname = usePathname()
-  const [profile, setProfile] = useState<any>(null)
-  const [user, setUser] = useState<any>(null)
+  const [profileState, setProfileState] = useState<any>(null)
 
   useEffect(() => {
-    const supabase = createClient()
-    
-    // Load session and profile data
+    let active = true
+
+    // Load session and profile data from our Next.js API
     async function loadProfile() {
       try {
-        const { data: { session } } = await supabase.auth.getSession()
-        if (session?.user) {
-          setUser(session.user)
-          
-          // Get public profile data
-          const { data: profileData } = await supabase
-            .from('profiles')
-            .select('*')
-            .eq('id', session.user.id)
-            .single()
-            
-          if (profileData) {
-            setProfile(profileData)
+        const response = await fetch('/app/api/auth/session')
+        if (response.ok) {
+          const data = await response.json() as any
+          if (active) {
+            if (data.authenticated) {
+              setProfileState({
+                fullName: data.fullName,
+                email: data.email,
+                tier: data.tier,
+                avatarUrl: data.avatarUrl,
+                phone: data.phone
+              })
+            } else {
+              setProfileState(null)
+            }
           }
-        } else {
-          setUser(null)
-          setProfile(null)
         }
       } catch (err) {
         console.error('[ProfileBinder] Error loading session/profile:', err)
@@ -40,33 +37,32 @@ export function ProfileBinder() {
 
     loadProfile()
 
-    // Listen for auth state changes (e.g. login, signout, profile edits)
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      if (session?.user) {
-        setUser(session.user)
-        loadProfile()
-      } else {
-        setUser(null)
-        setProfile(null)
-      }
-    })
+    // Re-fetch on window focus to keep navbar and page bindings perfectly synced
+    window.addEventListener('focus', loadProfile)
+    
+    // Fallback periodic refresh
+    const interval = setInterval(loadProfile, 10000)
 
     return () => {
-      subscription.unsubscribe()
+      active = false
+      window.removeEventListener('focus', loadProfile)
+      clearInterval(interval)
     }
-  }, [])
+  }, [pathname])
 
   useEffect(() => {
+    if (!profileState) return
+
     // Helper function to bind a profile field to matching DOM elements
     function bindField(
       selector: string,
-      getValue: (p: any, u: any) => string | null,
+      getValue: (state: any) => string | null,
       isImage: boolean = false
     ) {
       const elements = document.querySelectorAll(selector)
       if (elements.length === 0) return
 
-      const value = getValue(profile, user)
+      const value = getValue(profileState)
       if (!value) return
 
       elements.forEach((el: any) => {
@@ -101,31 +97,31 @@ export function ProfileBinder() {
       // 1. Bind Name
       bindField(
         '[data-user-name], [data-user-field="name"], [data-user-field="fullName"]',
-        (p, u) => p?.full_name || u?.user_metadata?.full_name || u?.email || ''
+        state => state.fullName
       )
 
       // 2. Bind Email
       bindField(
         '[data-user-email], [data-user-field="email"]',
-        (p, u) => p?.email || u?.email || ''
+        state => state.email
       )
 
       // 3. Bind Tier
       bindField(
         '[data-user-tier], [data-user-field="tier"]',
-        (p) => p?.subscription_tier ? p.subscription_tier.toUpperCase() : 'EXPLORER'
+        state => state.tier ? state.tier.toUpperCase() : 'EXPLORER'
       )
 
       // 4. Bind Phone
       bindField(
         '[data-user-phone], [data-user-field="phone"]',
-        (p) => p?.phone || ''
+        state => state.phone
       )
 
       // 5. Bind Avatar
       bindField(
         '[data-user-avatar], [data-user-field="avatar"], [data-user-field="image"], [data-user-field="avatarUrl"]',
-        (p) => p?.avatar_url || '',
+        state => state.avatarUrl,
         true
       )
     }
@@ -143,7 +139,7 @@ export function ProfileBinder() {
       clearTimeout(timer2)
       clearTimeout(timer3)
     }
-  }, [pathname, profile, user])
+  }, [pathname, profileState])
 
   return null
 }
