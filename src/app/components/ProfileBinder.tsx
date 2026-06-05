@@ -100,7 +100,12 @@ export function ProfileBinder() {
 
   // 4. Perform dynamic data binding & authentication gating resolution
   useEffect(() => {
-    const state = profileState || { authenticated: false }
+    // Wait until auth state is actually known before touching the DOM.
+    // profileState===null means neither cache nor API has resolved yet.
+    // Running with null would wrongly treat everyone as a guest and flash the guest button.
+    if (profileState === null) return
+
+    const state = profileState
 
     // Helper function to bind a profile field to matching DOM elements
     function bindField(
