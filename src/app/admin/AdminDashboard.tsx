@@ -31,6 +31,14 @@ export function AdminDashboard({ initialProfiles }: { initialProfiles: Profile[]
     )
   })
 
+  // Analytics Calculations
+  const totalTravelers = initialProfiles.length
+  const totalExplorers = initialProfiles.filter(p => p.subscription_tier === 'explorer' || !p.subscription_tier).length
+  const totalVoyagers = initialProfiles.filter(p => p.subscription_tier === 'voyager').length
+  const totalElites = initialProfiles.filter(p => p.subscription_tier === 'elite').length
+  const totalPaid = totalVoyagers + totalElites
+  const conversionRate = totalTravelers > 0 ? ((totalPaid / totalTravelers) * 100).toFixed(1) : '0.0'
+
   const handleResetPreviews = async (userId: string, userName: string) => {
     if (!confirm(`Are you sure you want to reset monthly destination previews for ${userName}?`)) {
       return
@@ -49,6 +57,95 @@ export function AdminDashboard({ initialProfiles }: { initialProfiles: Profile[]
 
   return (
     <div style={{ fontFamily: 'Jost, Arial, sans-serif' }}>
+
+      {/* Analytics Summary Cards */}
+      <div style={{ 
+        display: 'grid', 
+        gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', 
+        gap: '16px', 
+        marginBottom: '32px' 
+      }}>
+        {/* Card 1: Total Travelers */}
+        <div style={{
+          backgroundColor: 'rgba(255, 255, 255, 0.02)',
+          border: '1px solid rgba(255, 255, 255, 0.08)',
+          padding: '20px',
+          textAlign: 'center',
+          fontFamily: 'Jost, Arial, sans-serif'
+        }}>
+          <span style={{ fontSize: '10px', color: 'rgba(255, 255, 255, 0.4)', letterSpacing: '0.15em', textTransform: 'uppercase', display: 'block', marginBottom: '8px' }}>
+            Total Travelers
+          </span>
+          <span style={{ fontSize: '26px', color: '#ffffff', fontWeight: 300, fontFamily: 'Cormorant Garamond, serif' }}>
+            {totalTravelers}
+          </span>
+        </div>
+
+        {/* Card 2: Explorer Tiers */}
+        <div style={{
+          backgroundColor: 'rgba(255, 255, 255, 0.02)',
+          border: '1px solid rgba(255, 255, 255, 0.08)',
+          padding: '20px',
+          textAlign: 'center',
+          fontFamily: 'Jost, Arial, sans-serif'
+        }}>
+          <span style={{ fontSize: '10px', color: 'rgba(255, 255, 255, 0.4)', letterSpacing: '0.15em', textTransform: 'uppercase', display: 'block', marginBottom: '8px' }}>
+            Explorer (Free)
+          </span>
+          <span style={{ fontSize: '26px', color: '#ffffff', fontWeight: 300, fontFamily: 'Cormorant Garamond, serif' }}>
+            {totalExplorers}
+          </span>
+        </div>
+
+        {/* Card 3: Voyager Tiers */}
+        <div style={{
+          backgroundColor: 'rgba(255, 255, 255, 0.02)',
+          border: '1px solid rgba(201, 168, 76, 0.25)',
+          padding: '20px',
+          textAlign: 'center',
+          fontFamily: 'Jost, Arial, sans-serif'
+        }}>
+          <span style={{ fontSize: '10px', color: '#c9a84c', letterSpacing: '0.15em', textTransform: 'uppercase', display: 'block', marginBottom: '8px' }}>
+            ⛵ Voyager Plan
+          </span>
+          <span style={{ fontSize: '26px', color: '#c9a84c', fontWeight: 300, fontFamily: 'Cormorant Garamond, serif' }}>
+            {totalVoyagers}
+          </span>
+        </div>
+
+        {/* Card 4: Elite Tiers */}
+        <div style={{
+          backgroundColor: 'rgba(255, 255, 255, 0.02)',
+          border: '1px solid #c9a84c',
+          padding: '20px',
+          textAlign: 'center',
+          fontFamily: 'Jost, Arial, sans-serif',
+          boxShadow: '0 0 15px rgba(201, 168, 76, 0.04)'
+        }}>
+          <span style={{ fontSize: '10px', color: '#c9a84c', letterSpacing: '0.15em', textTransform: 'uppercase', display: 'block', marginBottom: '8px', fontWeight: 600 }}>
+            👑 Elite VIP Plan
+          </span>
+          <span style={{ fontSize: '26px', color: '#ffffff', fontWeight: 400, fontFamily: 'Cormorant Garamond, serif' }}>
+            {totalElites}
+          </span>
+        </div>
+
+        {/* Card 5: Conversion Rate */}
+        <div style={{
+          backgroundColor: 'rgba(255, 255, 255, 0.02)',
+          border: '1px solid rgba(255, 255, 255, 0.08)',
+          padding: '20px',
+          textAlign: 'center',
+          fontFamily: 'Jost, Arial, sans-serif'
+        }}>
+          <span style={{ fontSize: '10px', color: 'rgba(255, 255, 255, 0.4)', letterSpacing: '0.15em', textTransform: 'uppercase', display: 'block', marginBottom: '8px' }}>
+            Conversion Rate
+          </span>
+          <span style={{ fontSize: '26px', color: '#ffffff', fontWeight: 300, fontFamily: 'Cormorant Garamond, serif' }}>
+            {conversionRate}%
+          </span>
+        </div>
+      </div>
       
       {/* Search & Actions Feedbacks */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', flexWrap: 'wrap', gap: '16px' }}>
