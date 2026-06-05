@@ -376,10 +376,27 @@
           if (!userState.authenticated) {
             el.classList.add('auth-resolved');
           }
-        } else if (action === 'authenticated') {
+        } else if (action === 'authenticated' || action === 'logout') {
           // Shown only to logged-in users
           if (userState.authenticated) {
             el.classList.add('auth-resolved');
+          }
+          // If action is logout, bind redirect and cache clearance
+          if (action === 'logout') {
+            if (el.tagName.toLowerCase() === 'a') {
+              el.setAttribute('href', '/app/api/auth/signout');
+            }
+            if (!el.hasAttribute('data-logout-bound')) {
+              el.setAttribute('data-logout-bound', 'true');
+              el.addEventListener('click', () => {
+                try {
+                  localStorage.removeItem('vv_profile_cache');
+                } catch (err) {}
+                if (el.tagName.toLowerCase() !== 'a') {
+                  window.location.href = '/app/api/auth/signout';
+                }
+              });
+            }
           }
         }
       });

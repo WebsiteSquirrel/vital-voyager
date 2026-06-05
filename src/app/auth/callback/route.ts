@@ -38,7 +38,12 @@ export async function GET(request: Request) {
   const code = searchParams.get('code')
   
   // Route to redirect to after successful verification
-  const next = searchParams.get('next') ?? '/app/dashboard'
+  let next = searchParams.get('next') ?? '/dashboard'
+  if (next.startsWith('/app/')) {
+    next = next.substring(4)
+  } else if (next.startsWith('app/')) {
+    next = next.substring(3)
+  }
 
   if (code) {
     const supabase = await createClient()

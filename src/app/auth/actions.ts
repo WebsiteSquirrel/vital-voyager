@@ -281,7 +281,7 @@ export async function forgotPassword(formData: FormData) {
   const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
   const baseHost = isLocal ? `http://${host}` : 'https://vital-voyager-github.webflow.io'
   
-  const redirectTo = `${baseHost}/app/auth/callback?next=/app/reset-password`
+  const redirectTo = `${baseHost}/app/auth/callback?next=/reset-password`
 
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
     redirectTo,

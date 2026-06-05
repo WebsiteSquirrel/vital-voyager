@@ -163,7 +163,7 @@ export function ProfileBinder() {
         true
       )
 
-      // Resolve Auth Gating (data-auth="guest" vs data-auth="authenticated")
+      // Resolve Auth Gating (data-auth="guest" vs data-auth="authenticated" vs data-auth="logout")
       const isAuthenticated = !!state.authenticated
       const authElements = document.querySelectorAll('[data-auth]')
       authElements.forEach((el: any) => {
@@ -174,11 +174,27 @@ export function ProfileBinder() {
           } else {
             el.classList.remove('auth-resolved')
           }
-        } else if (action === 'authenticated') {
+        } else if (action === 'authenticated' || action === 'logout') {
           if (isAuthenticated) {
             el.classList.add('auth-resolved')
           } else {
             el.classList.remove('auth-resolved')
+          }
+          if (action === 'logout') {
+            if (el.tagName.toLowerCase() === 'a') {
+              el.setAttribute('href', '/app/api/auth/signout')
+            }
+            if (!el.hasAttribute('data-logout-bound')) {
+              el.setAttribute('data-logout-bound', 'true')
+              el.addEventListener('click', () => {
+                try {
+                  localStorage.removeItem('vv_profile_cache')
+                } catch {}
+                if (el.tagName.toLowerCase() !== 'a') {
+                  window.location.href = '/app/api/auth/signout'
+                }
+              })
+            }
           }
         }
       })
