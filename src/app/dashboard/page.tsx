@@ -8,6 +8,18 @@ import { DashboardLayout } from './DashboardLayout'
 import type { Metadata } from 'next'
 import { syncSubscriptionWithStripe } from '@/lib/stripe-sync'
 import Stripe from 'stripe'
+import { createClient as createSupabaseClient } from '@supabase/supabase-js'
+
+function getServiceRoleClient() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL!
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY!
+  return createSupabaseClient(url, key, {
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false,
+    }
+  })
+}
 
 export const metadata: Metadata = {
   title: "Dashboard",
@@ -79,6 +91,18 @@ export default async function DashboardPage({
   startOfMonth.setDate(1)
   startOfMonth.setHours(0, 0, 0, 0)
   const startOfMonthISO = startOfMonth.toISOString()
+
+  // Auto-cleanup: Delete any destination previews older than the current month for this traveler
+  try {
+    const adminClient = getServiceRoleClient()
+    await adminClient
+      .from('destination_previews')
+      .delete()
+      .eq('user_id', user.id)
+      .lt('viewed_at', startOfMonthISO)
+  } catch (err) {
+    console.warn('[Dashboard Page] Failed to run database auto-cleanup:', err)
+  }
 
   let previews: any[] = []
   try {
