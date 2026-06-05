@@ -1,6 +1,6 @@
 'use client'
 
-import { useActionState } from 'react'
+import { useActionState, useEffect } from 'react'
 import { resetPassword } from '@/app/auth/actions'
 import { DEVLINK_SCOPE_CLASS } from '@/webflow/devlinkScope'
 import { Navbar } from '@/webflow/Navbar'
@@ -16,6 +16,41 @@ export function ResetPasswordForm() {
   )
 
   const isSuccess = state?.success
+
+  useEffect(() => {
+    let wasReset = !!isSuccess
+
+    const unloadedTime = localStorage.getItem('vv_reset_unloaded')
+    const isRefresh = unloadedTime && (Date.now() - parseInt(unloadedTime) < 3000)
+
+    if (!isRefresh && !wasReset) {
+      // If it is not a page refresh and not a success redirect,
+      // check if we had an active reset session from before (e.g. they closed previous tab)
+      if (localStorage.getItem('vv_reset_active') === 'true') {
+        localStorage.removeItem('vv_reset_active')
+        window.location.href = '/app/api/auth/signout'
+        return
+      }
+    }
+
+    // Set the active session tracking
+    localStorage.setItem('vv_reset_active', 'true')
+    localStorage.removeItem('vv_reset_unloaded')
+
+    const handleBeforeUnload = () => {
+      if (!wasReset) {
+        localStorage.setItem('vv_reset_unloaded', Date.now().toString())
+      } else {
+        localStorage.removeItem('vv_reset_active')
+        localStorage.removeItem('vv_reset_unloaded')
+      }
+    }
+
+    window.addEventListener('beforeunload', handleBeforeUnload)
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload)
+    }
+  }, [isSuccess])
 
   return (
     <div className={`${DEVLINK_SCOPE_CLASS}`} style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>

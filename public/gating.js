@@ -5,6 +5,17 @@
  * Works dynamically and domain-agnostically with the Supabase & Next.js backend.
  */
 (function () {
+  // If leaving the reset password page without completing, clear the session immediately
+  try {
+    if (localStorage.getItem('vv_reset_active') === 'true') {
+      localStorage.removeItem('vv_reset_active');
+      localStorage.removeItem('vv_reset_unloaded');
+      localStorage.removeItem('vv_profile_cache');
+      window.location.href = '/app/api/auth/signout';
+      return;
+    }
+  } catch (e) {}
+
   // 0. Synchronously resolve cached authentication to prevent rendering flicker (jerk/shift)
   let cachedUser = null;
   try {

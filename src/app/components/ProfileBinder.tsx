@@ -19,13 +19,24 @@ export function ProfileBinder() {
     }
   }, [])
 
-  // 2. Clear cache on login/signup pages to prevent residual guest states
+  // 2. Clear cache on login/signup pages to prevent residual guest states, and terminate reset sessions if user leaves the reset page
   useEffect(() => {
     if (pathname === '/login' || pathname === '/signup') {
       try {
         localStorage.removeItem('vv_profile_cache')
       } catch {}
       setProfileState({ authenticated: false })
+    }
+
+    if (pathname !== '/reset-password') {
+      try {
+        if (localStorage.getItem('vv_reset_active') === 'true') {
+          localStorage.removeItem('vv_reset_active')
+          localStorage.removeItem('vv_reset_unloaded')
+          localStorage.removeItem('vv_profile_cache')
+          window.location.href = '/app/api/auth/signout'
+        }
+      } catch {}
     }
   }, [pathname])
 
