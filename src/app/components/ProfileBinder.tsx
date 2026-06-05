@@ -177,12 +177,15 @@ export function ProfileBinder() {
       // Resolve Auth Gating (data-auth="guest" vs data-auth="authenticated" vs data-auth="logout")
       const isAuthenticated = !!state.authenticated
 
-      // Smooth show: add to layout at opacity:0, then fade to opacity:1 on next paint
+      // Smooth show — idempotent: only animates the FIRST time an element becomes visible
       function showElement(el: any) {
+        const currentState = el.getAttribute('data-auth-state')
+        if (currentState === 'visible') return // already shown — skip to prevent re-blink
+
+        el.setAttribute('data-auth-state', 'visible')
         el.classList.remove('auth-visible')
         el.classList.add('auth-resolved')
-        // Double rAF: first frame makes the element visible in layout (opacity:0),
-        // second frame triggers the CSS transition to opacity:1
+        // Double rAF: frame 1 = element in layout at opacity:0, frame 2 = CSS transition fires
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
             el.classList.add('auth-visible')
@@ -190,16 +193,18 @@ export function ProfileBinder() {
         })
       }
 
-      // Smooth hide: fade out, then remove from layout after transition
+      // Smooth hide — idempotent: only hides if currently visible
       function hideElement(el: any) {
+        const currentState = el.getAttribute('data-auth-state')
+        if (currentState === 'hidden' || !currentState) return // already hidden — skip
+
+        el.setAttribute('data-auth-state', 'hidden')
         el.classList.remove('auth-visible')
-        // Wait for the opacity transition to finish before removing from layout
         const onEnd = () => {
           el.classList.remove('auth-resolved')
           el.removeEventListener('transitionend', onEnd)
         }
         el.addEventListener('transitionend', onEnd)
-        // Safety fallback in case transitionend doesn't fire (e.g. no prior transition)
         setTimeout(() => {
           el.classList.remove('auth-resolved')
           el.removeEventListener('transitionend', onEnd)
@@ -241,18 +246,26 @@ export function ProfileBinder() {
       })
     }
 
-    // Run immediately
+    // Run immediately on mount
     runBindings()
 
-    // Run with a short delay to account for Next.js routing/DevLink component rendering
-    const timer1 = setTimeout(runBindings, 100)
-    const timer2 = setTimeout(runBindings, 500)
-    const timer3 = setTimeout(runBindings, 1500)
+    // Run once after a short delay to catch DevLink/Next.js components that render slightly later
+    const timer1 = setTimeout(runBindings, 150)
+
+    // MutationObserver: re-run bindings if new data-auth elements are injected into the DOM
+    // (e.g. Navbar renders after initial paint). This replaces the 500ms + 1500ms timers.
+    const observer = new MutationObserver(() => {
+      runBindings()
+    })
+    observer.observe(document.body, { childList: true, subtree: true })
+
+    // Disconnect observer after 3s — by then all components are guaranteed rendered
+    const stopObserver = setTimeout(() => observer.disconnect(), 3000)
 
     return () => {
       clearTimeout(timer1)
-      clearTimeout(timer2)
-      clearTimeout(timer3)
+      clearTimeout(stopObserver)
+      observer.disconnect()
     }
   }, [pathname, profileState])
 

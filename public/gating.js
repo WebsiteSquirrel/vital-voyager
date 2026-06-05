@@ -385,7 +385,10 @@
       if (guard) guard.remove();
 
       // Smooth show: element enters layout at opacity:0, then fades in on next paint
+      // Idempotent: checks data-auth-state so repeated calls never re-trigger the animation
       function showElement(el) {
+        if (el.getAttribute('data-auth-state') === 'visible') return; // already shown
+        el.setAttribute('data-auth-state', 'visible');
         el.classList.remove('auth-visible');
         el.classList.add('auth-resolved');
         // Double rAF: first frame = visible in layout at opacity:0
@@ -398,8 +401,11 @@
       }
 
       // Smooth hide: fade to opacity:0, then pull from layout after transition ends
+      // Idempotent: only acts if element is currently shown
       function hideElement(el) {
-        if (!el.classList.contains('auth-resolved')) return; // already hidden
+        const currentState = el.getAttribute('data-auth-state');
+        if (currentState === 'hidden' || !currentState) return; // already hidden
+        el.setAttribute('data-auth-state', 'hidden');
         el.classList.remove('auth-visible');
         const onEnd = () => {
           el.classList.remove('auth-resolved');
