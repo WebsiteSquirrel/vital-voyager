@@ -39,10 +39,14 @@ export async function GET(request: Request) {
   
   // Route to redirect to after successful verification
   let next = searchParams.get('next') ?? '/dashboard'
-  if (next.startsWith('/app/')) {
-    next = next.substring(4)
-  } else if (next.startsWith('app/')) {
-    next = next.substring(3)
+  
+  // Ensure the target path starts with /app since it is our app container basePath
+  let redirectPath = next
+  if (!redirectPath.startsWith('http://') && !redirectPath.startsWith('https://')) {
+    if (!redirectPath.startsWith('/app/') && redirectPath !== '/app') {
+      const cleanPath = redirectPath.startsWith('/') ? redirectPath : '/' + redirectPath
+      redirectPath = `/app${cleanPath}`
+    }
   }
 
   if (code) {
@@ -58,14 +62,14 @@ export async function GET(request: Request) {
       // Standardize the next parameter: if it's an absolute URL, parse it; otherwise treat it as a relative path
       let redirectUrl: URL
       try {
-        if (next.startsWith('http://') || next.startsWith('https://')) {
-          redirectUrl = new URL(next)
+        if (redirectPath.startsWith('http://') || redirectPath.startsWith('https://')) {
+          redirectUrl = new URL(redirectPath)
         } else {
           // If next is a relative path, resolve it against the target host
           const baseHost = isLocalEnv ? origin : (forwardedHost ? `https://${forwardedHost}` : origin)
           // Clean up double slashes to prevent schema-relative malicious paths
-          const cleanNext = next.replace(/^[/\\]+/, '/')
-          redirectUrl = new URL(cleanNext, baseHost)
+          const cleanPath = redirectPath.replace(/^[/\\]+/, '/')
+          redirectUrl = new URL(cleanPath, baseHost)
         }
       } catch (e) {
         const baseHost = isLocalEnv ? origin : (forwardedHost ? `https://${forwardedHost}` : origin)
@@ -74,7 +78,12 @@ export async function GET(request: Request) {
 
       // Check if redirectUrl points to an approved domain
       if (isApprovedDomain(redirectUrl, request.headers.get('host'))) {
-        return NextResponse.redirect(redirectUrl.toString())
+        return new Response(null, {
+          status: 307,
+          headers: {
+            Location: redirectUrl.toString(),
+          },
+        })
       }
 
       // If the domain is untrusted, render a secure exit warning screen
