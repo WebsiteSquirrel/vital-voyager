@@ -37,7 +37,7 @@ export type NavbarProps = {};
  *
  * @see {@link https://vital-voyager-github.design.webflow.com | Source site in Webflow}
  */
-export function Navbar({}: NavbarProps) {
+export function Navbar({ }: NavbarProps) {
   _interactions.useInteractions(_interactionsData);
 
   return (
