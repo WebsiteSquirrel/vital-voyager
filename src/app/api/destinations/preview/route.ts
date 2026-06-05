@@ -1,8 +1,20 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { syncSubscriptionWithStripe } from '@/lib/stripe-sync'
+import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 
 export const dynamic = 'force-dynamic'
+
+function getServiceRoleClient() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL!
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY!
+  return createSupabaseClient(url, key, {
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false,
+    }
+  })
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -68,6 +80,18 @@ export async function POST(request: NextRequest) {
     startOfMonth.setDate(1)
     startOfMonth.setHours(0, 0, 0, 0)
     const startOfMonthISO = startOfMonth.toISOString()
+
+    // Auto-cleanup: Delete any destination previews older than the current month for this traveler
+    try {
+      const adminClient = getServiceRoleClient()
+      await adminClient
+        .from('destination_previews')
+        .delete()
+        .eq('user_id', user.id)
+        .lt('viewed_at', startOfMonthISO)
+    } catch (err) {
+      console.warn('[Preview API] Failed to run database auto-cleanup:', err)
+    }
 
     const { data: views, error: fetchError } = await supabase
       .from('destination_previews')

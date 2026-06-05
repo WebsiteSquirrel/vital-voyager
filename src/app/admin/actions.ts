@@ -43,45 +43,6 @@ async function checkAdminAuthorization() {
   return { callerId: user.id }
 }
 
-export async function updateUserTier(targetUserId: string, newTier: string) {
-  try {
-    await checkAdminAuthorization()
-    
-    const adminClient = createServiceRoleClient()
-    const resolvedTier = newTier.toLowerCase()
-    
-    // 1. Update public.profiles table
-    const { error: dbError } = await adminClient
-      .from('profiles')
-      .update({ 
-        subscription_tier: resolvedTier,
-        updated_at: new Date().toISOString()
-      })
-      .eq('id', targetUserId)
-      
-    if (dbError) {
-      return { success: false, error: dbError.message }
-    }
-    
-    // 2. Update auth.users metadata for self-healing session fallback
-    const { error: authError } = await adminClient.auth.admin.updateUserById(targetUserId, {
-      user_metadata: { 
-        subscription_tier: resolvedTier,
-        intended_tier: resolvedTier 
-      }
-    })
-    
-    if (authError) {
-      console.warn('[Admin Override] Profile database tier updated, but auth metadata sync failed:', authError.message)
-    }
-    
-    revalidatePath('/dashboard')
-    return { success: true }
-  } catch (err: any) {
-    return { success: false, error: err.message || 'Server Action Failure' }
-  }
-}
-
 export async function resetUserPreviews(targetUserId: string) {
   try {
     await checkAdminAuthorization()

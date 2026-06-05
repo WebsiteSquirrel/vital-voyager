@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState, useTransition } from 'react'
-import { updateUserTier, resetUserPreviews } from './actions'
+import { resetUserPreviews } from './actions'
 
 interface Profile {
   id: string
@@ -16,14 +16,13 @@ interface Profile {
 }
 
 export function AdminDashboard({ initialProfiles }: { initialProfiles: Profile[] }) {
-  const [profiles, setProfiles] = useState<Profile[]>(initialProfiles)
   const [searchQuery, setSearchQuery] = useState('')
   const [isPending, startTransition] = useTransition()
   const [actionError, setActionError] = useState<string | null>(null)
   const [actionSuccess, setActionSuccess] = useState<string | null>(null)
 
   // Filter profiles based on search query
-  const filteredProfiles = profiles.filter(p => {
+  const filteredProfiles = initialProfiles.filter(p => {
     const query = searchQuery.toLowerCase()
     return (
       (p.full_name || '').toLowerCase().includes(query) ||
@@ -31,22 +30,6 @@ export function AdminDashboard({ initialProfiles }: { initialProfiles: Profile[]
       (p.phone || '').toLowerCase().includes(query)
     )
   })
-
-  const handleTierChange = async (userId: string, newTier: string) => {
-    setActionError(null)
-    setActionSuccess(null)
-    startTransition(async () => {
-      const res = await updateUserTier(userId, newTier)
-      if (res.success) {
-        setProfiles(prev =>
-          prev.map(p => (p.id === userId ? { ...p, subscription_tier: newTier } : p))
-        )
-        setActionSuccess(`Successfully updated traveler's plan to ${newTier.toUpperCase()}.`)
-      } else {
-        setActionError(res.error || 'Failed to update subscription tier.')
-      }
-    })
-  }
 
   const handleResetPreviews = async (userId: string, userName: string) => {
     if (!confirm(`Are you sure you want to reset monthly destination previews for ${userName}?`)) {
@@ -151,26 +134,18 @@ export function AdminDashboard({ initialProfiles }: { initialProfiles: Profile[]
                     </span>
                   </td>
                   <td style={{ padding: '16px' }}>
-                    <select
-                      value={p.subscription_tier || 'explorer'}
-                      onChange={e => handleTierChange(p.id, e.target.value)}
-                      disabled={isPending}
-                      style={{
-                        backgroundColor: '#0f1e35',
-                        border: '1px solid rgba(201, 168, 76, 0.3)',
-                        color: '#ffffff',
-                        padding: '6px 12px',
-                        fontSize: '12.5px',
-                        outline: 'none',
-                        fontFamily: 'Jost, Arial, sans-serif',
-                        cursor: 'pointer',
-                        borderRadius: '0px'
-                      }}
-                    >
-                      <option value="explorer">🛡️ EXPLORER</option>
-                      <option value="voyager">⛵ VOYAGER</option>
-                      <option value="elite">👑 ELITE VIP</option>
-                    </select>
+                    <span style={{ 
+                      fontSize: '11px', 
+                      color: p.subscription_tier === 'elite' ? '#c9a84c' : p.subscription_tier === 'voyager' ? '#ffffff' : 'rgba(255, 255, 255, 0.6)', 
+                      border: `1px solid ${p.subscription_tier === 'elite' ? '#c9a84c' : p.subscription_tier === 'voyager' ? 'rgba(255, 255, 255, 0.4)' : 'rgba(255, 255, 255, 0.15)'}`, 
+                      padding: '4px 10px',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.08em',
+                      fontWeight: p.subscription_tier === 'elite' ? 600 : 500,
+                      display: 'inline-block'
+                    }}>
+                      {p.subscription_tier === 'elite' ? '👑 ELITE VIP' : p.subscription_tier === 'voyager' ? '⛵ VOYAGER' : '🛡️ EXPLORER'}
+                    </span>
                   </td>
                   <td style={{ padding: '16px' }}>
                     <button
