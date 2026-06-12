@@ -3,6 +3,10 @@
  * prioritizing reverse-proxy headers (like X-Forwarded-Host) set by Webflow.
  */
 export function getHostFromHeaders(headers: { get: (name: string) => string | null }): string {
+  const wfOriginalHost = headers.get('x-wf-original-host')
+  if (wfOriginalHost) {
+    return wfOriginalHost.split(',')[0].trim()
+  }
   const forwardedHost = headers.get('x-forwarded-host')
   if (forwardedHost) {
     // If multiple proxies exist, take the first client-facing host
@@ -17,5 +21,10 @@ export function getHostFromHeaders(headers: { get: (name: string) => string | nu
 export function getBaseHost(headers: { get: (name: string) => string | null }): string {
   const host = getHostFromHeaders(headers)
   const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
-  return isLocal ? `http://${host}` : `https://${host}`
+  if (isLocal) {
+    return `http://${host}`
+  }
+  const wfProto = headers.get('x-wf-forwarded-proto') || headers.get('x-forwarded-proto')
+  const proto = wfProto || 'https'
+  return `${proto}://${host}`
 }
