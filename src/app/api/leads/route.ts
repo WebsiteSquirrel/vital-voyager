@@ -15,6 +15,14 @@ function getServiceRoleClient() {
   })
 }
 
+export async function GET(request: NextRequest) {
+  const headersObj: Record<string, string> = {}
+  request.headers.forEach((value, key) => {
+    headersObj[key] = value
+  })
+  return NextResponse.json(headersObj)
+}
+
 export async function POST(request: NextRequest) {
   try {
     const body = (await request.json()) as { email?: string; source?: string }
