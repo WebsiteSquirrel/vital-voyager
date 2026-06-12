@@ -99,6 +99,28 @@ export default async function AdminPage() {
     }
   })
 
+  // 4. Fetch prospective lead emails using administrative client (RLS bypass)
+  let initialLeads: any[] = []
+  try {
+    const { data: leadsData, error: leadsError } = await adminClient
+      .from('lead_emails')
+      .select('*')
+      .order('created_at', { ascending: false })
+
+    if (!leadsError && leadsData) {
+      initialLeads = leadsData.map((l: any) => ({
+        id: l.id,
+        email: l.email || '',
+        source: l.source || 'unknown_form',
+        created_at: l.created_at || ''
+      }))
+    } else if (leadsError) {
+      console.error('[Admin Panel] Failed to load lead emails:', leadsError.message)
+    }
+  } catch (err) {
+    console.error('[Admin Panel] Failed to query leads:', err)
+  }
+
   return (
     <div className={`${DEVLINK_SCOPE_CLASS} dashboard-wrapper`}>
       <Navbar />
@@ -112,7 +134,7 @@ export default async function AdminPage() {
               Review registered traveler files, manually update active subscription plans, or reset monthly destination preview metrics. All country dossier contents remain managed via the Webflow CMS.
             </p>
             
-            <AdminDashboard initialProfiles={initialProfiles} />
+            <AdminDashboard initialProfiles={initialProfiles} initialLeads={initialLeads} />
           </div>
         </div>
       </main>

@@ -72,3 +72,25 @@ export async function resetUserPreviews(targetUserId: string) {
     return { success: false, error: err.message || 'Server Action Failure' }
   }
 }
+
+export async function deleteLeadEmail(leadId: string) {
+  try {
+    await checkAdminAuthorization()
+    
+    const adminClient = createServiceRoleClient()
+    
+    const { error: deleteError } = await adminClient
+      .from('lead_emails')
+      .delete()
+      .eq('id', leadId)
+      
+    if (deleteError) {
+      return { success: false, error: deleteError.message }
+    }
+    
+    revalidatePath('/admin')
+    return { success: true }
+  } catch (err: any) {
+    return { success: false, error: err.message || 'Server Action Failure' }
+  }
+}
