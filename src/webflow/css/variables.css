@@ -12,9 +12,10 @@
   --_primitives---colors--navy-light: #1a2f4a;
   --_primitives---colors--white-grey: rgba(255, 255, 255, 0.7);
   --base-color-neutral--black\<deleted\|relume-variable-color-neutral-1\>: black;
+  --_ui-styles---radius--large: 0px;
+  --color-scheme-1--background: var(--_primitives---colors--white);
   --gold-dim: rgba(200, 169, 110, 0.15);
   --text-mid: #4a4a45;
-  --color-scheme-1--background: var(--_primitives---colors--white);
   --color-scheme-1--foreground: var(--_primitives---colors--neutral-lightest);
   --color-scheme-1--border: var(--_primitives---colors--neutral-darkest);
   --color-scheme-1--accent: var(--_primitives---colors--neutral-darkest);
@@ -43,7 +44,6 @@
   --_primitives---opacity--neutral-darkest-40: hsla(0, 0%, 0%, 0.4);
   --_primitives---opacity--neutral-darkest-50: hsla(0, 0%, 0%, 0.5);
   --_primitives---opacity--neutral-darkest-60: hsla(0, 0%, 0%, 0.6);
-  --_ui-styles---radius--large: 0px;
   --_ui-styles---radius--medium: 0px;
   --_ui-styles---radius--small: 0px;
   --_ui-styles---stroke--border-width: 1px;

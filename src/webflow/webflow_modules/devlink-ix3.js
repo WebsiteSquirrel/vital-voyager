@@ -6,45 +6,45 @@
  *   Webflow.push(readyFunction);
  */
 
-var go = Object.create;
+var yo = Object.create;
 var rt = Object.defineProperty;
-var ho = Object.getOwnPropertyDescriptor;
-var mo = Object.getOwnPropertyNames;
-var yo = Object.getPrototypeOf,
-  vo = Object.prototype.hasOwnProperty;
-var bo = (r, e, t) =>
-  e in r
-    ? rt(r, e, { enumerable: !0, configurable: !0, writable: !0, value: t })
-    : (r[e] = t);
-var m = (r, e) => () => (e || r((e = { exports: {} }).exports, e), e.exports);
-var To = (r, e, t, n) => {
+var vo = Object.getOwnPropertyDescriptor;
+var bo = Object.getOwnPropertyNames;
+var To = Object.getPrototypeOf,
+  wo = Object.prototype.hasOwnProperty;
+var So = (n, e, t) =>
+  e in n
+    ? rt(n, e, { enumerable: !0, configurable: !0, writable: !0, value: t })
+    : (n[e] = t);
+var m = (n, e) => () => (e || n((e = { exports: {} }).exports, e), e.exports);
+var Co = (n, e, t, r) => {
   if ((e && typeof e == "object") || typeof e == "function")
-    for (let i of mo(e))
-      !vo.call(r, i) &&
-        i !== t &&
-        rt(r, i, {
-          get: () => e[i],
-          enumerable: !(n = ho(e, i)) || n.enumerable,
+    for (let o of bo(e))
+      !wo.call(n, o) &&
+        o !== t &&
+        rt(n, o, {
+          get: () => e[o],
+          enumerable: !(r = vo(e, o)) || r.enumerable,
         });
-  return r;
+  return n;
 };
-var Jn = (r, e, t) => (
-  (t = r != null ? go(yo(r)) : {}),
-  To(
-    e || !r || !r.__esModule
-      ? rt(t, "default", { value: r, enumerable: !0 })
+var tr = (n, e, t) => (
+  (t = n != null ? yo(To(n)) : {}),
+  Co(
+    e || !n || !n.__esModule
+      ? rt(t, "default", { value: n, enumerable: !0 })
       : t,
-    r
+    n
   )
 );
-var fe = (r, e, t) => (bo(r, typeof e != "symbol" ? e + "" : e, t), t);
-var tr = m((lt) => {
+var fe = (n, e, t) => (So(n, typeof e != "symbol" ? e + "" : e, t), t);
+var rr = m((lt) => {
   "use strict";
   Object.defineProperty(lt, "__esModule", { value: !0 });
-  function wo(r, e) {
-    for (var t in e) Object.defineProperty(r, t, { enumerable: !0, get: e[t] });
+  function Eo(n, e) {
+    for (var t in e) Object.defineProperty(n, t, { enumerable: !0, get: e[t] });
   }
-  wo(lt, {
+  Eo(lt, {
     CORE_OPERATORS: function () {
       return st;
     },
@@ -52,16 +52,16 @@ var tr = m((lt) => {
       return at;
     },
     DEFAULT_CUSTOM_EASE: function () {
-      return Mo;
+      return _o;
     },
     EASE_DEFAULTS: function () {
-      return er;
+      return nr;
     },
     RELATIONSHIP_TYPES: function () {
       return ct;
     },
     STANDARD_TRIGGER_ALLOWED_CONTROLS: function () {
-      return Ao;
+      return Io;
     },
     TimelineControlType: function () {
       return it;
@@ -70,36 +70,36 @@ var tr = m((lt) => {
       return ot;
     },
     isValidControlType: function () {
-      return Co;
+      return Mo;
     },
     tweenTypeFromName: function () {
-      return So;
+      return Ao;
     },
     tweenTypeToName: function () {
-      return Eo;
+      return Oo;
     },
   });
   var it;
-  (function (r) {
-    (r.STANDARD = "standard"),
-      (r.SCROLL = "scroll"),
-      (r.LOAD = "load"),
-      (r.CONTINUOUS = "continuous");
+  (function (n) {
+    (n.STANDARD = "standard"),
+      (n.SCROLL = "scroll"),
+      (n.LOAD = "load"),
+      (n.CONTINUOUS = "continuous");
   })(it || (it = {}));
-  function Co(r) {
+  function Mo(n) {
     return (
-      r === "standard" || r === "scroll" || r === "load" || r === "continuous"
+      n === "standard" || n === "scroll" || n === "load" || n === "continuous"
     );
   }
   var ot;
-  (function (r) {
-    (r[(r.To = 0)] = "To"),
-      (r[(r.From = 1)] = "From"),
-      (r[(r.FromTo = 2)] = "FromTo"),
-      (r[(r.Set = 3)] = "Set");
+  (function (n) {
+    (n[(n.To = 0)] = "To"),
+      (n[(n.From = 1)] = "From"),
+      (n[(n.FromTo = 2)] = "FromTo"),
+      (n[(n.Set = 3)] = "Set");
   })(ot || (ot = {}));
-  function So(r) {
-    switch (r) {
+  function Ao(n) {
+    switch (n) {
       case "to":
         return 0;
       case "from":
@@ -110,8 +110,8 @@ var tr = m((lt) => {
         return 3;
     }
   }
-  function Eo(r) {
-    switch (r) {
+  function Oo(n) {
+    switch (n) {
       case 0:
         return "to";
       case 1:
@@ -125,25 +125,25 @@ var tr = m((lt) => {
     }
   }
   var st;
-  (function (r) {
-    (r.AND = "wf:and"), (r.OR = "wf:or");
+  (function (n) {
+    (n.AND = "wf:and"), (n.OR = "wf:or");
   })(st || (st = {}));
   var at;
-  (function (r) {
-    r[(r.DURATION = 0.5)] = "DURATION";
+  (function (n) {
+    n[(n.DURATION = 0.5)] = "DURATION";
   })(at || (at = {}));
   var ct;
-  (function (r) {
-    (r.NONE = "none"),
-      (r.WITHIN = "within"),
-      (r.DIRECT_CHILD_OF = "direct-child-of"),
-      (r.CONTAINS = "contains"),
-      (r.DIRECT_PARENT_OF = "direct-parent-of"),
-      (r.NEXT_TO = "next-to"),
-      (r.NEXT_SIBLING_OF = "next-sibling-of"),
-      (r.PREV_SIBLING_OF = "prev-sibling-of");
+  (function (n) {
+    (n.NONE = "none"),
+      (n.WITHIN = "within"),
+      (n.DIRECT_CHILD_OF = "direct-child-of"),
+      (n.CONTAINS = "contains"),
+      (n.DIRECT_PARENT_OF = "direct-parent-of"),
+      (n.NEXT_TO = "next-to"),
+      (n.NEXT_SIBLING_OF = "next-sibling-of"),
+      (n.PREV_SIBLING_OF = "prev-sibling-of");
   })(ct || (ct = {}));
-  var er = {
+  var nr = {
       back: { type: "back", curve: "out", power: 1.7 },
       elastic: { type: "elastic", curve: "out", amplitude: 1, period: 0.3 },
       steps: { type: "steps", stepCount: 6 },
@@ -179,8 +179,8 @@ var tr = m((lt) => {
         bezierCurve: "M0,160 C40,160 24,96 80,96 136,96 120,0 160,0",
       },
     },
-    Mo = er.back,
-    Ao = [
+    _o = nr.back,
+    Io = [
       "restart",
       "play",
       "reverse",
@@ -192,16 +192,16 @@ var tr = m((lt) => {
       "none",
     ];
 });
-var nr = m((ut) => {
+var ir = m((ut) => {
   "use strict";
   Object.defineProperty(ut, "__esModule", { value: !0 });
   Object.defineProperty(ut, "RuntimeBuilder", {
     enumerable: !0,
     get: function () {
-      return Oo;
+      return Ro;
     },
   });
-  var Oo = class {
+  var Ro = class {
     baseInfo;
     extensions = [];
     lifecycle = {};
@@ -209,48 +209,48 @@ var nr = m((ut) => {
       this.baseInfo = e;
     }
     addTrigger(e, t) {
-      let n = `${this.baseInfo.namespace}:${e}`;
+      let r = `${this.baseInfo.namespace}:${e}`;
       return (
         this.extensions.push({
           extensionPoint: "trigger",
-          id: n,
-          triggerType: n,
+          id: r,
+          triggerType: r,
           implementation: t,
         }),
         this
       );
     }
     addAction(e, t) {
-      let n = `${this.baseInfo.namespace}:${e}`;
+      let r = `${this.baseInfo.namespace}:${e}`;
       return (
         this.extensions.push({
           extensionPoint: "action",
-          id: n,
-          actionType: n,
+          id: r,
+          actionType: r,
           implementation: t,
         }),
         this
       );
     }
     addTargetResolver(e, t) {
-      let n = `${this.baseInfo.namespace}:${e}`;
+      let r = `${this.baseInfo.namespace}:${e}`;
       return (
         this.extensions.push({
           extensionPoint: "targetResolver",
-          id: n,
-          resolverType: n,
+          id: r,
+          resolverType: r,
           implementation: t,
         }),
         this
       );
     }
     addCondition(e, t) {
-      let n = `${this.baseInfo.namespace}:${e}`;
+      let r = `${this.baseInfo.namespace}:${e}`;
       return (
         this.extensions.push({
           extensionPoint: "condition",
-          id: n,
-          conditionType: n,
+          id: r,
+          conditionType: r,
           implementation: t,
         }),
         this
@@ -288,27 +288,27 @@ var nr = m((ut) => {
     }
   };
 });
-var sr = m((dt) => {
+var cr = m((dt) => {
   "use strict";
   Object.defineProperty(dt, "__esModule", { value: !0 });
-  function _o(r, e) {
-    for (var t in e) Object.defineProperty(r, t, { enumerable: !0, get: e[t] });
+  function xo(n, e) {
+    for (var t in e) Object.defineProperty(n, t, { enumerable: !0, get: e[t] });
   }
-  _o(dt, {
+  xo(dt, {
     ConditionCategoryBuilder: function () {
-      return or;
+      return ar;
     },
     DesignBuilder: function () {
-      return Po;
+      return No;
     },
     TargetCategoryBuilder: function () {
-      return rr;
+      return or;
     },
     TriggerCategoryBuilder: function () {
-      return ir;
+      return sr;
     },
   });
-  var Io = class {
+  var Po = class {
       categoryBuilder;
       groupConfig;
       properties;
@@ -317,11 +317,11 @@ var sr = m((dt) => {
           (this.groupConfig = t),
           (this.properties = []);
       }
-      addProperty(e, t, n) {
+      addProperty(e, t, r) {
         return (
           this.properties.push({
             id: e,
-            schema: { ...t, description: n?.description || t.description },
+            schema: { ...t, description: r?.description || t.description },
           }),
           this
         );
@@ -340,7 +340,7 @@ var sr = m((dt) => {
         return { ...this.groupConfig, properties: this.properties };
       }
     },
-    Ro = class {
+    ko = class {
       categoryId;
       config;
       displayGroups;
@@ -355,7 +355,7 @@ var sr = m((dt) => {
         return (
           this.currentGroupBuilder &&
             this.finalizeGroup(this.currentGroupBuilder.getGroupData()),
-          (this.currentGroupBuilder = new Io(this, e)),
+          (this.currentGroupBuilder = new Po(this, e)),
           this.currentGroupBuilder
         );
       }
@@ -378,7 +378,7 @@ var sr = m((dt) => {
         };
       }
     },
-    rr = class {
+    or = class {
       categoryId;
       config;
       targets;
@@ -397,7 +397,7 @@ var sr = m((dt) => {
         };
       }
     },
-    ir = class {
+    sr = class {
       categoryId;
       config;
       triggers;
@@ -416,7 +416,7 @@ var sr = m((dt) => {
         };
       }
     },
-    or = class {
+    ar = class {
       categoryId;
       config;
       conditions;
@@ -435,7 +435,7 @@ var sr = m((dt) => {
         };
       }
     },
-    Po = class {
+    No = class {
       baseInfo;
       categories = new Map();
       targetCategories = new Map();
@@ -447,26 +447,26 @@ var sr = m((dt) => {
         this.baseInfo = e;
       }
       addCategory(e, t = {}) {
-        let n = new Ro(e, t);
-        return this.categories.set(e, n), n;
+        let r = new ko(e, t);
+        return this.categories.set(e, r), r;
       }
       addTargetCategory(e, t) {
-        let n = new rr(e, t);
-        return this.targetCategories.set(e, n), n;
+        let r = new or(e, t);
+        return this.targetCategories.set(e, r), r;
       }
       addTriggerCategory(e, t) {
-        let n = new ir(e, t);
-        return this.triggerCategories.set(e, n), n;
+        let r = new sr(e, t);
+        return this.triggerCategories.set(e, r), r;
       }
       addConditionCategory(e, t) {
-        let n = new or(e, t);
-        return this.conditionCategories.set(e, n), n;
+        let r = new ar(e, t);
+        return this.conditionCategories.set(e, r), r;
       }
       addActionPreset(e, t) {
-        let n = `${this.baseInfo.namespace}:${e}`;
+        let r = `${this.baseInfo.namespace}:${e}`;
         return (
-          this.actionPresets.set(n, {
-            id: n,
+          this.actionPresets.set(r, {
+            id: r,
             name: t.name,
             description: t.description,
             icon: t.icon,
@@ -490,12 +490,12 @@ var sr = m((dt) => {
         for (let [, s] of this.categories) e.push(s.getDefinition());
         let t = [];
         for (let [, s] of this.targetCategories) t.push(s.getDefinition());
-        let n = [];
-        for (let [, s] of this.triggerCategories) n.push(s.getDefinition());
-        let i = [];
-        for (let [, s] of this.conditionCategories) i.push(s.getDefinition());
+        let r = [];
+        for (let [, s] of this.triggerCategories) r.push(s.getDefinition());
         let o = [];
-        for (let [, s] of this.actionPresets) o.push(s);
+        for (let [, s] of this.conditionCategories) o.push(s.getDefinition());
+        let i = [];
+        for (let [, s] of this.actionPresets) i.push(s);
         return {
           namespace: this.baseInfo.namespace,
           pluginId: this.baseInfo.pluginId,
@@ -504,25 +504,25 @@ var sr = m((dt) => {
           description: this.baseInfo.description,
           categories: e.length > 0 ? e : void 0,
           targetCategories: t.length > 0 ? t : void 0,
-          triggerCategories: n.length > 0 ? n : void 0,
-          conditionCategories: i.length > 0 ? i : void 0,
-          actionPresets: o.length > 0 ? o : void 0,
+          triggerCategories: r.length > 0 ? r : void 0,
+          conditionCategories: o.length > 0 ? o : void 0,
+          actionPresets: i.length > 0 ? i : void 0,
           reducerHooks:
             this.reducerHooks.length > 0 ? [...this.reducerHooks] : void 0,
         };
       }
     };
 });
-var ar = m((ft) => {
+var lr = m((ft) => {
   "use strict";
   Object.defineProperty(ft, "__esModule", { value: !0 });
   Object.defineProperty(ft, "TransformBuilder", {
     enumerable: !0,
     get: function () {
-      return xo;
+      return Fo;
     },
   });
-  var xo = class {
+  var Fo = class {
     baseInfo;
     triggerTransforms = new Map();
     targetTransforms = new Map();
@@ -535,8 +535,8 @@ var ar = m((ft) => {
       return (
         this.targetTransforms.set(
           this.createExtensionKey(e),
-          function (i, o, s) {
-            return t(i, o, s);
+          function (o, i, s) {
+            return t(o, i, s);
           }
         ),
         this
@@ -546,8 +546,8 @@ var ar = m((ft) => {
       return (
         this.triggerTransforms.set(
           this.createExtensionKey(e),
-          function (i, o, s) {
-            return t(i, o, s);
+          function (o, i, s) {
+            return t(o, i, s);
           }
         ),
         this
@@ -557,8 +557,8 @@ var ar = m((ft) => {
       return (
         this.conditionTransforms.set(
           this.createExtensionKey(e),
-          function (i, o, s) {
-            return t(i, o, s);
+          function (o, i, s) {
+            return t(o, i, s);
           }
         ),
         this
@@ -568,8 +568,8 @@ var ar = m((ft) => {
       return (
         this.actionTransforms.set(
           this.createExtensionKey(e),
-          function (i, o, s) {
-            return t(i, o, s);
+          function (o, i, s) {
+            return t(o, i, s);
           }
         ),
         this
@@ -593,17 +593,17 @@ var ar = m((ft) => {
     }
   };
 });
-var lr = m((cr) => {
+var dr = m((ur) => {
   "use strict";
-  Object.defineProperty(cr, "__esModule", { value: !0 });
+  Object.defineProperty(ur, "__esModule", { value: !0 });
 });
-var X = m((re) => {
+var X = m((ie) => {
   "use strict";
-  Object.defineProperty(re, "__esModule", { value: !0 });
-  function ko(r, e) {
-    for (var t in e) Object.defineProperty(r, t, { enumerable: !0, get: e[t] });
+  Object.defineProperty(ie, "__esModule", { value: !0 });
+  function Lo(n, e) {
+    for (var t in e) Object.defineProperty(n, t, { enumerable: !0, get: e[t] });
   }
-  ko(re, {
+  Lo(ie, {
     CORE_OPERATORS: function () {
       return H.CORE_OPERATORS;
     },
@@ -638,134 +638,134 @@ var X = m((re) => {
       return H.tweenTypeToName;
     },
   });
-  var H = tr();
-  xe(nr(), re);
-  xe(sr(), re);
-  xe(ar(), re);
-  xe(lr(), re);
-  function xe(r, e) {
+  var H = rr();
+  ke(ir(), ie);
+  ke(cr(), ie);
+  ke(lr(), ie);
+  ke(dr(), ie);
+  function ke(n, e) {
     return (
-      Object.keys(r).forEach(function (t) {
+      Object.keys(n).forEach(function (t) {
         t !== "default" &&
           !Object.prototype.hasOwnProperty.call(e, t) &&
           Object.defineProperty(e, t, {
             enumerable: !0,
             get: function () {
-              return r[t];
+              return n[t];
             },
           });
       }),
-      r
+      n
     );
   }
 });
 var pe = m((pt) => {
   "use strict";
   Object.defineProperty(pt, "__esModule", { value: !0 });
-  function No(r, e) {
-    for (var t in e) Object.defineProperty(r, t, { enumerable: !0, get: e[t] });
+  function Do(n, e) {
+    for (var t in e) Object.defineProperty(n, t, { enumerable: !0, get: e[t] });
   }
-  No(pt, {
+  Do(pt, {
     EASING_NAMES: function () {
-      return qo;
+      return Go;
     },
     buildCustomEaseId: function () {
-      return Uo;
+      return Ho;
     },
     buildEaseContextId: function () {
-      return Vo;
+      return $o;
     },
     debounce: function () {
-      return Bo;
+      return Uo;
     },
     defaultSplitClass: function () {
-      return Do;
+      return Vo;
     },
     isValidControlType: function () {
-      return Fo;
+      return Bo;
     },
     throttle: function () {
-      return jo;
+      return qo;
     },
     toSeconds: function () {
-      return Lo;
+      return jo;
     },
   });
-  var ke = X();
-  function Fo(r) {
+  var Ne = X();
+  function Bo(n) {
     return (
-      r === ke.TimelineControlType.STANDARD ||
-      r === ke.TimelineControlType.SCROLL ||
-      r === ke.TimelineControlType.LOAD ||
-      r === ke.TimelineControlType.CONTINUOUS
+      n === Ne.TimelineControlType.STANDARD ||
+      n === Ne.TimelineControlType.SCROLL ||
+      n === Ne.TimelineControlType.LOAD ||
+      n === Ne.TimelineControlType.CONTINUOUS
     );
   }
-  function Lo(r) {
-    return typeof r == "string" ? parseFloat(r) / 1e3 : r;
+  function jo(n) {
+    return typeof n == "string" ? parseFloat(n) / 1e3 : n;
   }
-  function Do(r) {
-    return `gsap_split_${r}++`;
+  function Vo(n) {
+    return `gsap_split_${n}++`;
   }
-  var Bo = (
-      r,
+  var Uo = (
+      n,
       e = 0,
-      { leading: t = !1, trailing: n = !0, maxWait: i } = {}
+      { leading: t = !1, trailing: r = !0, maxWait: o } = {}
     ) => {
-      let o,
+      let i,
         s = 0,
         a,
         c,
         l = () => {
-          (s = 0), (o = void 0), n && r.apply(a, c);
+          (s = 0), (i = void 0), r && n.apply(a, c);
         };
       function u(...d) {
-        (a = this), (c = d), s || ((s = performance.now()), t && r.apply(a, c));
+        (a = this), (c = d), s || ((s = performance.now()), t && n.apply(a, c));
         let f = performance.now() - s;
-        if (i && f >= i) {
-          clearTimeout(o), l();
+        if (o && f >= o) {
+          clearTimeout(i), l();
           return;
         }
-        clearTimeout(o), (o = setTimeout(l, e));
+        clearTimeout(i), (i = setTimeout(l, e));
       }
       return (
         (u.cancel = () => {
-          clearTimeout(o), (o = void 0), (s = 0);
+          clearTimeout(i), (i = void 0), (s = 0);
         }),
         u
       );
     },
-    jo = (r, e = 0, { leading: t = !0, trailing: n = !0, maxWait: i } = {}) => {
-      let o = 0,
+    qo = (n, e = 0, { leading: t = !0, trailing: r = !0, maxWait: o } = {}) => {
+      let i = 0,
         s,
         a,
         c,
         l = (d) => {
-          (o = d), (s = void 0), r.apply(a, c);
+          (i = d), (s = void 0), n.apply(a, c);
         };
       function u(...d) {
         let f = performance.now();
-        !o && !t && (o = f);
-        let g = e - (f - o);
+        !i && !t && (i = f);
+        let g = e - (f - i);
         (a = this),
           (c = d),
-          g <= 0 || (i && f - o >= i)
+          g <= 0 || (o && f - i >= o)
             ? (s && (clearTimeout(s), (s = void 0)), l(f))
-            : n && !s && (s = setTimeout(() => l(performance.now()), g));
+            : r && !s && (s = setTimeout(() => l(performance.now()), g));
       }
       return (
         (u.cancel = () => {
-          clearTimeout(s), (s = void 0), (o = 0);
+          clearTimeout(s), (s = void 0), (i = 0);
         }),
         u
       );
     };
-  function Vo(r, e) {
-    return `${r}-${e}`;
+  function $o(n, e) {
+    return `${n}-${e}`;
   }
-  function Uo(r, e) {
-    return e ? `${r}-${e}` : r;
+  function Ho(n, e) {
+    return e ? `${n}-${e}` : n;
   }
-  var qo = [
+  var Go = [
     "none",
     "power1.in",
     "power1.out",
@@ -799,18 +799,18 @@ var pe = m((pt) => {
     "sine.inOut",
   ];
 });
-var ur = m((gt) => {
+var fr = m((gt) => {
   "use strict";
   Object.defineProperty(gt, "__esModule", { value: !0 });
   Object.defineProperty(gt, "EventManager", {
     enumerable: !0,
     get: function () {
-      return $o;
+      return zo;
     },
   });
-  var Te = pe(),
+  var we = pe(),
     Z,
-    $o =
+    zo =
       ((Z = class {
         elementHandlers = new WeakMap();
         eventTypeHandlers = new Map();
@@ -826,19 +826,19 @@ var ur = m((gt) => {
         static getInstance() {
           return Z.instance || (Z.instance = new Z()), Z.instance;
         }
-        addEventListener(e, t, n, i) {
+        addEventListener(e, t, r, o) {
           try {
-            let o = i?.kind === "custom",
+            let i = o?.kind === "custom",
               s = {
-                ...(o ? { delegate: !1, passive: !0, batch: !1 } : Go[t] || {}),
-                ...i,
-                errorHandler: i?.errorHandler || this.defaultErrorHandler,
+                ...(i ? { delegate: !1, passive: !0, batch: !1 } : Yo[t] || {}),
+                ...o,
+                errorHandler: o?.errorHandler || this.defaultErrorHandler,
               };
-            if (!o && t === "load" && "complete" in e && e.complete)
+            if (!i && t === "load" && "complete" in e && e.complete)
               return (
                 setTimeout(() => {
                   try {
-                    n(new Event("load"), e);
+                    r(new Event("load"), e);
                   } catch (u) {
                     s.errorHandler?.(u, new Event("load"));
                   }
@@ -847,48 +847,48 @@ var ur = m((gt) => {
               );
             if (!e || !e.addEventListener)
               throw new Error("Invalid element provided to addEventListener");
-            let a = this.createWrappedHandler(n, s, e),
-              c = this.registerHandler(e, t, n, a.handler, s, o, a.cleanup);
-            if (o)
+            let a = this.createWrappedHandler(r, s, e),
+              c = this.registerHandler(e, t, r, a.handler, s, i, a.cleanup);
+            if (i)
               return () => {
-                this.removeHandler(e, t, n, !0), c.cleanup?.();
+                this.removeHandler(e, t, r, !0), c.cleanup?.();
               };
             let l = new AbortController();
             return (
               this.ensureDelegatedHandler(t),
               s.delegate ||
-                (Ho(s) || e).addEventListener(t, c.wrappedHandler, {
+                (Wo(s) || e).addEventListener(t, c.wrappedHandler, {
                   passive: s.passive,
                   signal: l.signal,
                 }),
               () => {
-                l.abort(), this.removeHandler(e, t, n, !1);
+                l.abort(), this.removeHandler(e, t, r, !1);
               }
             );
-          } catch (o) {
-            return i?.errorHandler?.(o, new Event(t)), () => {};
+          } catch (i) {
+            return o?.errorHandler?.(i, new Event(t)), () => {};
           }
         }
-        emit(e, t, n, i) {
+        emit(e, t, r, o) {
           try {
-            let o = this.customEventTypes.get(e);
-            if (!o?.size) return;
+            let i = this.customEventTypes.get(e);
+            if (!i?.size) return;
             let s = new CustomEvent(e, {
               detail: t,
-              bubbles: i?.bubbles ?? !0,
+              bubbles: o?.bubbles ?? !0,
               cancelable: !0,
             });
-            for (let a of o)
-              if (!n || n === a.element || a.element.contains(n))
+            for (let a of i)
+              if (!r || r === a.element || a.element.contains(r))
                 try {
                   a.wrappedHandler(s);
                 } catch (c) {
                   console.error(`[EventManager] Error emitting ${e}:`, c);
                 }
-          } catch (o) {
+          } catch (i) {
             console.error(
               `[EventManager] Error emitting custom event ${e}:`,
-              o
+              i
             );
           }
         }
@@ -907,29 +907,29 @@ var ur = m((gt) => {
             this.eventTypeHandlers.clear(),
             this.customEventTypes.clear();
         }
-        createWrappedHandler(e, t, n) {
-          let i = (o) => {
+        createWrappedHandler(e, t, r) {
+          let o = (i) => {
             try {
               let s =
                 t.target === "window"
                   ? window
                   : t.target === "document"
                   ? document
-                  : n;
-              e(o, s);
+                  : r;
+              e(i, s);
             } catch (s) {
-              (t.errorHandler || this.defaultErrorHandler)(s, o);
+              (t.errorHandler || this.defaultErrorHandler)(s, i);
             }
           };
           if (t.batch) {
-            let o = (s) => {
+            let i = (s) => {
               let a = s.type || "unknown";
               this.batchedEvents.has(a) || this.batchedEvents.set(a, []),
                 this.batchedEvents
                   .get(a)
                   .push({
                     event: s,
-                    target: n,
+                    target: r,
                     timestamp: s.timeStamp || performance.now(),
                   }),
                 this.batchFrameId == null &&
@@ -938,52 +938,52 @@ var ur = m((gt) => {
                   ));
             };
             if (t.throttleMs && t.throttleMs > 0) {
-              let s = (0, Te.throttle)(i, t.throttleMs);
-              return { handler: o, cleanup: s.cancel };
+              let s = (0, we.throttle)(o, t.throttleMs);
+              return { handler: i, cleanup: s.cancel };
             }
             if (t.debounceMs && t.debounceMs > 0) {
-              let s = (0, Te.debounce)(i, t.debounceMs);
-              return { handler: o, cleanup: s.cancel };
+              let s = (0, we.debounce)(o, t.debounceMs);
+              return { handler: i, cleanup: s.cancel };
             }
-            return { handler: o };
+            return { handler: i };
           }
           if (t.throttleMs && t.throttleMs > 0) {
-            let o = (0, Te.throttle)(i, t.throttleMs);
+            let i = (0, we.throttle)(o, t.throttleMs);
             if (t.debounceMs && t.debounceMs > 0) {
-              let s = (0, Te.debounce)(o, t.debounceMs);
+              let s = (0, we.debounce)(i, t.debounceMs);
               return {
                 handler: s,
                 cleanup: () => {
-                  s.cancel?.(), o.cancel?.();
+                  s.cancel?.(), i.cancel?.();
                 },
               };
             }
-            return { handler: o, cleanup: o.cancel };
+            return { handler: i, cleanup: i.cancel };
           }
           if (t.debounceMs && t.debounceMs > 0) {
-            let o = (0, Te.debounce)(i, t.debounceMs);
-            return { handler: o, cleanup: o.cancel };
+            let i = (0, we.debounce)(o, t.debounceMs);
+            return { handler: i, cleanup: i.cancel };
           }
-          return { handler: i };
+          return { handler: o };
         }
         processBatchedEvents() {
           if (this.batchFrameId === null) return;
           this.batchFrameId = null;
           let e = performance.now();
-          for (let [t, n] of this.batchedEvents) {
-            let i = this.eventTypeHandlers.get(t);
-            if (!i?.size) continue;
-            let o = n.filter((a) => e - a.timestamp < this.defaultMaxBatchAge);
-            if (!o.length) continue;
-            o.sort((a, c) => a.timestamp - c.timestamp);
+          for (let [t, r] of this.batchedEvents) {
+            let o = this.eventTypeHandlers.get(t);
+            if (!o?.size) continue;
+            let i = r.filter((a) => e - a.timestamp < this.defaultMaxBatchAge);
+            if (!i.length) continue;
+            i.sort((a, c) => a.timestamp - c.timestamp);
             let s =
-              o.length <= this.defaultMaxBatchSize
-                ? o
-                : o.slice(-this.defaultMaxBatchSize);
+              i.length <= this.defaultMaxBatchSize
+                ? i
+                : i.slice(-this.defaultMaxBatchSize);
             for (let { event: a, target: c } of s) {
               let l = a;
               (l.batchTimestamp = e), (l.batchSize = s.length);
-              for (let u of i)
+              for (let u of o)
                 try {
                   (u.config.delegate ||
                     u.config.target === "window" ||
@@ -1001,13 +1001,13 @@ var ur = m((gt) => {
         ensureDelegatedHandler(e) {
           if (this.delegatedHandlers.has(e)) return;
           let t = new AbortController(),
-            n = (o) => {
+            r = (i) => {
               let s = this.eventTypeHandlers.get(e);
               if (!s?.size) return;
-              let a = o.composedPath
-                ? o.composedPath()
-                : o.target
-                ? [o.target]
+              let a = i.composedPath
+                ? i.composedPath()
+                : i.target
+                ? [i.target]
                 : [];
               for (let c of a)
                 if (c instanceof Element) {
@@ -1015,15 +1015,15 @@ var ur = m((gt) => {
                     if (!l.config.delegate) continue;
                     if (l.element === c || l.element.contains(c))
                       try {
-                        l.wrappedHandler(o);
+                        l.wrappedHandler(i);
                       } catch (d) {
                         console.error(`[EventDelegator] Error for ${e}:`, d);
                       }
                   }
-                  if (!o.bubbles) break;
+                  if (!i.bubbles) break;
                 }
             },
-            i = [
+            o = [
               "focus",
               "blur",
               "focusin",
@@ -1031,19 +1031,19 @@ var ur = m((gt) => {
               "mouseenter",
               "mouseleave",
             ].includes(e);
-          document.addEventListener(e, n, {
+          document.addEventListener(e, r, {
             passive: !1,
-            capture: i,
+            capture: o,
             signal: t.signal,
           }),
-            this.delegatedHandlers.set(e, { handler: n, controller: t });
+            this.delegatedHandlers.set(e, { handler: r, controller: t });
         }
-        registerHandler(e, t, n, i, o, s, a) {
+        registerHandler(e, t, r, o, i, s, a) {
           let c = {
             element: e,
-            originalHandler: n,
-            wrappedHandler: i,
-            config: o,
+            originalHandler: r,
+            wrappedHandler: o,
+            config: i,
             cleanup: a,
           };
           if (s) {
@@ -1057,30 +1057,30 @@ var ur = m((gt) => {
           }
           return c;
         }
-        removeHandler(e, t, n, i) {
-          if (i) {
-            let o = this.customEventTypes.get(t);
-            if (!o?.size) return;
-            for (let s of o)
-              if (s.element === e && s.originalHandler === n) {
-                o.delete(s),
-                  o.size || this.customEventTypes.delete(t),
+        removeHandler(e, t, r, o) {
+          if (o) {
+            let i = this.customEventTypes.get(t);
+            if (!i?.size) return;
+            for (let s of i)
+              if (s.element === e && s.originalHandler === r) {
+                i.delete(s),
+                  i.size || this.customEventTypes.delete(t),
                   s.cleanup?.();
                 break;
               }
           } else {
-            let o = this.eventTypeHandlers.get(t);
-            if (!o?.size) return;
+            let i = this.eventTypeHandlers.get(t);
+            if (!i?.size) return;
             let s = this.elementHandlers.get(e);
             if (!s?.size) return;
             let a;
             for (let c of s)
-              if (c.originalHandler === n) {
+              if (c.originalHandler === r) {
                 a = c;
                 break;
               }
             if (a) {
-              if ((s.delete(a), o.delete(a), !o.size)) {
+              if ((s.delete(a), i.delete(a), !i.size)) {
                 this.eventTypeHandlers.delete(t);
                 let c = this.delegatedHandlers.get(t);
                 c && (c.controller.abort(), this.delegatedHandlers.delete(t));
@@ -1092,14 +1092,14 @@ var ur = m((gt) => {
       }),
       fe(Z, "instance"),
       Z);
-  function Ho(r) {
-    return r.target === "window"
+  function Wo(n) {
+    return n.target === "window"
       ? window
-      : r.target === "document"
+      : n.target === "document"
       ? document
       : null;
   }
-  var Go = {
+  var Yo = {
     load: { delegate: !1, passive: !0 },
     DOMContentLoaded: { target: "document", passive: !0 },
     readystatechange: { target: "document", passive: !0 },
@@ -1183,25 +1183,25 @@ var ur = m((gt) => {
 var mt = m((ht) => {
   "use strict";
   Object.defineProperty(ht, "__esModule", { value: !0 });
-  function zo(r, e) {
-    for (var t in e) Object.defineProperty(r, t, { enumerable: !0, get: e[t] });
+  function Xo(n, e) {
+    for (var t in e) Object.defineProperty(n, t, { enumerable: !0, get: e[t] });
   }
-  zo(ht, {
+  Xo(ht, {
     convertEaseConfigToGSAP: function () {
-      return fr;
+      return gr;
     },
     convertEaseConfigToLinear: function () {
-      return Yo;
+      return Qo;
     },
     isAdvancedEase: function () {
-      return Xo;
+      return Ko;
     },
     isBasicEase: function () {
-      return Zo;
+      return Jo;
     },
   });
-  var we = pe();
-  function dr() {
+  var Se = pe();
+  function pr() {
     return {
       gsap: window.gsap,
       CustomEase: window.CustomEase,
@@ -1209,62 +1209,62 @@ var mt = m((ht) => {
       CustomBounce: window.CustomBounce,
     };
   }
-  function fr(r, e = dr(), t) {
-    return r == null
+  function gr(n, e = pr(), t) {
+    return n == null
       ? "none"
-      : typeof r == "number"
-      ? we.EASING_NAMES[r] || "none"
-      : Wo(r, e, t);
+      : typeof n == "number"
+      ? Se.EASING_NAMES[n] || "none"
+      : Zo(n, e, t);
   }
-  function Wo(r, e, t) {
-    switch (r.type) {
+  function Zo(n, e, t) {
+    switch (n.type) {
       case "back":
-        return `back.${r.curve}(${r.power})`;
+        return `back.${n.curve}(${n.power})`;
       case "elastic":
-        return `elastic.${r.curve}(${r.amplitude}, ${r.period})`;
+        return `elastic.${n.curve}(${n.amplitude}, ${n.period})`;
       case "steps":
-        return `steps(${r.stepCount})`;
+        return `steps(${n.stepCount})`;
       case "rough": {
         let {
-          templateCurve: n,
-          points: i,
-          strength: o,
+          templateCurve: r,
+          points: o,
+          strength: i,
           taper: s,
           randomizePoints: a,
           clampPoints: c,
-        } = r;
-        return `rough({ template: ${n}, strength: ${o}, points: ${i}, taper: ${s}, randomize: ${a}, clamp: ${c} })`;
+        } = n;
+        return `rough({ template: ${r}, strength: ${i}, points: ${o}, taper: ${s}, randomize: ${a}, clamp: ${c} })`;
       }
       case "slowMo":
-        return `slow(${r.linearRatio}, ${r.power}, ${r.yoyoMode})`;
+        return `slow(${n.linearRatio}, ${n.power}, ${n.yoyoMode})`;
       case "expoScale":
-        return `expoScale(${r.startingScale}, ${r.endingScale}, ${r.templateCurve})`;
+        return `expoScale(${n.startingScale}, ${n.endingScale}, ${n.templateCurve})`;
       case "customWiggle": {
-        let { CustomWiggle: n } = e;
-        return n
-          ? n.create((0, we.buildCustomEaseId)("customIX3Wiggle", t), {
-              wiggles: r.wiggles,
-              type: r.wiggleType,
+        let { CustomWiggle: r } = e;
+        return r
+          ? r.create((0, Se.buildCustomEaseId)("customIX3Wiggle", t), {
+              wiggles: n.wiggles,
+              type: n.wiggleType,
             })
           : null;
       }
       case "customBounce": {
-        let { CustomBounce: n } = e;
-        return n
-          ? n.create((0, we.buildCustomEaseId)("customIX3Bounce", t), {
-              strength: r.strength,
-              endAtStart: r.endAtStart,
-              squash: r.squash,
-              squashID: (0, we.buildCustomEaseId)("customIX3Squash", t),
+        let { CustomBounce: r } = e;
+        return r
+          ? r.create((0, Se.buildCustomEaseId)("customIX3Bounce", t), {
+              strength: n.strength,
+              endAtStart: n.endAtStart,
+              squash: n.squash,
+              squashID: (0, Se.buildCustomEaseId)("customIX3Squash", t),
             })
           : null;
       }
       case "customEase": {
-        let { CustomEase: n } = e;
-        return n
-          ? n.create(
-              (0, we.buildCustomEaseId)("customIX3Ease", t),
-              r.bezierCurve
+        let { CustomEase: r } = e;
+        return r
+          ? r.create(
+              (0, Se.buildCustomEaseId)("customIX3Ease", t),
+              n.bezierCurve
             )
           : null;
       }
@@ -1272,20 +1272,20 @@ var mt = m((ht) => {
         return "none";
     }
   }
-  function Yo(r, e = dr(), t = 20) {
-    if (r == null) return "linear";
-    let n = fr(r, e);
-    if (n === null) return "linear";
-    if (typeof r == "object" && r.type === "steps")
-      return `steps(${r.stepCount})`;
-    let { gsap: i } = e;
-    if (!i) return "linear";
-    let o = i.parseEase(n);
-    if (typeof o != "function") return "linear";
+  function Qo(n, e = pr(), t = 20) {
+    if (n == null) return "linear";
+    let r = gr(n, e);
+    if (r === null) return "linear";
+    if (typeof n == "object" && n.type === "steps")
+      return `steps(${n.stepCount})`;
+    let { gsap: o } = e;
+    if (!o) return "linear";
+    let i = o.parseEase(r);
+    if (typeof i != "function") return "linear";
     let s = [];
     for (let a = 0; a <= t; a++) {
       let c = a / t,
-        l = o(c);
+        l = i(c);
       s.push({ t: Number(c.toFixed(4)), value: Number(l.toFixed(4)) });
     }
     return (
@@ -1294,29 +1294,29 @@ var mt = m((ht) => {
       ")"
     );
   }
-  function Xo(r) {
-    return typeof r == "object" && r !== null;
+  function Ko(n) {
+    return typeof n == "object" && n !== null;
   }
-  function Zo(r) {
-    return typeof r == "number";
+  function Jo(n) {
+    return typeof n == "number";
   }
 });
-var pr = m((yt) => {
+var hr = m((yt) => {
   "use strict";
   Object.defineProperty(yt, "__esModule", { value: !0 });
   Object.defineProperty(yt, "PluginRuntimeBridge", {
     enumerable: !0,
     get: function () {
-      return Qo;
+      return es;
     },
   });
-  var Qo = class {
+  var es = class {
     intervalHandlers = new Map();
     channelSubscribers = new Map();
     registerIntervalHandler(e, t) {
-      let n = this.intervalHandlers.get(e);
-      n !== t &&
-        (n !== void 0 &&
+      let r = this.intervalHandlers.get(e);
+      r !== t &&
+        (r !== void 0 &&
           console.warn(
             "IX3: registerIntervalHandler called twice. The previous handler is being replaced; verify the plugin is registered exactly once (or use a unique pluginKey per concurrent handler).",
             { pluginKey: e }
@@ -1324,23 +1324,23 @@ var pr = m((yt) => {
         this.intervalHandlers.set(e, t));
     }
     fireInterval(e) {
-      for (let [t, n] of this.intervalHandlers)
+      for (let [t, r] of this.intervalHandlers)
         try {
-          n(e);
-        } catch (i) {
+          r(e);
+        } catch (o) {
           console.error(
             "IX3: interval handler threw. Continuing with the remaining handlers. Investigate the plugin to prevent silent data drift.",
             { pluginKey: t },
-            i
+            o
           );
         }
     }
-    publish(e, t, n) {
-      let i = this.channelSubscribers.get(e);
-      if (i) {
-        for (let o of i.values())
-          for (let s of o.slice())
-            if (!(s.element && n && s.element !== n))
+    publish(e, t, r) {
+      let o = this.channelSubscribers.get(e);
+      if (o) {
+        for (let i of o.values())
+          for (let s of i.slice())
+            if (!(s.element && r && s.element !== r))
               try {
                 s.cb(t);
               } catch (a) {
@@ -1352,14 +1352,14 @@ var pr = m((yt) => {
               }
       }
     }
-    subscribe(e, t, n, i) {
-      let o = this.channelSubscribers.get(t);
-      o || ((o = new Map()), this.channelSubscribers.set(t, o));
-      let s = o.get(e) ?? [],
-        a = { element: n, cb: i };
+    subscribe(e, t, r, o) {
+      let i = this.channelSubscribers.get(t);
+      i || ((i = new Map()), this.channelSubscribers.set(t, i));
+      let s = i.get(e) ?? [],
+        a = { element: r, cb: o };
       return (
         s.push(a),
-        o.set(e, s),
+        i.set(e, s),
         () => {
           let c = this.channelSubscribers.get(t)?.get(e);
           if (!c) return;
@@ -1373,21 +1373,21 @@ var pr = m((yt) => {
       );
     }
     destroyTimeline(e) {
-      for (let [t, n] of this.channelSubscribers)
-        n.delete(e), n.size === 0 && this.channelSubscribers.delete(t);
+      for (let [t, r] of this.channelSubscribers)
+        r.delete(e), r.size === 0 && this.channelSubscribers.delete(t);
     }
   };
 });
-var gr = m((vt) => {
+var mr = m((vt) => {
   "use strict";
   Object.defineProperty(vt, "__esModule", { value: !0 });
   Object.defineProperty(vt, "RuntimeMotionDriver", {
     enumerable: !0,
     get: function () {
-      return Ko;
+      return ts;
     },
   });
-  var Ko = class {
+  var ts = class {
     env;
     constructor(e) {
       this.env = e;
@@ -1413,6 +1413,9 @@ var gr = m((vt) => {
     quickSetter(...e) {
       return this.env.win.gsap?.quickSetter(...e) ?? null;
     }
+    quickTo(...e) {
+      return this.env.win.gsap?.quickTo(...e) ?? null;
+    }
     addTicker(e) {
       let t = this.env.win.gsap;
       if (t?.ticker)
@@ -1424,16 +1427,16 @@ var gr = m((vt) => {
             } catch {}
           }
         );
-      let n = this.env.win,
-        i = 0,
-        o = !0,
+      let r = this.env.win,
+        o = 0,
+        i = !0,
         s = () => {
-          o && (e(), o && (i = n.requestAnimationFrame(s)));
+          i && (e(), i && (o = r.requestAnimationFrame(s)));
         };
       return (
-        (i = n.requestAnimationFrame(s)),
+        (o = r.requestAnimationFrame(s)),
         () => {
-          (o = !1), n.cancelAnimationFrame(i);
+          (i = !1), r.cancelAnimationFrame(o);
         }
       );
     }
@@ -1442,23 +1445,23 @@ var gr = m((vt) => {
     }
   };
 });
-var mr = m((wt) => {
+var vr = m((wt) => {
   "use strict";
   Object.defineProperty(wt, "__esModule", { value: !0 });
   Object.defineProperty(wt, "AnimationCoordinator", {
     enumerable: !0,
     get: function () {
-      return ts;
+      return is;
     },
   });
   var bt = X(),
     L = pe(),
     Tt = mt(),
-    Jo = pr(),
-    es = gr(),
-    ie,
-    ts =
-      ((ie = class {
+    ns = hr(),
+    rs = mr(),
+    oe,
+    is =
+      ((oe = class {
         timelineDefs;
         getHandler;
         getTargetResolver;
@@ -1473,24 +1476,24 @@ var mr = m((wt) => {
         pluginRuntimeBridge;
         animation;
         resolveAlias(e, t = 0) {
-          if (t > ie.MAX_ALIAS_DEPTH)
+          if (t > oe.MAX_ALIAS_DEPTH)
             return (
               console.warn(
                 `IX3: Timeline alias chain exceeded max depth for "${e}". Possible circular reference.`
               ),
               e
             );
-          let n = this.aliases.get(e);
-          return n ? this.resolveAlias(n, t + 1) : e;
+          let r = this.aliases.get(e);
+          return r ? this.resolveAlias(r, t + 1) : e;
         }
         shouldFlipEaseForTimeline(e) {
           let t = this.resolveSourceTimelineId(e);
           if (this.timelineUsesReverseFlipEase(t)) return !0;
-          for (let [n] of this.timelineDefs)
+          for (let [r] of this.timelineDefs)
             if (
-              n !== t &&
-              this.resolveSourceTimelineId(n) === t &&
-              this.timelineUsesReverseFlipEase(n)
+              r !== t &&
+              this.resolveSourceTimelineId(r) === t &&
+              this.timelineUsesReverseFlipEase(r)
             )
               return !0;
           return !1;
@@ -1498,19 +1501,19 @@ var mr = m((wt) => {
         timelineUsesReverseFlipEase(e) {
           if (this.timelineDefs.get(e)?.settings?.control === "reverseFlipEase")
             return !0;
-          let n = this.getInteractionForTimeline(e);
-          if (n) {
-            for (let [, i] of n.triggers)
-              if (i?.control === "reverseFlipEase") return !0;
+          let r = this.getInteractionForTimeline(e);
+          if (r) {
+            for (let [, o] of r.triggers)
+              if (o?.control === "reverseFlipEase") return !0;
           }
           return !1;
         }
         resolveSourceTimelineId(e) {
           let t = e;
-          for (let n = 0; n <= ie.MAX_ALIAS_DEPTH; n++) {
-            let o = this.timelineDefs.get(t)?.reuse?.sourceTimelineId;
-            if (!o) return t;
-            t = o;
+          for (let r = 0; r <= oe.MAX_ALIAS_DEPTH; r++) {
+            let i = this.timelineDefs.get(t)?.reuse?.sourceTimelineId;
+            if (!i) return t;
+            t = i;
           }
           return (
             console.warn(
@@ -1521,19 +1524,19 @@ var mr = m((wt) => {
         }
         globalSplitRegistry;
         timelineTargetsCache;
-        constructor(e, t, n, i, o, s) {
+        constructor(e, t, r, o, i, s) {
           (this.timelineDefs = e),
             (this.getHandler = t),
-            (this.getTargetResolver = n),
-            (this.resolveFn = i),
-            (this.getInteractionForTimeline = o),
+            (this.getTargetResolver = r),
+            (this.resolveFn = o),
+            (this.getInteractionForTimeline = i),
             (this.env = s),
             (this.subs = new Map()),
             (this.dynamicFlags = new Map()),
             (this.cleanupFns = new Map()),
             (this.scrollTriggers = new Map()),
             (this.aliases = new Map()),
-            (this.pluginRuntimeBridge = new Jo.PluginRuntimeBridge()),
+            (this.pluginRuntimeBridge = new ns.PluginRuntimeBridge()),
             (this.globalSplitRegistry = new Map()),
             (this.timelineTargetsCache = new WeakMap()),
             (this.getStaggerConfig = (a, c) => {
@@ -1560,37 +1563,37 @@ var mr = m((wt) => {
               }
               return p;
             }),
-            (this.animation = new es.RuntimeMotionDriver(s));
+            (this.animation = new rs.RuntimeMotionDriver(s));
         }
         createTimeline(e, t) {
           this.destroy(e);
-          let n = this.timelineDefs.get(e);
-          if (!n) return;
-          if (n.reuse?.sourceTimelineId) {
-            this.aliases.set(e, n.reuse.sourceTimelineId);
+          let r = this.timelineDefs.get(e);
+          if (!r) return;
+          if (r.reuse?.sourceTimelineId) {
+            this.aliases.set(e, r.reuse.sourceTimelineId);
             return;
           }
-          let i = this.isDynamicTimeline(n, t);
-          this.dynamicFlags.set(e, i);
-          let o = new Set(),
+          let o = this.isDynamicTimeline(r, t);
+          this.dynamicFlags.set(e, o);
+          let i = new Set(),
             s = new Set();
           for (let [, a, c] of t.triggers) {
             if (c) for (let u of this.resolveFn(c, {}, t)) s.add(u);
             let l = a?.controlType;
-            l && (0, L.isValidControlType)(l) && o.add(l);
+            l && (0, L.isValidControlType)(l) && i.add(l);
           }
-          if (!s.size || !i) {
-            let a = this.buildSubTimeline(e, null, o);
+          if (!s.size || !o) {
+            let a = this.buildSubTimeline(e, null, i);
             a && this.ensureSubs(e).set(null, a);
           }
           if (s.size) {
             let a = this.ensureSubs(e);
             for (let c of s)
               if (!a.has(c)) {
-                let l = i
-                  ? this.buildSubTimeline(e, c, o)
+                let l = o
+                  ? this.buildSubTimeline(e, c, i)
                   : this.getSub(e, null);
-                i && l && a.set(c, l);
+                o && l && a.set(c, l);
               }
           }
         }
@@ -1599,21 +1602,21 @@ var mr = m((wt) => {
         }
         getAllTimelines(e) {
           let t = this.resolveAlias(e),
-            n = this.subs.get(t);
-          return n ? Array.from(n.values()).map((i) => i.timeline) : [];
+            r = this.subs.get(t);
+          return r ? Array.from(r.values()).map((o) => o.timeline) : [];
         }
-        play(e, t, n) {
-          this.getSub(e, t)?.timeline.play(n ?? void 0);
+        play(e, t, r) {
+          this.getSub(e, t)?.timeline.play(r ?? void 0);
         }
-        pause(e, t, n) {
-          let i = this.getSubOrNull(e, t);
-          i && (n !== void 0 ? i.timeline.pause(n) : i.timeline.pause());
+        pause(e, t, r) {
+          let o = this.getSubOrNull(e, t);
+          o && (r !== void 0 ? o.timeline.pause(r) : o.timeline.pause());
         }
-        resume(e, t, n) {
-          this.getSubOrNull(e, t)?.timeline.resume(n);
+        resume(e, t, r) {
+          this.getSubOrNull(e, t)?.timeline.resume(r);
         }
-        reverse(e, t, n) {
-          this.getSub(e, t)?.timeline.reverse(n);
+        reverse(e, t, r) {
+          this.getSub(e, t)?.timeline.reverse(r);
         }
         restart(e, t) {
           this.getSub(e, t)?.timeline.restart();
@@ -1621,12 +1624,12 @@ var mr = m((wt) => {
         getTriggerMetadata(e) {
           return this.timelineDefs.get(e)?.triggerMetadata ?? null;
         }
-        fireInterval(e, t, n = {}) {
+        fireInterval(e, t, r = {}) {
           this.pluginRuntimeBridge.fireInterval({
             coordinator: this,
             timelineId: e,
             element: t,
-            options: n,
+            options: r,
             animation: this.animation,
           });
         }
@@ -1639,12 +1642,12 @@ var mr = m((wt) => {
             ? {
                 timelineId: e,
                 timelineDef: t,
-                getFirstActionTargets: (n) => this.getFirstActionTargets(e, n),
-                getActionTweenConfig: (n, i, o) =>
-                  this.getActionTweenConfig(n, i, o),
-                buildActionTimeline: (n) =>
-                  this.buildOneShotActionTimeline(e, n),
-                registerCleanup: (n) => this.registerCleanup(e, n),
+                getFirstActionTargets: (r) => this.getFirstActionTargets(e, r),
+                getActionTweenConfig: (r, o, i) =>
+                  this.getActionTweenConfig(r, o, i),
+                buildActionTimeline: (r) =>
+                  this.buildOneShotActionTimeline(e, r),
+                registerCleanup: (r) => this.registerCleanup(e, r),
               }
             : null;
         }
@@ -1652,42 +1655,42 @@ var mr = m((wt) => {
           return this.timelineDefs.get(this.resolveAlias(e));
         }
         getFirstActionTargets(e, t) {
-          let i = this.getTimelineDef(e)?.actions?.[0];
-          return i ? this.collectTargets(i, t, e) : [];
+          let o = this.getTimelineDef(e)?.actions?.[0];
+          return o ? this.collectTargets(o, t, e) : [];
         }
-        getActionTweenConfig(e, t, n) {
-          let i = this.getHandler(t);
-          if (!i?.createTweenConfig) return null;
-          let o = e.properties[t] || {};
-          return i.createTweenConfig(o, n);
+        getActionTweenConfig(e, t, r) {
+          let o = this.getHandler(t);
+          if (!o?.createTweenConfig) return null;
+          let i = e.properties[t] || {};
+          return o.createTweenConfig(i, r);
         }
         registerCleanup(e, t) {
-          let n = this.cleanupFns.get(e) ?? new Set();
+          let r = this.cleanupFns.get(e) ?? new Set();
           return (
-            this.cleanupFns.set(e, n),
-            n.add(t),
+            this.cleanupFns.set(e, r),
+            r.add(t),
             () => {
-              n.delete(t);
+              r.delete(t);
             }
           );
         }
-        publishChannel(e, t, n) {
-          this.pluginRuntimeBridge.publish(e, t, n);
+        publishChannel(e, t, r) {
+          this.pluginRuntimeBridge.publish(e, t, r);
         }
-        subscribeChannel(e, t, n, i) {
-          return this.pluginRuntimeBridge.subscribe(e, t, n, i);
+        subscribeChannel(e, t, r, o) {
+          return this.pluginRuntimeBridge.subscribe(e, t, r, o);
         }
         buildOneShotActionTimeline(e, t) {
-          let n = this.getTimelineDef(e);
-          if (!n?.actions?.length) return null;
-          let i = this.animation.timeline();
-          if (!i) return null;
-          t.beforeTweens?.(i);
-          for (let o of n.actions)
+          let r = this.getTimelineDef(e);
+          if (!r?.actions?.length) return null;
+          let o = this.animation.timeline();
+          if (!o) return null;
+          t.beforeTweens?.(o);
+          for (let i of r.actions)
             this.buildTweensForAction(
-              o,
-              t.targets,
               i,
+              t.targets,
+              o,
               e,
               !1,
               t.varsTransform,
@@ -1696,31 +1699,31 @@ var mr = m((wt) => {
               void 0,
               t.cleanupBucket
             );
-          return i;
+          return o;
         }
         togglePlayReverse(e, t) {
-          let n = this.getSub(e, t)?.timeline;
-          if (!n) return;
-          let i = n.progress();
-          i === 0
-            ? n.play()
-            : i === 1
-            ? n.reverse()
-            : n.reversed()
-            ? n.play()
-            : n.reverse();
+          let r = this.getSub(e, t)?.timeline;
+          if (!r) return;
+          let o = r.progress();
+          o === 0
+            ? r.play()
+            : o === 1
+            ? r.reverse()
+            : r.reversed()
+            ? r.play()
+            : r.reverse();
         }
-        seek(e, t, n) {
-          this.getSubOrNull(e, n)?.timeline.seek(t);
+        seek(e, t, r) {
+          this.getSubOrNull(e, r)?.timeline.seek(t);
         }
-        setTimeScale(e, t, n) {
-          this.getSubOrNull(e, n)?.timeline.timeScale(t);
+        setTimeScale(e, t, r) {
+          this.getSubOrNull(e, r)?.timeline.timeScale(t);
         }
-        setTotalProgress(e, t, n) {
-          this.getSubOrNull(e, n)?.timeline.totalProgress(t);
+        setTotalProgress(e, t, r) {
+          this.getSubOrNull(e, r)?.timeline.totalProgress(t);
         }
-        setContinuousProgress(e, t, n) {
-          this.getSub(e, n)?.timeline.progress(Math.max(0, Math.min(1, t)));
+        setContinuousProgress(e, t, r) {
+          this.getSub(e, r)?.timeline.progress(Math.max(0, Math.min(1, t)));
         }
         isPlaying(e, t) {
           return !!this.getSubOrNull(e, t)?.timeline.isActive();
@@ -1732,37 +1735,37 @@ var mr = m((wt) => {
           this.aliases.delete(e), this.pluginRuntimeBridge.destroyTimeline(e);
           let t = this.subs.get(e);
           if (t) {
-            for (let [, n] of t) {
+            for (let [, r] of t) {
               if (
-                ((n.rebuildState = "init"),
-                n.timeline && (n.timeline.revert(), n.timeline.kill()),
-                n.scrollTriggerIds)
+                ((r.rebuildState = "init"),
+                r.timeline && (r.timeline.revert(), r.timeline.kill()),
+                r.scrollTriggerIds)
               ) {
-                for (let i of n.scrollTriggerIds) this.cleanupScrollTrigger(i);
-                n.scrollTriggerIds.clear();
+                for (let o of r.scrollTriggerIds) this.cleanupScrollTrigger(o);
+                r.scrollTriggerIds.clear();
               }
-              n.scrollTriggerConfigs && n.scrollTriggerConfigs.clear();
-              for (let i of n.cleanupFns ?? []) i();
-              n.cleanupFns?.clear(), this.timelineTargetsCache.delete(n);
+              r.scrollTriggerConfigs && r.scrollTriggerConfigs.clear();
+              for (let o of r.cleanupFns ?? []) o();
+              r.cleanupFns?.clear(), this.timelineTargetsCache.delete(r);
             }
-            for (let [, n] of this.globalSplitRegistry)
-              n.splitInstance.revert();
+            for (let [, r] of this.globalSplitRegistry)
+              r.splitInstance.revert();
             this.globalSplitRegistry.clear();
           }
-          for (let n of this.cleanupFns.get(e) ?? []) n();
+          for (let r of this.cleanupFns.get(e) ?? []) r();
           this.cleanupFns.delete(e),
             this.subs.delete(e),
             this.dynamicFlags.delete(e);
         }
         isDynamicTimeline(e, t) {
-          let n = t.triggers.some(
-            ([, o]) => o?.controlType !== bt.TimelineControlType.LOAD
+          let r = t.triggers.some(
+            ([, i]) => i?.controlType !== bt.TimelineControlType.LOAD
           );
-          if (t.scope?.type === "component" && n) return !0;
-          let i = e.actions;
-          if (!i?.length) return !1;
-          for (let o of i) {
-            for (let s of o.targets ?? []) {
+          if (t.scope?.type === "component" && r) return !0;
+          let o = e.actions;
+          if (!o?.length) return !1;
+          for (let i of o) {
+            for (let s of i.targets ?? []) {
               if (this.getTargetResolver(s)?.isDynamic) return !0;
               if (s.length === 3 && s[2]) {
                 let c = s[2];
@@ -1774,8 +1777,8 @@ var mr = m((wt) => {
                   return !0;
               }
             }
-            if (n)
-              for (let s in o.properties) {
+            if (r)
+              for (let s in i.properties) {
                 let a = this.getHandler(s);
                 if (a?.createCustomTween && a.requiresTriggerElementContext)
                   return !0;
@@ -1789,62 +1792,62 @@ var mr = m((wt) => {
           );
         }
         getSub(e, t) {
-          let n = this.resolveAlias(e),
-            i = this.ensureSubs(n),
-            o = this.dynamicFlags.get(n),
-            s = i.get(o ? t : null);
+          let r = this.resolveAlias(e),
+            o = this.ensureSubs(r),
+            i = this.dynamicFlags.get(r),
+            s = o.get(i ? t : null);
           return (
             s ||
-              ((s = this.buildSubTimeline(n, t)), s && i.set(o ? t : null, s)),
+              ((s = this.buildSubTimeline(r, t)), s && o.set(i ? t : null, s)),
             s
           );
         }
         getSubOrNull(e, t) {
-          let n = this.resolveAlias(e),
-            i = this.dynamicFlags.get(n);
-          return this.subs.get(n)?.get(i ? t ?? null : null);
+          let r = this.resolveAlias(e),
+            o = this.dynamicFlags.get(r);
+          return this.subs.get(r)?.get(o ? t ?? null : null);
         }
         convertToGsapDefaults(e, t) {
-          let n = {},
-            i = t ? (0, L.buildEaseContextId)(t, "defaults") : void 0,
-            o = t ? (0, L.buildEaseContextId)(t, "defaults-stagger") : void 0;
+          let r = {},
+            o = t ? (0, L.buildEaseContextId)(t, "defaults") : void 0,
+            i = t ? (0, L.buildEaseContextId)(t, "defaults-stagger") : void 0;
           if (
-            (e.duration != null && (n.duration = (0, L.toSeconds)(e.duration)),
+            (e.duration != null && (r.duration = (0, L.toSeconds)(e.duration)),
             e.ease != null)
           ) {
-            let s = (0, Tt.convertEaseConfigToGSAP)(e.ease, void 0, i);
-            s != null && (n.ease = s);
+            let s = (0, Tt.convertEaseConfigToGSAP)(e.ease, void 0, o);
+            s != null && (r.ease = s);
           }
           if (
             (e.delay != null &&
-              (n.delay =
+              (r.delay =
                 typeof e.delay == "number"
                   ? e.delay
                   : (0, L.toSeconds)(e.delay)),
-            e.repeat != null && (n.repeat = e.repeat),
+            e.repeat != null && (r.repeat = e.repeat),
             e.repeatDelay != null &&
-              (n.repeatDelay = (0, L.toSeconds)(e.repeatDelay)),
+              (r.repeatDelay = (0, L.toSeconds)(e.repeatDelay)),
             e.stagger != null)
           ) {
-            let s = this.getStaggerConfig(e.stagger, o);
-            s && (n.stagger = s);
+            let s = this.getStaggerConfig(e.stagger, i);
+            s && (r.stagger = s);
           }
-          return e.yoyo != null && (n.yoyo = e.yoyo), n;
+          return e.yoyo != null && (r.yoyo = e.yoyo), r;
         }
-        buildSubTimeline(e, t, n) {
-          let i = this.timelineDefs.get(e),
-            o = i?.actions,
-            s = i?.settings,
+        buildSubTimeline(e, t, r) {
+          let o = this.timelineDefs.get(e),
+            i = o?.actions,
+            s = o?.settings,
             a = this.env.win.gsap;
           if (!a) return;
           let c = a.timeline({
               ...this.convertToGsapDefaults(s || {}, e),
               paused: !0,
-              reversed: !!i?.playInReverse,
+              reversed: !!o?.playInReverse,
               data: { id: e, triggerEl: t || void 0 },
             }),
-            l = i
-              ? { ...i, actions: o || [] }
+            l = o
+              ? { ...o, actions: i || [] }
               : { id: e, pageId: "", deleted: !1, actions: [] },
             u = {
               timeline: c,
@@ -1852,11 +1855,11 @@ var mr = m((wt) => {
               elementContext: t,
               timelineDef: l,
               rebuildState: "init",
-              controlTypes: n,
+              controlTypes: r,
             };
-          if (!o?.length) return u;
+          if (!i?.length) return u;
           if (this.env.win.SplitText) {
-            let d = this.analyzeSplitRequirements(o, t, e);
+            let d = this.analyzeSplitRequirements(i, t, e);
             for (let [f, { types: g, masks: h }] of d) {
               let p = this.getSplitTypeString(g),
                 y = this.getMaskString(h);
@@ -1872,24 +1875,24 @@ var mr = m((wt) => {
         }
         buildTimeline(e) {
           let t = e.timelineDef,
-            n = e.elementContext,
-            i = e.timeline,
-            o = e.timelineId,
+            r = e.elementContext,
+            o = e.timeline,
+            i = e.timelineId,
             s = new Map();
           for (let a = 0; a < t.actions.length; a++) {
             let c = t.actions[a];
             if (!c) continue;
             let l = JSON.stringify(c.targets),
               u = !0,
-              d = hr(c),
+              d = yr(c),
               f = d === "none" ? l : `${l}_split_${d}`;
             for (let p of Object.values(c.properties ?? {})) {
               let y = s.get(f) || new Set();
               s.set(f, y);
-              for (let S of Object.keys(p || {}))
-                y.has(S) ? (u = !1) : y.add(S);
+              for (let E of Object.keys(p || {}))
+                y.has(E) ? (u = !1) : y.add(E);
             }
-            let g = this.collectTargets(c, n, o);
+            let g = this.collectTargets(c, r, i);
             if (!g.length) {
               let p = !1;
               for (let y in c.properties)
@@ -1907,28 +1910,28 @@ var mr = m((wt) => {
               this.buildTweensForAction(
                 c,
                 h,
-                i,
                 o,
+                i,
                 u,
                 void 0,
-                n,
+                r,
                 t.triggerMetadata?.role,
                 e
               );
           }
         }
-        collectTargets(e, t, n) {
+        collectTargets(e, t, r) {
           if (!e.targets) return [];
-          let i = [],
-            o = this.getInteractionForTimeline(n);
+          let o = [],
+            i = this.getInteractionForTimeline(r);
           for (let s of e.targets ?? []) {
-            let a = this.resolveFn(s, t ? { triggerElement: t } : {}, o);
-            i.push(...a);
+            let a = this.resolveFn(s, t ? { triggerElement: t } : {}, i);
+            o.push(...a);
           }
-          return i;
+          return o;
         }
-        buildTweensForAction(e, t, n, i, o, s, a, c, l, u) {
-          let d = this.shouldFlipEaseForTimeline(i);
+        buildTweensForAction(e, t, r, o, i, s, a, c, l, u) {
+          let d = this.shouldFlipEaseForTimeline(o);
           for (let f in e.properties) {
             let g = f,
               h = this.getHandler(g);
@@ -1940,18 +1943,18 @@ var mr = m((wt) => {
                 typeof y == "string" && y.endsWith("ms")
                   ? (0, L.toSeconds)(y)
                   : y ?? 0;
-              let S = e.timing?.duration ?? bt.DEFAULTS.DURATION,
+              let E = e.timing?.duration ?? bt.DEFAULTS.DURATION,
                 M = this.getStaggerConfig(
                   e.timing?.stagger,
                   (0, L.buildEaseContextId)(e.id, "stagger")
                 );
-              M && S === 0 && (S = 0.001);
-              let w = { id: e.id, presetId: e.presetId, color: e.color },
-                C = {
+              M && E === 0 && (E = 0.001);
+              let S = { id: e.id, presetId: e.presetId, color: e.color },
+                w = {
                   force3D: !0,
-                  ...(!o && { immediateRender: o }),
-                  data: w,
-                  ...(e.tt !== 3 && { duration: (0, L.toSeconds)(S) }),
+                  ...(!i && { immediateRender: i }),
+                  data: S,
+                  ...(e.tt !== 3 && { duration: (0, L.toSeconds)(E) }),
                   ...(e.timing?.repeat != null && { repeat: e.timing.repeat }),
                   ...(e.timing?.repeatDelay != null && {
                     repeatDelay: (0, L.toSeconds)(e.timing.repeatDelay),
@@ -1965,31 +1968,31 @@ var mr = m((wt) => {
                   void 0,
                   (0, L.buildEaseContextId)(e.id, "timing")
                 );
-                v != null && (C.ease = v);
+                v != null && (w.ease = v);
               }
-              if ((d && (C.easeReverse = !0), h.createTweenConfig)) {
+              if ((d && (w.easeReverse = !0), h.createTweenConfig)) {
                 let v = h.createTweenConfig(p, t);
                 s?.(g, e, v);
                 let T = Object.keys(v.from || {}).length > 0,
-                  E = Object.keys(v.to || {}).length > 0,
+                  C = Object.keys(v.to || {}).length > 0,
                   _ = e.tt ?? 0;
-                if (_ === 0 && !E) continue;
+                if (_ === 0 && !C) continue;
                 if (_ === 1 && !T) continue;
-                if (_ === 2 && !T && !E) continue;
-                if (_ === 3 && !E) continue;
+                if (_ === 2 && !T && !C) continue;
+                if (_ === 3 && !C) continue;
                 _ === 1
-                  ? n.from(t, { ...C, ...v.from }, y)
+                  ? r.from(t, { ...w, ...v.from }, y)
                   : _ === 2
-                  ? n.fromTo(t, { ...v.from }, { ...C, ...v.to }, y)
+                  ? r.fromTo(t, { ...v.from }, { ...w, ...v.to }, y)
                   : _ === 3
-                  ? n.set(t, { ...C, ...v.to }, y)
-                  : n.to(t, { ...C, ...v.to }, y);
+                  ? r.set(t, { ...w, ...v.to }, y)
+                  : r.to(t, { ...w, ...v.to }, y);
               } else if (h.createCustomTween) {
-                let v = h.createCustomTween(n, e, p, C, t, y || 0, {
+                let v = h.createCustomTween(r, e, p, w, t, y || 0, {
                   triggerElement: a ?? null,
                   timelineRole: c,
-                  subscribeChannel: (T, E) =>
-                    this.subscribeChannel(i, T, a ?? null, E),
+                  subscribeChannel: (T, C) =>
+                    this.subscribeChannel(o, T, a ?? null, C),
                   animation: this.animation,
                 });
                 if (v)
@@ -1998,8 +2001,8 @@ var mr = m((wt) => {
                     let T = l.cleanupFns ?? new Set();
                     (l.cleanupFns = T), T.add(v);
                   } else {
-                    let T = this.cleanupFns.get(i) ?? new Set();
-                    this.cleanupFns.set(i, T), T.add(v);
+                    let T = this.cleanupFns.get(o) ?? new Set();
+                    this.cleanupFns.set(o, T), T.add(v);
                   }
               }
             } catch (y) {
@@ -2007,24 +2010,24 @@ var mr = m((wt) => {
             }
           }
         }
-        analyzeSplitRequirements(e, t, n) {
-          let i = new Map();
-          for (let o of e) {
-            let s = hr(o);
+        analyzeSplitRequirements(e, t, r) {
+          let o = new Map();
+          for (let i of e) {
+            let s = yr(i);
             if (s === "none") continue;
-            let a = typeof o.splitText == "object" ? o.splitText.mask : void 0;
-            for (let c of this.collectTargets(o, t, n)) {
+            let a = typeof i.splitText == "object" ? i.splitText.mask : void 0;
+            for (let c of this.collectTargets(i, t, r)) {
               if (c === document.body) continue;
-              let l = i.get(c) || { types: new Set(), masks: new Set() };
-              i.set(c, l), l.types.add(s), a && l.masks.add(a);
+              let l = o.get(c) || { types: new Set(), masks: new Set() };
+              o.set(c, l), l.types.add(s), a && l.masks.add(a);
             }
           }
-          return i;
+          return o;
         }
         getSplitTypeString(e) {
           return (
             e.has("chars") && !e.has("words") && (e = new Set([...e, "words"])),
-            ["lines", "words", "chars"].filter((i) => e.has(i)).join(", ")
+            ["lines", "words", "chars"].filter((o) => e.has(o)).join(", ")
           );
         }
         getMaskString(e) {
@@ -2034,46 +2037,46 @@ var mr = m((wt) => {
             if (e.has("chars")) return "chars";
           }
         }
-        doSplitText(e, t, n, i) {
+        doSplitText(e, t, r, o) {
           try {
-            let o = Ne(e.type);
+            let i = Fe(e.type);
             for (let s of t) {
               let a = this.globalSplitRegistry.get(s);
               if (a) {
-                let d = new Set(Ne(a.splitTextConfig.type));
-                if (o.every((g) => d.has(g))) continue;
+                let d = new Set(Fe(a.splitTextConfig.type));
+                if (i.every((g) => d.has(g))) continue;
                 a.splitInstance.revert(),
                   this.globalSplitRegistry.delete(s),
                   (e = {
-                    type: [...new Set([...d, ...o])].join(", "),
+                    type: [...new Set([...d, ...i])].join(", "),
                     mask: e.mask || a.splitTextConfig.mask,
                   });
               }
               let c = { type: e.type },
-                l = Ne(e.type);
+                l = Fe(e.type);
               l.includes("lines") &&
-                ((n.timeline.data.splitLines = !0),
+                ((r.timeline.data.splitLines = !0),
                 (c.linesClass = (0, L.defaultSplitClass)("line")),
                 (c.autoSplit = !0),
                 (c.onSplit = () => {
-                  n.rebuildState !== "init"
+                  r.rebuildState !== "init"
                     ? this.scheduleRebuildForElement(s)
-                    : (n.rebuildState = "idle");
+                    : (r.rebuildState = "idle");
                 })),
                 l.includes("words") &&
                   (c.wordsClass = (0, L.defaultSplitClass)("word")),
                 l.includes("chars") &&
                   (c.charsClass = (0, L.defaultSplitClass)("letter")),
                 e.mask && (c.mask = e.mask);
-              let u = new i([s], c);
+              let u = new o([s], c);
               this.globalSplitRegistry.set(s, {
                 splitInstance: u,
                 splitTextConfig: e,
               }),
                 a && this.scheduleRebuildForElement(s);
             }
-          } catch (o) {
-            console.error("Error splitting text:", o);
+          } catch (i) {
+            console.error("Error splitting text:", i);
           }
         }
         scheduleRebuild(e) {
@@ -2090,67 +2093,67 @@ var mr = m((wt) => {
         }
         rebuildTimelineOnTheFly(e) {
           let t = e.timeline.progress(),
-            n = e.controlTypes?.has(bt.TimelineControlType.LOAD) && t !== 1,
-            i = e.timeline.isActive() || n;
+            r = e.controlTypes?.has(bt.TimelineControlType.LOAD) && t !== 1,
+            o = e.timeline.isActive() || r;
           e.timeline.pause(), e.timeline.revert(), e.timeline.clear();
-          for (let o of e.cleanupFns ?? []) o();
+          for (let i of e.cleanupFns ?? []) i();
           if (
             (e.cleanupFns?.clear(),
             this.buildTimeline(e),
             e.timeline.progress(t),
             e.scrollTriggerIds && e.scrollTriggerConfigs)
           )
-            for (let o of e.scrollTriggerIds) {
-              let s = this.scrollTriggers.get(o),
-                a = e.scrollTriggerConfigs.get(o);
+            for (let i of e.scrollTriggerIds) {
+              let s = this.scrollTriggers.get(i),
+                a = e.scrollTriggerConfigs.get(i);
               if (s && a) {
                 let c = { ...a, animation: e.timeline };
                 if ((s.kill(), this.env.win.ScrollTrigger)) {
                   let l = this.env.win.ScrollTrigger.create(c);
-                  this.scrollTriggers.set(o, l);
+                  this.scrollTriggers.set(i, l);
                 }
               }
             }
-          else i && e.timeline.play();
+          else o && e.timeline.play();
           e.rebuildState === "rebuild_pending"
             ? ((e.rebuildState = "building"), this.rebuildTimelineOnTheFly(e))
             : (e.rebuildState = "idle");
         }
         getStaggerConfig;
         getSplitElements(e, t) {
-          let n = [];
-          for (let i of e) {
-            let o = this.globalSplitRegistry.get(i);
-            if (o && Ne(o.splitTextConfig.type).includes(t)) {
-              let a = o.splitInstance[t];
-              a?.length && n.push(...a);
+          let r = [];
+          for (let o of e) {
+            let i = this.globalSplitRegistry.get(o);
+            if (i && Fe(i.splitTextConfig.type).includes(t)) {
+              let a = i.splitInstance[t];
+              a?.length && r.push(...a);
             }
           }
-          return n.length > 0 ? n : e;
+          return r.length > 0 ? r : e;
         }
-        setupScrollControl(e, t, n, i) {
+        setupScrollControl(e, t, r, o) {
           if (typeof this.env.win.ScrollTrigger > "u") {
             console.warn("ScrollTrigger plugin is not available.");
             return;
           }
-          let o = `st_${e}_${t}_${
-            i.id || window.crypto.randomUUID().slice(0, 8)
+          let i = `st_${e}_${t}_${
+            o.id || window.crypto.randomUUID().slice(0, 8)
           }`;
-          this.cleanupScrollTrigger(o);
-          let s = this.getTimeline(e, i);
+          this.cleanupScrollTrigger(i);
+          let s = this.getTimeline(e, o);
           if (!s) {
             console.warn(`Timeline ${e} not found`);
             return;
           }
-          let a = is(n, i, o, s, this.resolveFn);
+          let a = as(r, o, i, s, this.resolveFn);
           try {
             let c = this.env.win.ScrollTrigger.create(a);
-            this.scrollTriggers.set(o, c);
-            let l = this.getSub(e, i);
+            this.scrollTriggers.set(i, c);
+            let l = this.getSub(e, o);
             l.scrollTriggerIds || (l.scrollTriggerIds = new Set()),
               l.scrollTriggerConfigs || (l.scrollTriggerConfigs = new Map()),
-              l.scrollTriggerIds.add(o),
-              l.scrollTriggerConfigs.set(o, a);
+              l.scrollTriggerIds.add(i),
+              l.scrollTriggerConfigs.set(i, a);
           } catch (c) {
             console.error("Failed to create ScrollTrigger:", c);
           }
@@ -2166,45 +2169,45 @@ var mr = m((wt) => {
           let t = this.timelineTargetsCache.get(e);
           if (t) return t;
           t = new WeakSet();
-          for (let n of e.timelineDef.actions ?? [])
-            for (let i of this.collectTargets(
-              n,
+          for (let r of e.timelineDef.actions ?? [])
+            for (let o of this.collectTargets(
+              r,
               e.elementContext,
               e.timelineId
             ))
-              t.add(i);
+              t.add(o);
           return this.timelineTargetsCache.set(e, t), t;
         }
         scheduleRebuildForElement(e) {
           for (let [, t] of this.subs)
-            for (let [, n] of t)
-              this.getTimelineTargets(n).has(e) && this.scheduleRebuild(n);
+            for (let [, r] of t)
+              this.getTimelineTargets(r).has(e) && this.scheduleRebuild(r);
         }
       }),
-      fe(ie, "MAX_ALIAS_DEPTH", 10),
-      ie);
-  function ns(r, e, t) {
-    let n = {},
-      i = (o) =>
-        o && (o.parentElement === document.body || o === document.body);
-    if (r.pin !== void 0)
-      if (typeof r.pin == "boolean") r.pin && !i(e) && (n.pin = r.pin);
+      fe(oe, "MAX_ALIAS_DEPTH", 10),
+      oe);
+  function os(n, e, t) {
+    let r = {},
+      o = (i) =>
+        i && (i.parentElement === document.body || i === document.body);
+    if (n.pin !== void 0)
+      if (typeof n.pin == "boolean") n.pin && !o(e) && (r.pin = n.pin);
       else {
-        let o = t(r.pin, { triggerElement: e });
-        o.length > 0 && !i(o[0]) && (n.pin = o[0]);
+        let i = t(n.pin, { triggerElement: e });
+        i.length > 0 && !o(i[0]) && (r.pin = i[0]);
       }
-    if (r.endTrigger) {
-      let o = t(r.endTrigger, { triggerElement: e });
-      o.length > 0 && (n.endTrigger = o[0]);
+    if (n.endTrigger) {
+      let i = t(n.endTrigger, { triggerElement: e });
+      i.length > 0 && (r.endTrigger = i[0]);
     }
-    if (r.scroller) {
-      let o = t(r.scroller, { triggerElement: e });
-      o.length > 0 ? (n.scroller = o[0]) : (n.scroller = window);
+    if (n.scroller) {
+      let i = t(n.scroller, { triggerElement: e });
+      i.length > 0 ? (r.scroller = i[0]) : (r.scroller = window);
     }
-    return n;
+    return r;
   }
-  function rs(r, e) {
-    let [t, n, i, o] = r,
+  function ss(n, e) {
+    let [t, r, o, i] = n,
       s = (c) => () => {
         if (c !== void 0)
           switch (c) {
@@ -2240,60 +2243,60 @@ var mr = m((wt) => {
       a = {};
     return (
       t !== "none" && (a.onEnter = s(t)),
-      n !== "none" && (a.onLeave = s(n)),
-      i !== "none" && (a.onEnterBack = s(i)),
-      o !== "none" && (a.onLeaveBack = s(o)),
+      r !== "none" && (a.onLeave = s(r)),
+      o !== "none" && (a.onEnterBack = s(o)),
+      i !== "none" && (a.onLeaveBack = s(i)),
       a
     );
   }
-  function is(r, e, t, n, i) {
-    let o = ns(r, e, i),
+  function as(n, e, t, r, o) {
+    let i = os(n, e, o),
       s = [
-        r.enter || "none",
-        r.leave || "none",
-        r.enterBack || "none",
-        r.leaveBack || "none",
+        n.enter || "none",
+        n.leave || "none",
+        n.enterBack || "none",
+        n.leaveBack || "none",
       ],
       a = {
         trigger: e,
-        markers: r.showMarkers ?? !1,
-        start: r.clamp ? `clamp(${r.start})` : r.start || "top bottom",
-        end: r.clamp ? `clamp(${r.end})` : r.end || "bottom top",
-        scrub: r.scrub ?? !1,
-        horizontal: r.horizontal || !1,
+        markers: n.showMarkers ?? !1,
+        start: n.clamp ? `clamp(${n.start})` : n.start || "top bottom",
+        end: n.clamp ? `clamp(${n.end})` : n.end || "bottom top",
+        scrub: n.scrub ?? !1,
+        horizontal: n.horizontal || !1,
         toggleActions: s.join(" "),
         id: t,
-        ...o,
+        ...i,
       };
-    if (a.scrub !== !1) a.animation = n;
+    if (a.scrub !== !1) a.animation = r;
     else {
-      let c = rs(s, n);
+      let c = ss(s, r);
       Object.assign(a, c);
     }
     return a;
   }
-  function hr(r) {
-    return r.splitText
-      ? typeof r.splitText == "string"
-        ? r.splitText
-        : r.splitText.type
+  function yr(n) {
+    return n.splitText
+      ? typeof n.splitText == "string"
+        ? n.splitText
+        : n.splitText.type
       : "none";
   }
-  function Ne(r) {
-    return r.split(", ");
+  function Fe(n) {
+    return n.split(", ");
   }
 });
-var yr = m((Ct) => {
+var br = m((St) => {
   "use strict";
-  Object.defineProperty(Ct, "__esModule", { value: !0 });
-  Object.defineProperty(Ct, "ConditionEvaluator", {
+  Object.defineProperty(St, "__esModule", { value: !0 });
+  Object.defineProperty(St, "ConditionEvaluator", {
     enumerable: !0,
     get: function () {
-      return os;
+      return cs;
     },
   });
   var ge = X(),
-    os = class {
+    cs = class {
       getConditionEvaluator;
       sharedObservers = new Map();
       conditionCache = new Map();
@@ -2303,42 +2306,42 @@ var yr = m((Ct) => {
       }
       evaluateConditionsForTrigger = async (e, t) => {
         if (!e?.length) return !0;
-        let n = e.some(([i]) => i === ge.CORE_OPERATORS.OR);
+        let r = e.some(([o]) => o === ge.CORE_OPERATORS.OR);
         return this.evaluateCondition(
-          [n ? ge.CORE_OPERATORS.OR : ge.CORE_OPERATORS.AND, { conditions: e }],
+          [r ? ge.CORE_OPERATORS.OR : ge.CORE_OPERATORS.AND, { conditions: e }],
           t
         );
       };
       observeConditionsForTrigger = (e, t) => {
         if (!e?.length) return () => {};
-        let n = [],
-          i = [];
+        let r = [],
+          o = [];
         for (let s of e)
           this.getConditionEvaluator(s)?.isReactive ?? !1
-            ? n.push(s)
-            : i.push(s[0]);
-        if (n.length === 0) return () => {};
-        let o = n.map((s) => this.getOrCreateSharedObserver(s, t));
+            ? r.push(s)
+            : o.push(s[0]);
+        if (r.length === 0) return () => {};
+        let i = r.map((s) => this.getOrCreateSharedObserver(s, t));
         return () => {
-          for (let s of o) s();
+          for (let s of i) s();
         };
       };
       disposeSharedObservers = () => {
         for (let [e, t] of this.sharedObservers)
           try {
             t.cleanup();
-          } catch (n) {
-            console.error("Error disposing shared observer: %s", e, n);
+          } catch (r) {
+            console.error("Error disposing shared observer: %s", e, r);
           }
         this.sharedObservers.clear(), this.conditionCache.clear();
       };
       observeCondition = (e, t) => {
-        let n = this.getEvaluator(e);
-        if (n?.observe)
+        let r = this.getEvaluator(e);
+        if (r?.observe)
           try {
-            return n.observe(e, t);
-          } catch (i) {
-            console.error("Error setting up condition observer:", i);
+            return r.observe(e, t);
+          } catch (o) {
+            console.error("Error setting up condition observer:", o);
           }
       };
       getEvaluator = (e) => {
@@ -2348,36 +2351,36 @@ var yr = m((Ct) => {
           : this.getConditionEvaluator(e);
       };
       getLogicalEvaluator = (e) => ({
-        evaluate: async (t, n) => {
-          let [, i, o] = t,
-            { conditions: s } = i || {};
+        evaluate: async (t, r) => {
+          let [, o, i] = t,
+            { conditions: s } = o || {};
           if (!Array.isArray(s)) return !1;
           if (!s.length) return !0;
           let a = e === ge.CORE_OPERATORS.OR,
-            c = o === 1;
+            c = i === 1;
           for (let l of s) {
-            let u = await this.evaluateCondition(l, n);
+            let u = await this.evaluateCondition(l, r);
             if (a ? u : !u) return a ? !c : !!c;
           }
           return a ? !!c : !c;
         },
-        observe: (t, n) => {
-          let [, i] = t,
-            { conditions: o } = i || {};
-          if (!Array.isArray(o)) return () => {};
-          let s = o.map((a) =>
+        observe: (t, r) => {
+          let [, o] = t,
+            { conditions: i } = o || {};
+          if (!Array.isArray(i)) return () => {};
+          let s = i.map((a) =>
             this.observeCondition(a, async () =>
-              n(await this.evaluateCondition(t))
+              r(await this.evaluateCondition(t))
             )
           );
           return () => s.forEach((a) => a && a());
         },
       });
       evaluateCondition = async (e, t) => {
-        let n = this.generateConditionCacheKey(e, t),
-          i = Date.now(),
-          o = this.conditionCache.get(n);
-        if (o && i - o.timestamp < this.CACHE_TTL) return o.result;
+        let r = this.generateConditionCacheKey(e, t),
+          o = Date.now(),
+          i = this.conditionCache.get(r);
+        if (i && o - i.timestamp < this.CACHE_TTL) return i.result;
         let s = this.getEvaluator(e);
         if (!s)
           return (
@@ -2385,38 +2388,38 @@ var yr = m((Ct) => {
           );
         try {
           let a = await s.evaluate(e, t);
-          return this.conditionCache.set(n, { result: a, timestamp: i }), a;
+          return this.conditionCache.set(r, { result: a, timestamp: o }), a;
         } catch (a) {
           return console.error("Error evaluating condition:", a), !1;
         }
       };
       generateConditionCacheKey = (e, t) => {
-        let [n, i, o] = e,
-          s = i ? JSON.stringify(i) : "",
-          a = o ? ":negate" : "",
+        let [r, o, i] = e,
+          s = o ? JSON.stringify(o) : "",
+          a = i ? ":negate" : "",
           c = t ? `:ctx:${t.id}` : "";
-        return `${n}:${s}${a}${c}`;
+        return `${r}:${s}${a}${c}`;
       };
       invalidateConditionCache = (e) => {
         let [t] = e,
-          n = [];
-        for (let i of this.conditionCache.keys())
-          i.startsWith(`${t}:`) && n.push(i);
-        n.forEach((i) => this.conditionCache.delete(i));
+          r = [];
+        for (let o of this.conditionCache.keys())
+          o.startsWith(`${t}:`) && r.push(o);
+        r.forEach((o) => this.conditionCache.delete(o));
       };
       generateObserverKey = (e) => {
-        let [t, n, i] = e,
-          o = n ? JSON.stringify(n) : "";
-        return `${t}:${o}${i ? ":negate" : ""}`;
+        let [t, r, o] = e,
+          i = r ? JSON.stringify(r) : "";
+        return `${t}:${i}${o ? ":negate" : ""}`;
       };
       getOrCreateSharedObserver = (e, t) => {
-        let n = this.generateObserverKey(e),
-          i = this.sharedObservers.get(n);
-        if (!i) {
-          let o = this.getEvaluator(e);
-          if (!o?.observe) return () => {};
+        let r = this.generateObserverKey(e),
+          o = this.sharedObservers.get(r);
+        if (!o) {
+          let i = this.getEvaluator(e);
+          if (!i?.observe) return () => {};
           let s = new Set(),
-            a = o.observe(e, async () => {
+            a = i.observe(e, async () => {
               this.invalidateConditionCache(e);
               let c = Array.from(s, async (l) => {
                 try {
@@ -2428,47 +2431,47 @@ var yr = m((Ct) => {
               await Promise.allSettled(c);
             });
           if (!a) return () => {};
-          (i = { cleanup: a, refCount: 0, callbacks: s }),
-            this.sharedObservers.set(n, i);
+          (o = { cleanup: a, refCount: 0, callbacks: s }),
+            this.sharedObservers.set(r, o);
         }
         return (
-          i.callbacks.add(t),
-          i.refCount++,
-          () => this.releaseSharedObserver(n, t)
+          o.callbacks.add(t),
+          o.refCount++,
+          () => this.releaseSharedObserver(r, t)
         );
       };
       releaseSharedObserver = (e, t) => {
-        let n = this.sharedObservers.get(e);
+        let r = this.sharedObservers.get(e);
         if (
-          !(!n || !n.callbacks.delete(t)) &&
-          ((n.refCount = Math.max(0, n.refCount - 1)),
-          n.refCount <= 0 && n.callbacks.size === 0)
+          !(!r || !r.callbacks.delete(t)) &&
+          ((r.refCount = Math.max(0, r.refCount - 1)),
+          r.refCount <= 0 && r.callbacks.size === 0)
         ) {
           try {
-            n.cleanup();
-          } catch (o) {
-            console.error("Error cleaning up shared observer:", o);
+            r.cleanup();
+          } catch (i) {
+            console.error("Error cleaning up shared observer:", i);
           }
           this.sharedObservers.delete(e);
         }
       };
     };
 });
-var vr = m((St) => {
+var Tr = m((Ct) => {
   "use strict";
-  Object.defineProperty(St, "__esModule", { value: !0 });
-  Object.defineProperty(St, "ConditionalPlaybackManager", {
+  Object.defineProperty(Ct, "__esModule", { value: !0 });
+  Object.defineProperty(Ct, "ConditionalPlaybackManager", {
     enumerable: !0,
     get: function () {
-      return as;
+      return us;
     },
   });
-  var ss = X(),
-    as = class {
+  var ls = X(),
+    us = class {
       matchMediaInstances = new Map();
-      setupConditionalContext = (e, t, n) => {
-        let { conditionalPlayback: i, triggers: o, id: s } = e;
-        if (!i || i.length === 0) {
+      setupConditionalContext = (e, t, r) => {
+        let { conditionalPlayback: o, triggers: i, id: s } = e;
+        if (!o || o.length === 0) {
           t(null);
           return;
         }
@@ -2480,14 +2483,14 @@ var vr = m((St) => {
         }
         this.matchMediaInstances.set(s, a);
         let c = !0,
-          l = o.some(
-            ([, { controlType: u }]) => u === ss.TimelineControlType.LOAD
+          l = i.some(
+            ([, { controlType: u }]) => u === ls.TimelineControlType.LOAD
           );
-        a.add(this.buildConditionsObject(i), (u) => {
+        a.add(this.buildConditionsObject(o), (u) => {
           if (l && !c) return !1;
           c = !1;
-          let d = this.evaluateConditions(u.conditions || {}, i);
-          return (!d || d.behavior === "skip-to-end") && t(d), n;
+          let d = this.evaluateConditions(u.conditions || {}, o);
+          return (!d || d.behavior === "skip-to-end") && t(d), r;
         });
       };
       cleanup = (e) => {
@@ -2500,16 +2503,16 @@ var vr = m((St) => {
       };
       buildConditionsObject = (e) => {
         let t = {};
-        for (let n of e)
-          switch (n.type) {
+        for (let r of e)
+          switch (r.type) {
             case "prefers-reduced-motion": {
               t.prefersReduced = "(prefers-reduced-motion: reduce)";
               break;
             }
             case "breakpoint": {
-              (n.breakpoints || []).forEach((o) => {
-                let s = cs[o];
-                s && (t[`breakpoint_${o}`] = s);
+              (r.breakpoints || []).forEach((i) => {
+                let s = ds[i];
+                s && (t[`breakpoint_${i}`] = s);
               });
               break;
             }
@@ -2519,51 +2522,51 @@ var vr = m((St) => {
         return (t.fallback = "(min-width: 0px)"), t;
       };
       evaluateConditions(e, t) {
-        let n = [];
+        let r = [];
         for (let s of t)
           s.type === "prefers-reduced-motion" &&
             e.prefersReduced &&
-            n.push({ condition: s, type: "prefers-reduced-motion" }),
+            r.push({ condition: s, type: "prefers-reduced-motion" }),
             s.type === "breakpoint" &&
               (s.breakpoints || []).some((l) => e[`breakpoint_${l}`]) &&
-              n.push({ condition: s, type: "breakpoint" });
-        if (n.length === 0) return null;
-        let i = n.find(({ condition: s }) => s.behavior === "dont-animate");
-        if (i)
+              r.push({ condition: s, type: "breakpoint" });
+        if (r.length === 0) return null;
+        let o = r.find(({ condition: s }) => s.behavior === "dont-animate");
+        if (o)
           return {
             behavior: "dont-animate",
             matchedConditions: {
-              prefersReduced: i.type === "prefers-reduced-motion",
-              breakpointMatched: i.type === "breakpoint",
+              prefersReduced: o.type === "prefers-reduced-motion",
+              breakpointMatched: o.type === "breakpoint",
             },
           };
-        let o = n[0];
+        let i = r[0];
         return {
-          behavior: o.condition.behavior,
+          behavior: i.condition.behavior,
           matchedConditions: {
-            prefersReduced: o.type === "prefers-reduced-motion",
-            breakpointMatched: o.type === "breakpoint",
+            prefersReduced: i.type === "prefers-reduced-motion",
+            breakpointMatched: i.type === "breakpoint",
           },
         };
       }
     },
-    cs = {
+    ds = {
       tiny: "(max-width: 479px) and (min-width: 0px)",
       small: "(max-width: 767px) and (min-width: 480px)",
       medium: "(max-width: 991px) and (min-width: 768px)",
       main: "(min-width: 992px)",
     };
 });
-var Tr = m((Et) => {
+var Sr = m((Et) => {
   "use strict";
   Object.defineProperty(Et, "__esModule", { value: !0 });
   Object.defineProperty(Et, "PluginRegistry", {
     enumerable: !0,
     get: function () {
-      return ls;
+      return fs;
     },
   });
-  var ls = class {
+  var fs = class {
     plugins = new Map();
     extensionsByPoint = new Map();
     activePlugins = new Set();
@@ -2574,34 +2577,34 @@ var Tr = m((Et) => {
       );
     }
     async registerPlugin(e) {
-      let t = br(e.manifest.id);
+      let t = wr(e.manifest.id);
       if (this.plugins.has(t))
         throw new Error(`Plugin ${t} is already registered`);
-      let n = Object.entries(e.manifest.dependencies ?? {});
-      for (let [i] of n)
-        if (!this.plugins.has(i))
-          throw new Error(`Missing dependency: ${i} required by ${t}`);
+      let r = Object.entries(e.manifest.dependencies ?? {});
+      for (let [o] of r)
+        if (!this.plugins.has(o))
+          throw new Error(`Missing dependency: ${o} required by ${t}`);
       this.plugins.set(t, e), e.initialize && (await e.initialize());
-      for (let i of e.extensions) this.registerExtension(i);
-      n.length || (await this.activatePlugin(t));
+      for (let o of e.extensions) this.registerExtension(o);
+      r.length || (await this.activatePlugin(t));
     }
     registerExtension(e) {
       this.extensionsByPoint.has(e.extensionPoint) ||
         this.extensionsByPoint.set(e.extensionPoint, new Map());
       let t = this.extensionsByPoint.get(e.extensionPoint),
-        n = e.id;
-      if (t.has(n))
+        r = e.id;
+      if (t.has(r))
         throw new Error(
-          `Extension ${n} is already registered for point ${e.extensionPoint}`
+          `Extension ${r} is already registered for point ${e.extensionPoint}`
         );
-      t.set(n, e);
+      t.set(r, e);
     }
     async activatePlugin(e) {
       if (this.activePlugins.has(e)) return;
       let t = this.plugins.get(e);
       if (!t) throw new Error(`Cannot activate unknown plugin: ${e}`);
-      let n = Object.keys(t.manifest.dependencies ?? {});
-      for (let i of n) await this.activatePlugin(i);
+      let r = Object.keys(t.manifest.dependencies ?? {});
+      for (let o of r) await this.activatePlugin(o);
       t.activate && (await t.activate()), this.activePlugins.add(e);
     }
     async deactivatePlugin(e) {
@@ -2611,20 +2614,20 @@ var Tr = m((Et) => {
       t.deactivate && (await t.deactivate()), this.activePlugins.delete(e);
     }
     async unregisterPlugin(e, t) {
-      let n = br([e, t]),
-        i = this.plugins.get(n);
-      if (i) {
-        this.activePlugins.has(n) && (await this.deactivatePlugin(n));
-        for (let o of i.extensions)
-          o.extensionPoint === "condition" &&
-            o.implementation.dispose &&
-            (await o.implementation.dispose()),
+      let r = wr([e, t]),
+        o = this.plugins.get(r);
+      if (o) {
+        this.activePlugins.has(r) && (await this.deactivatePlugin(r));
+        for (let i of o.extensions)
+          i.extensionPoint === "condition" &&
+            i.implementation.dispose &&
+            (await i.implementation.dispose()),
             this.extensionsByPoint
-              .get(o.extensionPoint)
-              ?.delete(`${n}:${o.id}`);
-        i.dispose && (await i.dispose()),
-          this.plugins.delete(n),
-          this.pluginStorage.delete(n);
+              .get(i.extensionPoint)
+              ?.delete(`${r}:${i.id}`);
+        o.dispose && (await o.dispose()),
+          this.plugins.delete(r),
+          this.pluginStorage.delete(r);
       }
     }
     getExtensions(e) {
@@ -2649,8 +2652,8 @@ var Tr = m((Et) => {
       return this.plugins.values();
     }
   };
-  function br(r) {
-    return `${r[0]}:${r[1]}`;
+  function wr(n) {
+    return `${n[0]}:${n[1]}`;
   }
 });
 var Ce = m((Mt) => {
@@ -2659,99 +2662,99 @@ var Ce = m((Mt) => {
   Object.defineProperty(Mt, "BaseTriggerStrategy", {
     enumerable: !0,
     get: function () {
-      return us;
+      return ps;
     },
   });
-  var us = class {
+  var ps = class {
     runTrigger;
     runTimelineAction;
     skipToEndState;
-    constructor(e, t, n) {
+    constructor(e, t, r) {
       (this.runTrigger = e),
         (this.runTimelineAction = t),
-        (this.skipToEndState = n);
+        (this.skipToEndState = r);
     }
   };
 });
-var wr = m((At) => {
+var Cr = m((At) => {
   "use strict";
   Object.defineProperty(At, "__esModule", { value: !0 });
   Object.defineProperty(At, "StandardTriggerStrategy", {
     enumerable: !0,
     get: function () {
-      return ps;
+      return ms;
     },
   });
-  var ds = Ce();
-  function fs(r) {
-    if (!r || typeof r != "object") return !1;
-    let e = r;
+  var gs = Ce();
+  function hs(n) {
+    if (!n || typeof n != "object") return !1;
+    let e = n;
     return e.type === "timeline-role" && typeof e.role == "string";
   }
-  var ps = class extends ds.BaseTriggerStrategy {
+  var ms = class extends gs.BaseTriggerStrategy {
     getTimelineIdsForRole;
-    constructor(e, t, n, i) {
-      super(e, t, n), (this.getTimelineIdsForRole = i);
+    constructor(e, t, r, o) {
+      super(e, t, r), (this.getTimelineIdsForRole = o);
     }
-    bind(e, t, n) {
+    bind(e, t, r) {
       let {
-          interactionId: i,
-          elements: o,
+          interactionId: o,
+          elements: i,
           triggerHandler: s,
           eventManager: a,
           conditionalContext: c,
           cleanupMap: l,
           delay: u,
-        } = n,
+        } = r,
         d = e[1],
         f = d.assignedTimelineRole;
-      for (let g of o) {
+      for (let g of i) {
         if (!g) continue;
         let h = l.get(g);
         h || ((h = new Set()), l.set(g, h));
         let p = s(e, g, a, (y) => {
-          let S = fs(y) ? y.role : f,
-            M = S ? this.getTimelineIdsForRole(t, S) : void 0;
+          let E = hs(y) ? y.role : f,
+            M = E ? this.getTimelineIdsForRole(t, E) : void 0;
           if (M?.length === 0) return;
           if (c !== null) {
             c.behavior === "skip-to-end" && this.skipToEndState(t, null, d, M);
             return;
           }
-          let w = () => {
-            this.runTrigger(e, g, i, M).catch((C) =>
-              console.error("Error in trigger execution:", C)
+          let S = () => {
+            this.runTrigger(e, g, o, M).catch((w) =>
+              console.error("Error in trigger execution:", w)
             );
           };
-          d.conditionalLogic || !u ? w() : setTimeout(w, u * 1e3);
+          d.conditionalLogic || !u ? S() : setTimeout(S, u * 1e3);
         });
         p && h.add(p);
       }
     }
   };
 });
-var Cr = m((Ot) => {
+var Er = m((Ot) => {
   "use strict";
   Object.defineProperty(Ot, "__esModule", { value: !0 });
   Object.defineProperty(Ot, "LoadTriggerStrategy", {
     enumerable: !0,
     get: function () {
-      return hs;
+      return vs;
     },
   });
-  var gs = Ce(),
-    hs = class extends gs.BaseTriggerStrategy {
+  var ys = Ce(),
+    vs = class extends ys.BaseTriggerStrategy {
       loadInteractions;
       getTimeline;
-      constructor(e, t, n, i, o) {
-        super(e, t, n), (this.loadInteractions = i), (this.getTimeline = o);
+      constructor(e, t, r, o, i) {
+        super(e, t, r), (this.loadInteractions = o), (this.getTimeline = i);
       }
-      bind(e, t, n) {
+      bind(e, t, r) {
         if (window.__wf_ix3) return;
-        let { conditionalContext: i, delay: o } = n,
+        let { conditionalContext: o, delay: i } = r,
           s = e[1];
         this.loadInteractions.push(() => {
-          if (i !== null) {
-            i.behavior === "skip-to-end" && this.skipToEndState(t, null);
+          if (o !== null) {
+            o.behavior === "skip-to-end" && this.skipToEndState(t, null);
             return;
           }
           let a = () => {
@@ -2765,53 +2768,53 @@ var Cr = m((Ot) => {
                   : this.runTimelineAction(c, s, null));
             }
           };
-          o ? setTimeout(a, o * 1e3) : a();
+          i ? setTimeout(a, i * 1e3) : a();
         });
       }
     };
 });
-var Sr = m((_t) => {
+var Mr = m((_t) => {
   "use strict";
   Object.defineProperty(_t, "__esModule", { value: !0 });
   Object.defineProperty(_t, "ScrollTriggerStrategy", {
     enumerable: !0,
     get: function () {
-      return ys;
+      return Ts;
     },
   });
-  var ms = Ce(),
-    ys = class extends ms.BaseTriggerStrategy {
+  var bs = Ce(),
+    Ts = class extends bs.BaseTriggerStrategy {
       setupScrollControl;
-      constructor(e, t, n, i) {
-        super(e, t, n), (this.setupScrollControl = i);
+      constructor(e, t, r, o) {
+        super(e, t, r), (this.setupScrollControl = o);
       }
-      bind(e, t, n) {
-        let { interactionId: i, elements: o, conditionalContext: s } = n,
+      bind(e, t, r) {
+        let { interactionId: o, elements: i, conditionalContext: s } = r,
           a = e[1].scrollTriggerConfig;
         if (a) {
-          for (let c of o)
+          for (let c of i)
             if (c) {
               if (s !== null) {
                 s.behavior === "skip-to-end" && this.skipToEndState(t, c);
                 continue;
               }
               for (let l of t.timelineIds ?? [])
-                this.setupScrollControl(l, i, a, c);
+                this.setupScrollControl(l, o, a, c);
             }
         }
       }
     };
 });
-var Er = m((It) => {
+var Ar = m((It) => {
   "use strict";
   Object.defineProperty(It, "__esModule", { value: !0 });
   Object.defineProperty(It, "ContinuousChannelManager", {
     enumerable: !0,
     get: function () {
-      return vs;
+      return ws;
     },
   });
-  var vs = class {
+  var ws = class {
       coordinator;
       resolveRole;
       channels;
@@ -2834,7 +2837,7 @@ var Er = m((It) => {
             ),
             null
           );
-        let n = new Ts(
+        let r = new Cs(
           {
             timelineId: t,
             initialValue: e.initialValue,
@@ -2845,12 +2848,12 @@ var Er = m((It) => {
           },
           this.coordinator
         );
-        return this.channels.set(t, n), n;
+        return this.channels.set(t, r), r;
       }
       fireInterval(e, t) {
-        let n = this.resolveRole(e);
-        n &&
-          this.coordinator.fireInterval(n, t.element ?? null, {
+        let r = this.resolveRole(e);
+        r &&
+          this.coordinator.fireInterval(r, t.element ?? null, {
             targetIndex: t.targetIndex,
             pluginPayload: t.pluginPayload,
           });
@@ -2862,128 +2865,116 @@ var Er = m((It) => {
         let t = this.resolveRole(e);
         return t ? this.coordinator.getTriggerMetadata(t) : null;
       }
-      publishChannel(e, t, n) {
-        this.coordinator.publishChannel(e, t, n);
+      publishChannel(e, t, r) {
+        this.coordinator.publishChannel(e, t, r);
       }
       cleanup() {
         for (let e of this.channels.values()) e.destroy();
         this.channels.clear();
       }
     },
-    bs = 1e-4,
-    Ts = class {
+    Ss = "power2.out",
+    Cs = class {
       coordinator;
-      current;
-      target;
-      unregisterTick;
-      lastTime;
-      smoothing;
+      proxy;
+      setter;
       timelineId;
       element;
-      animation;
       isPreviewEnabled;
       constructor(e, t) {
         (this.coordinator = t),
-          (this.unregisterTick = null),
-          (this.lastTime = 0),
-          (this.animate = () => {
-            let n = performance.now(),
-              i = n - this.lastTime;
-            this.lastTime = n;
-            let o = this.target - this.current,
-              s = Math.abs(o) > bs;
-            if (this.smoothing > 0 && s) {
-              let a = 1 - Math.exp(-i / this.smoothing);
-              (this.current += o * a), this.updateTimeline();
-            } else
-              (this.current = this.target),
-                this.updateTimeline(),
-                this.unregisterTick !== null &&
-                  (this.unregisterTick(), (this.unregisterTick = null));
-          }),
-          (this.current = this.target = e.initialValue),
-          (this.smoothing = e.smoothing ?? 0),
+          (this.proxy = { p: e.initialValue }),
           (this.timelineId = e.timelineId),
           (this.element = e.element ?? null),
-          (this.animation = e.animation),
-          (this.isPreviewEnabled = e.isPreviewEnabled),
-          this.updateTimeline();
+          (this.isPreviewEnabled = e.isPreviewEnabled);
+        let r = (e.smoothing ?? 0) / 1e3;
+        (this.setter =
+          r > 0
+            ? e.animation.quickTo(this.proxy, "p", {
+                duration: r,
+                ease: Ss,
+                onUpdate: () => this.updateTimeline(this.proxy.p),
+              })
+            : null),
+          this.updateTimeline(e.initialValue);
       }
       setProgress(e) {
-        (this.target = e),
-          this.unregisterTick === null &&
-            ((this.lastTime = performance.now()),
-            (this.unregisterTick = this.animation.addTicker(this.animate)));
+        this.setter
+          ? this.setter(e)
+          : ((this.proxy.p = e), this.updateTimeline(e));
+      }
+      setImmediate(e) {
+        this.setter
+          ? this.setter(e, e)
+          : ((this.proxy.p = e), this.updateTimeline(e));
       }
       destroy() {
-        this.unregisterTick !== null &&
-          (this.unregisterTick(), (this.unregisterTick = null));
+        this.setter?.tween.kill();
       }
-      animate;
-      updateTimeline() {
+      updateTimeline(e) {
         this.isPreviewEnabled() &&
           this.coordinator.setContinuousProgress(
             this.timelineId,
-            this.current,
+            e,
             this.element
           );
       }
     };
 });
-var Mr = m((Rt) => {
+var Or = m((Rt) => {
   "use strict";
   Object.defineProperty(Rt, "__esModule", { value: !0 });
   Object.defineProperty(Rt, "ContinuousTriggerStrategy", {
     enumerable: !0,
     get: function () {
-      return Es;
+      return Os;
     },
   });
-  var ws = Ce(),
-    Cs = Er();
-  function Ss(r) {
-    return r != null && "type" in r && r.type === "continuous";
+  var Es = Ce(),
+    Ms = Ar();
+  function As(n) {
+    return n != null && "type" in n && n.type === "continuous";
   }
-  var Es = class extends ws.BaseTriggerStrategy {
+  var Os = class extends Es.BaseTriggerStrategy {
     continuousCleanups;
     triggerCleanupFunctions;
     coordinator;
     getTimelineIdForRole;
-    constructor(e, t, n, i, o, s, a) {
-      super(e, t, n),
-        (this.continuousCleanups = i),
-        (this.triggerCleanupFunctions = o),
+    constructor(e, t, r, o, i, s, a) {
+      super(e, t, r),
+        (this.continuousCleanups = o),
+        (this.triggerCleanupFunctions = i),
         (this.coordinator = s),
         (this.getTimelineIdForRole = a);
     }
-    bind(e, t, n) {
+    bind(e, t, r) {
       let {
-        interactionId: i,
-        elements: o,
+        interactionId: o,
+        elements: i,
         triggerHandler: s,
         conditionalContext: a,
-      } = n;
-      for (let c of o) {
+      } = r;
+      for (let c of i) {
         if (!c) continue;
         if (a !== null) {
           a.behavior === "skip-to-end" && this.skipToEndState(t, c);
           continue;
         }
         let l = (f) => this.getTimelineIdForRole(t, f),
-          u = new Cs.ContinuousChannelManager(this.coordinator, l),
-          d = s(e, c, n.eventManager, (f) => {
-            if (Ss(f)) {
+          u = new Ms.ContinuousChannelManager(this.coordinator, l),
+          d = s(e, c, r.eventManager, (f) => {
+            if (As(f)) {
               let g = f.setup(u),
-                h = this.continuousCleanups.get(i);
-              h || ((h = new Map()), this.continuousCleanups.set(i, h)),
+                h = this.continuousCleanups.get(o);
+              h || ((h = new Map()), this.continuousCleanups.set(o, h)),
                 h.set(c, () => {
                   g(), u.cleanup();
                 });
             }
           });
         if (d) {
-          let f = this.triggerCleanupFunctions.get(i);
-          f || ((f = new Map()), this.triggerCleanupFunctions.set(i, f));
+          let f = this.triggerCleanupFunctions.get(o);
+          f || ((f = new Map()), this.triggerCleanupFunctions.set(o, f));
           let g = f.get(c);
           g || ((g = new Set()), f.set(c, g)), g.add(d);
         }
@@ -2991,30 +2982,30 @@ var Mr = m((Rt) => {
     }
   };
 });
-var Or = m((Pt) => {
+var Ir = m((xt) => {
   "use strict";
-  Object.defineProperty(Pt, "__esModule", { value: !0 });
-  Object.defineProperty(Pt, "IX3", {
+  Object.defineProperty(xt, "__esModule", { value: !0 });
+  Object.defineProperty(xt, "IX3", {
     enumerable: !0,
     get: function () {
-      return Fs;
+      return Bs;
     },
   });
-  var Se = X(),
-    Ms = ur(),
-    As = mr(),
-    Os = yr(),
-    _s = vr(),
-    Is = Tr(),
+  var Ee = X(),
+    _s = fr(),
+    Is = vr(),
+    Rs = br(),
+    xs = Tr(),
+    Ps = Sr(),
     z = pe(),
-    Rs = wr(),
-    Ps = Cr(),
-    xs = Sr(),
-    ks = Mr(),
-    Ns = 200,
-    Ar = 210,
+    ks = Cr(),
+    Ns = Er(),
+    Fs = Mr(),
+    Ls = Or(),
+    Ds = 200,
+    _r = 210,
     he,
-    Fs =
+    Bs =
       ((he = class {
         env;
         pluginReg;
@@ -3045,7 +3036,7 @@ var Or = m((Pt) => {
         conditionEval;
         constructor(e) {
           (this.env = e),
-            (this.pluginReg = new Is.PluginRegistry()),
+            (this.pluginReg = new Ps.PluginRegistry()),
             (this.timelineDefs = new Map()),
             (this.interactions = new Map()),
             (this.triggeredElements = new Map()),
@@ -3056,7 +3047,7 @@ var Or = m((Pt) => {
             (this.windowResizeSubscribers = new Set()),
             (this.debouncedWindowResize = (0, z.debounce)(() => {
               for (let t of this.windowResizeSubscribers) t();
-            }, Ns)),
+            }, Ds)),
             (this.bodyResizeObserver = null),
             (this.triggerObservers = new Map()),
             (this.timelineRefCounts = new Map()),
@@ -3066,33 +3057,33 @@ var Or = m((Pt) => {
             (this.pendingReactiveUpdates = new Map()),
             (this.reactiveExecutionContext = new Set()),
             (this.componentScopeSelectors = new Map()),
-            (this.eventMgr = Ms.EventManager.getInstance()),
+            (this.eventMgr = _s.EventManager.getInstance()),
             (this.loadInteractions = []),
             (this.addEventListener = this.eventMgr.addEventListener.bind(
               this.eventMgr
             )),
             (this.emit = this.eventMgr.emit.bind(this.eventMgr)),
-            (this.resolveTargets = (t, n, i) => {
-              let o = i?.scope?.type === "component" ? i.scope : null,
-                s = o?.componentId
-                  ? this.getComponentScopeSelector(o.componentId)
+            (this.resolveTargets = (t, r, o) => {
+              let i = o?.scope?.type === "component" ? o.scope : null,
+                s = i?.componentId
+                  ? this.getComponentScopeSelector(i.componentId)
                   : null,
-                a = o?.variants?.length ? o.variants : null,
-                c = this.resolveTargetsImpl(t, n, i, s),
+                a = i?.variants?.length ? i.variants : null,
+                c = this.resolveTargetsImpl(t, r, o, s),
                 l =
-                  s && n.triggerElement
-                    ? this.filterByInstance(c, s, n.triggerElement)
+                  s && r.triggerElement
+                    ? this.filterByInstance(c, s, r.triggerElement)
                     : c;
               return a && s ? this.filterByVariant(l, s, a) : l;
             }),
             (this.isTargetDynamic = (t) =>
               !!this.pluginReg.getTargetResolver(t)?.isDynamic),
             (this.getInteractionForTimeline = (t) => {
-              let n = this.timelineToInteractionId.get(t);
-              if (n) return this.interactions.get(n);
+              let r = this.timelineToInteractionId.get(t);
+              if (r) return this.interactions.get(r);
             }),
             window.addEventListener("resize", this.debouncedWindowResize),
-            (this.coordinator = new As.AnimationCoordinator(
+            (this.coordinator = new Is.AnimationCoordinator(
               this.timelineDefs,
               this.pluginReg.getActionHandler.bind(this.pluginReg),
               this.pluginReg.getTargetResolver.bind(this.pluginReg),
@@ -3100,15 +3091,15 @@ var Or = m((Pt) => {
               this.getInteractionForTimeline,
               e
             )),
-            (this.conditionEval = new Os.ConditionEvaluator(
+            (this.conditionEval = new Rs.ConditionEvaluator(
               this.pluginReg.getConditionEvaluator.bind(this.pluginReg)
             )),
             (this.conditionalPlaybackManager =
-              new _s.ConditionalPlaybackManager()),
+              new xs.ConditionalPlaybackManager()),
             (this.triggerStrategies = new Map([
               [
-                Se.TimelineControlType.STANDARD,
-                new Rs.StandardTriggerStrategy(
+                Ee.TimelineControlType.STANDARD,
+                new ks.StandardTriggerStrategy(
                   this.runTrigger.bind(this),
                   this.runTimelineAction.bind(this),
                   this.skipToEndState.bind(this),
@@ -3116,8 +3107,8 @@ var Or = m((Pt) => {
                 ),
               ],
               [
-                Se.TimelineControlType.LOAD,
-                new Ps.LoadTriggerStrategy(
+                Ee.TimelineControlType.LOAD,
+                new Ns.LoadTriggerStrategy(
                   this.runTrigger.bind(this),
                   this.runTimelineAction.bind(this),
                   this.skipToEndState.bind(this),
@@ -3126,8 +3117,8 @@ var Or = m((Pt) => {
                 ),
               ],
               [
-                Se.TimelineControlType.SCROLL,
-                new xs.ScrollTriggerStrategy(
+                Ee.TimelineControlType.SCROLL,
+                new Fs.ScrollTriggerStrategy(
                   this.runTrigger.bind(this),
                   this.runTimelineAction.bind(this),
                   this.skipToEndState.bind(this),
@@ -3135,8 +3126,8 @@ var Or = m((Pt) => {
                 ),
               ],
               [
-                Se.TimelineControlType.CONTINUOUS,
-                new ks.ContinuousTriggerStrategy(
+                Ee.TimelineControlType.CONTINUOUS,
+                new Ls.ContinuousTriggerStrategy(
                   this.runTrigger.bind(this),
                   this.runTimelineAction.bind(this),
                   this.skipToEndState.bind(this),
@@ -3165,34 +3156,34 @@ var Or = m((Pt) => {
           await this.pluginReg.registerPlugin(e);
         }
         register(e, t) {
-          if (t?.length) for (let n of t) this.timelineDefs.set(n.id, n);
+          if (t?.length) for (let r of t) this.timelineDefs.set(r.id, r);
           if (e?.length) {
-            for (let n of e) {
-              if (this.interactions.has(n.id)) {
+            for (let r of e) {
+              if (this.interactions.has(r.id)) {
                 console.warn(
-                  `Interaction with ID ${n.id} already exists. Use update() to modify it.`
+                  `Interaction with ID ${r.id} already exists. Use update() to modify it.`
                 );
                 continue;
               }
-              this.interactions.set(n.id, n);
-              let i = new Set();
-              this.interactionTimelineRefs.set(n.id, i),
+              this.interactions.set(r.id, r);
+              let o = new Set();
+              this.interactionTimelineRefs.set(r.id, o),
                 this.conditionalPlaybackManager.setupConditionalContext(
-                  n,
-                  (o) => {
-                    for (let s of n.timelineIds ?? [])
-                      i.add(s),
+                  r,
+                  (i) => {
+                    for (let s of r.timelineIds ?? [])
+                      o.add(s),
                         this.incrementTimelineRefCount(s),
-                        this.timelineToInteractionId.set(s, n.id),
-                        this.coordinator.createTimeline(s, n);
-                    for (let s of n.triggers ?? []) this.bindTrigger(s, n, o);
+                        this.timelineToInteractionId.set(s, r.id),
+                        this.coordinator.createTimeline(s, r);
+                    for (let s of r.triggers ?? []) this.bindTrigger(s, r, i);
                   },
                   () => {
-                    this.cleanupInteractionAnimations(n.id);
+                    this.cleanupInteractionAnimations(r.id);
                   }
                 );
             }
-            for (let n of this.loadInteractions) n();
+            for (let r of this.loadInteractions) r();
             if (
               ((this.loadInteractions.length = 0),
               this.coordinator.getScrollTriggers().size > 0)
@@ -3201,15 +3192,15 @@ var Or = m((Pt) => {
                 (this.windowSize.h = window.innerHeight),
                   (this.windowSize.w = window.innerWidth);
               });
-              let n = (0, z.debounce)(
+              let r = (0, z.debounce)(
                   () => {
                     (this.prevWindowSize.h = this.windowSize.h),
                       (this.prevWindowSize.w = this.windowSize.w);
                   },
-                  Ar,
+                  _r,
                   { leading: !0, trailing: !1 }
                 ),
-                i = (0, z.debounce)(() => {
+                o = (0, z.debounce)(() => {
                   if (
                     !(
                       this.windowSize.h !== this.prevWindowSize.h ||
@@ -3218,11 +3209,11 @@ var Or = m((Pt) => {
                   )
                     for (let a of this.coordinator.getScrollTriggers().values())
                       a.refresh();
-                }, Ar),
-                o = (s) => {
-                  for (let a of s) a.target === document.body && (n(), i());
+                }, _r),
+                i = (s) => {
+                  for (let a of s) a.target === document.body && (r(), o());
                 };
-              (this.bodyResizeObserver = new ResizeObserver(o)),
+              (this.bodyResizeObserver = new ResizeObserver(i)),
                 document.body && this.bodyResizeObserver.observe(document.body);
             }
           }
@@ -3230,48 +3221,48 @@ var Or = m((Pt) => {
         }
         remove(e) {
           let t = Array.isArray(e) ? e : [e];
-          for (let n of t) {
-            if (!this.interactions.has(n)) {
+          for (let r of t) {
+            if (!this.interactions.has(r)) {
               console.warn(
-                `Interaction with ID ${n} not found, skipping removal.`
+                `Interaction with ID ${r} not found, skipping removal.`
               );
               continue;
             }
-            this.cleanupTriggerObservers(n),
-              this.unbindAllTriggers(n),
-              this.cleanupContinuousControlsForInteraction(n);
-            let i = this.decrementTimelineReferences(n);
-            this.cleanupUnusedTimelines(i),
-              this.interactions.delete(n),
-              this.triggeredElements.delete(n),
-              this.interactionTimelineRefs.delete(n),
-              this.conditionalPlaybackManager.cleanup(n);
+            this.cleanupTriggerObservers(r),
+              this.unbindAllTriggers(r),
+              this.cleanupContinuousControlsForInteraction(r);
+            let o = this.decrementTimelineReferences(r);
+            this.cleanupUnusedTimelines(o),
+              this.interactions.delete(r),
+              this.triggeredElements.delete(r),
+              this.interactionTimelineRefs.delete(r),
+              this.conditionalPlaybackManager.cleanup(r);
           }
           return this;
         }
         update(e, t) {
-          let n = Array.isArray(e) ? e : [e],
-            i = t ? (Array.isArray(t) ? t : [t]) : [];
-          i.length && this.register([], i);
-          for (let o of n) {
-            let { id: s } = o;
+          let r = Array.isArray(e) ? e : [e],
+            o = t ? (Array.isArray(t) ? t : [t]) : [];
+          o.length && this.register([], o);
+          for (let i of r) {
+            let { id: s } = i;
             if (!this.interactions.has(s)) {
               console.warn(
                 `Interaction with ID ${s} not found, registering as new.`
               ),
-                this.register([o], []);
+                this.register([i], []);
               continue;
             }
-            this.remove(s), this.register([o], []);
+            this.remove(s), this.register([i], []);
           }
           return this;
         }
         destroyTimelineInstance(e) {
           this.coordinator.destroy(e);
           let t = `st_${e}_`;
-          for (let [n, i] of this.coordinator.getScrollTriggers().entries())
-            n.startsWith(t) &&
-              (i.kill(), this.coordinator.getScrollTriggers().delete(n));
+          for (let [r, o] of this.coordinator.getScrollTriggers().entries())
+            r.startsWith(t) &&
+              (o.kill(), this.coordinator.getScrollTriggers().delete(r));
         }
         cleanupUnusedTimelines(e) {
           for (let t of e)
@@ -3310,16 +3301,16 @@ var Or = m((Pt) => {
             this.timelineToInteractionId.clear(),
             this.componentScopeSelectors.clear();
         }
-        bindTrigger(e, t, n) {
-          let i = t.id,
-            o = this.pluginReg.getTriggerHandler(e),
+        bindTrigger(e, t, r) {
+          let o = t.id,
+            i = this.pluginReg.getTriggerHandler(e),
             s = e[1];
-          if (!o) {
+          if (!i) {
             console.warn("No trigger handler:", e[0]);
             return;
           }
-          let a = this.triggerCleanupFunctions.get(i) || new Map();
-          this.triggerCleanupFunctions.set(i, a);
+          let a = this.triggerCleanupFunctions.get(o) || new Map();
+          this.triggerCleanupFunctions.set(o, a);
           let { delay: c = 0, controlType: l } = s,
             u = (0, z.toSeconds)(c),
             d = this.eventMgr,
@@ -3329,15 +3320,15 @@ var Or = m((Pt) => {
           let h =
               l && (0, z.isValidControlType)(l)
                 ? l
-                : Se.TimelineControlType.STANDARD,
+                : Ee.TimelineControlType.STANDARD,
             p = this.triggerStrategies.get(h);
           p
             ? p.bind(e, t, {
-                interactionId: i,
+                interactionId: o,
                 elements: g,
-                triggerHandler: o,
+                triggerHandler: i,
                 eventManager: d,
-                conditionalContext: n,
+                conditionalContext: r,
                 cleanupMap: a,
                 delay: u || 0,
               })
@@ -3345,24 +3336,24 @@ var Or = m((Pt) => {
             s.conditionalLogic && this.setupTriggerReactiveMonitoring(e, t);
         }
         setupTriggerReactiveMonitoring(e, t) {
-          let { conditionalLogic: n } = e[1];
-          if (!n) return;
-          let i = `${t.id}:${t.triggers.indexOf(e)}`;
+          let { conditionalLogic: r } = e[1];
+          if (!r) return;
+          let o = `${t.id}:${t.triggers.indexOf(e)}`;
           try {
-            let o = this.conditionEval.observeConditionsForTrigger(
-                n.conditions,
+            let i = this.conditionEval.observeConditionsForTrigger(
+                r.conditions,
                 async () => {
                   await this.executeReactiveCallbackSafely(
                     t.id,
-                    i,
+                    o,
                     async () => {
                       let c =
                         (await this.conditionEval.evaluateConditionsForTrigger(
-                          n.conditions,
+                          r.conditions,
                           t
                         ))
-                          ? n.ifTrue
-                          : n.ifFalse;
+                          ? r.ifTrue
+                          : r.ifFalse;
                       if (c) {
                         let l = this.triggeredElements.get(t.id);
                         if (!l) return;
@@ -3385,14 +3376,14 @@ var Or = m((Pt) => {
               ),
               s = this.triggerObservers.get(t.id);
             s || ((s = new Map()), this.triggerObservers.set(t.id, s)),
-              s.set(i, o);
-          } catch (o) {
-            console.error("Error setting up trigger reactive monitoring:", o);
+              s.set(o, i);
+          } catch (i) {
+            console.error("Error setting up trigger reactive monitoring:", i);
           }
         }
-        async executeReactiveCallbackSafely(e, t, n) {
+        async executeReactiveCallbackSafely(e, t, r) {
           this.reactiveExecutionContext.has(t) ||
-            (this.pendingReactiveUpdates.set(t, n),
+            (this.pendingReactiveUpdates.set(t, r),
             this.debouncedReactiveCallback());
         }
         async processPendingReactiveUpdates() {
@@ -3400,38 +3391,38 @@ var Or = m((Pt) => {
           let e = new Map(this.pendingReactiveUpdates);
           this.pendingReactiveUpdates.clear();
           let t = new Map();
-          for (let [n, i] of e) {
-            let o = n.split(":")[0];
-            t.has(o) || t.set(o, []),
-              t.get(o).push({ triggerKey: n, callback: i });
+          for (let [r, o] of e) {
+            let i = r.split(":")[0];
+            t.has(i) || t.set(i, []),
+              t.get(i).push({ triggerKey: r, callback: o });
           }
-          for (let [n, i] of t)
-            await this.processInteractionReactiveUpdates(n, i);
+          for (let [r, o] of t)
+            await this.processInteractionReactiveUpdates(r, o);
         }
         async processInteractionReactiveUpdates(e, t) {
-          let n = this.reactiveCallbackQueues.get(e);
-          if (n)
+          let r = this.reactiveCallbackQueues.get(e);
+          if (r)
             try {
-              await n;
-            } catch (o) {
-              console.error("Error waiting for pending reactive callback:", o);
+              await r;
+            } catch (i) {
+              console.error("Error waiting for pending reactive callback:", i);
             }
-          let i = this.executeInteractionUpdates(t);
-          this.reactiveCallbackQueues.set(e, i);
+          let o = this.executeInteractionUpdates(t);
+          this.reactiveCallbackQueues.set(e, o);
           try {
-            await i;
+            await o;
           } finally {
-            this.reactiveCallbackQueues.get(e) === i &&
+            this.reactiveCallbackQueues.get(e) === o &&
               this.reactiveCallbackQueues.delete(e);
           }
         }
         async executeInteractionUpdates(e) {
-          for (let { triggerKey: t, callback: n } of e) {
+          for (let { triggerKey: t, callback: r } of e) {
             this.reactiveExecutionContext.add(t);
             try {
-              await n();
-            } catch (i) {
-              console.error("Error in reactive callback for %s:", t, i);
+              await r();
+            } catch (o) {
+              console.error("Error in reactive callback for %s:", t, o);
             } finally {
               this.reactiveExecutionContext.delete(t);
             }
@@ -3441,32 +3432,32 @@ var Or = m((Pt) => {
           if (e.length)
             return new Promise((t) => {
               Promise.resolve().then(() => {
-                e.forEach(({ timelineId: n, element: i, action: o }) => {
+                e.forEach(({ timelineId: r, element: o, action: i }) => {
                   try {
-                    if (!this.timelineDefs.has(n)) {
+                    if (!this.timelineDefs.has(r)) {
                       console.warn(
-                        `Timeline ${n} not found, skipping operation`
+                        `Timeline ${r} not found, skipping operation`
                       );
                       return;
                     }
-                    if (!i.isConnected) {
+                    if (!o.isConnected) {
                       console.warn(
                         "Element no longer in DOM, skipping timeline operation"
                       );
                       return;
                     }
-                    switch (o) {
+                    switch (i) {
                       case "pause-reset":
-                        this.coordinator.pause(n, i, 0);
+                        this.coordinator.pause(r, o, 0);
                         break;
                       default:
-                        console.warn(`Unknown timeline action: ${o}`);
+                        console.warn(`Unknown timeline action: ${i}`);
                     }
                   } catch (s) {
                     console.error(
                       "Error executing timeline operation: %s, %s",
-                      o,
-                      n,
+                      i,
+                      r,
                       s
                     );
                   }
@@ -3476,86 +3467,105 @@ var Or = m((Pt) => {
             });
         }
         getTimelineIdsForRole(e, t) {
-          let n = e.timelineIds ?? [],
-            i = n.filter(
-              (o) => this.timelineDefs.get(o)?.triggerMetadata?.role === t
+          let r = e.timelineIds ?? [],
+            o = r.filter(
+              (i) => this.timelineDefs.get(i)?.triggerMetadata?.role === t
             );
-          if (i.length === 0 && n.length > 0) {
-            let o = n
+          if (o.length === 0 && r.length > 0) {
+            let i = r
               .map(
                 (s) => this.timelineDefs.get(s)?.triggerMetadata?.role || "none"
               )
               .join(", ");
             console.warn(
-              `IX3: No timelines found for role '${t}' in interaction '${e.id}'. Available roles: [${o}]`
+              `IX3: No timelines found for role '${t}' in interaction '${e.id}'. Available roles: [${i}]`
             );
           }
-          return i;
+          return o;
         }
         getTimelineIdForRole(e, t) {
           return this.getTimelineIdsForRole(e, t)[0];
         }
-        async runTrigger(e, t, n, i) {
+        async runTrigger(e, t, r, o) {
           if (window.__wf_ix3) return;
-          let o = e[1],
-            s = this.triggeredElements.get(n);
-          s || this.triggeredElements.set(n, (s = new Set())), s.add(t);
-          let a = this.interactions.get(n);
+          let i = e[1],
+            s = this.triggeredElements.get(r);
+          s || this.triggeredElements.set(r, (s = new Set())), s.add(t);
+          let a = this.interactions.get(r);
           if (!a || !a.triggers.includes(e)) return;
-          let c = i ?? a.timelineIds ?? [];
-          if (o.conditionalLogic)
+          let c = o ?? a.timelineIds ?? [];
+          if (i.conditionalLogic)
             try {
               let u = (await this.conditionEval.evaluateConditionsForTrigger(
-                o.conditionalLogic.conditions,
+                i.conditionalLogic.conditions,
                 a
               ))
-                ? o.conditionalLogic.ifTrue
-                : o.conditionalLogic.ifFalse;
+                ? i.conditionalLogic.ifTrue
+                : i.conditionalLogic.ifFalse;
               u && this.executeConditionalOutcome(u, t, a, c);
             } catch (l) {
               console.error("Error evaluating trigger conditional logic:", l),
-                c.forEach((u) => this.runTimelineAction(u, o, t));
+                c.forEach((u) => this.runTimelineAction(u, i, t));
             }
-          else c.forEach((l) => this.runTimelineAction(l, o, t));
+          else c.forEach((l) => this.runTimelineAction(l, i, t));
         }
-        skipToEndState(e, t, n, i) {
-          (i ?? e.timelineIds ?? []).forEach((s) => {
+        skipToEndState(e, t, r, o) {
+          (o ?? e.timelineIds ?? []).forEach((s) => {
             let a = this.coordinator.getTimeline(s, t);
             if (!a) return;
-            let c = n ? this.getEffectivePlaybackConfig(s, n).control : void 0,
-              l = c === "reverse" || c === "reverseFlipEase";
-            this.coordinator.setTotalProgress(
-              s,
-              l || a.reversed() ? 0 : 1,
-              t ?? null
-            );
+            let c = r ? this.getEffectivePlaybackConfig(s, r).control : void 0;
+            if (c === "pause" || c === "stop" || c === "none") return;
+            let l;
+            switch (c) {
+              case "reverse":
+              case "reverseFlipEase":
+                l = 0;
+                break;
+              case "togglePlayReverse":
+                l = Math.round(1 - a.totalProgress());
+                break;
+              case "resume":
+                l = a.reversed() ? 0 : 1;
+                break;
+              case "play":
+              case "restart":
+              case void 0:
+                l = 1;
+                break;
+              default: {
+                let u = c;
+                l = 1;
+                break;
+              }
+            }
+            this.coordinator.setTotalProgress(s, l, t ?? null);
           });
         }
-        executeConditionalOutcome(e, t, n, i) {
+        executeConditionalOutcome(e, t, r, o) {
           let {
-              control: o,
+              control: i,
               targetTimelineId: s,
               speed: a,
               jump: c,
               delay: l = 0,
             } = e,
             u = (0, z.toSeconds)(l);
-          if (o === "none") return;
-          let d = n.timelineIds ?? [],
+          if (i === "none") return;
+          let d = r.timelineIds ?? [],
             f;
           if (s) {
             if (!d.includes(s)) {
               console.warn(
                 `Target timeline '${s}' not found in interaction '${
-                  n.id
+                  r.id
                 }'. Available timelines: ${d.join(", ")}`
               );
               return;
             }
             f = [s];
           } else f = d;
-          if (i) {
-            let h = new Set(i);
+          if (o) {
+            let h = new Set(o);
             f = f.filter((p) => h.has(p));
           }
           if (f.length === 0) return;
@@ -3563,7 +3573,7 @@ var Or = m((Pt) => {
             f.forEach((h) => {
               a !== void 0 && this.coordinator.setTimeScale(h, a, t);
               let p = (0, z.toSeconds)(c);
-              switch (o) {
+              switch (i) {
                 case "play":
                   this.coordinator.play(h, t, p);
                   break;
@@ -3588,7 +3598,7 @@ var Or = m((Pt) => {
                   break;
                 default: {
                   this.coordinator.restart(h, t);
-                  let y = o;
+                  let y = i;
                   break;
                 }
               }
@@ -3601,14 +3611,14 @@ var Or = m((Pt) => {
             : g();
         }
         getEffectivePlaybackConfig(e, t) {
-          let n = this.timelineDefs.get(e);
-          if (n?.triggerMetadata) {
-            let i = n.settings;
+          let r = this.timelineDefs.get(e);
+          if (r?.triggerMetadata) {
+            let o = r.settings;
             return {
-              control: i?.control,
-              delay: i?.delay,
-              jump: i?.jump,
-              speed: i?.speed,
+              control: o?.control,
+              delay: o?.delay,
+              jump: o?.jump,
+              speed: o?.speed,
             };
           }
           return {
@@ -3618,10 +3628,10 @@ var Or = m((Pt) => {
             speed: t.speed,
           };
         }
-        runTimelineAction(e, t, n) {
+        runTimelineAction(e, t, r) {
           let {
-              control: i,
-              delay: o,
+              control: o,
+              delay: i,
               jump: s,
               speed: a,
             } = this.getEffectivePlaybackConfig(e, t),
@@ -3637,44 +3647,44 @@ var Or = m((Pt) => {
             e = d;
           }
           let l = () => {
-              this.coordinator.setTimeScale(e, a ?? 1, n);
+              this.coordinator.setTimeScale(e, a ?? 1, r);
               let d = (0, z.toSeconds)(s);
-              switch (i) {
+              switch (o) {
                 case "play":
-                  this.coordinator.play(e, n, d);
+                  this.coordinator.play(e, r, d);
                   break;
                 case "pause":
-                  this.coordinator.pause(e, n, d);
+                  this.coordinator.pause(e, r, d);
                   break;
                 case "resume":
-                  this.coordinator.resume(e, n, d);
+                  this.coordinator.resume(e, r, d);
                   break;
                 case "reverse":
                 case "reverseFlipEase":
-                  this.coordinator.reverse(e, n, d);
+                  this.coordinator.reverse(e, r, d);
                   break;
                 case "restart":
-                  this.coordinator.restart(e, n);
+                  this.coordinator.restart(e, r);
                   break;
                 case "togglePlayReverse":
-                  this.coordinator.togglePlayReverse(e, n);
+                  this.coordinator.togglePlayReverse(e, r);
                   break;
                 case "stop":
-                  this.coordinator.pause(e, n, d);
+                  this.coordinator.pause(e, r, d);
                   break;
                 case "none":
                   break;
                 case void 0:
-                  this.coordinator.restart(e, n);
+                  this.coordinator.restart(e, r);
                   break;
                 default: {
-                  let f = i;
-                  this.coordinator.restart(e, n);
+                  let f = o;
+                  this.coordinator.restart(e, r);
                   break;
                 }
               }
             },
-            u = (0, z.toSeconds)(o);
+            u = (0, z.toSeconds)(i);
           u && u > 0 ? setTimeout(l, u * 1e3) : l();
         }
         resolveTargets;
@@ -3688,36 +3698,36 @@ var Or = m((Pt) => {
             t
           );
         }
-        resolveTargetsImpl(e, t, n, i) {
-          let [o, s, a] = e;
+        resolveTargetsImpl(e, t, r, o) {
+          let [i, s, a] = e;
           if (s === "*" && a && a.filterBy) {
-            let d = this.resolveUniversalSelectorOptimized(a, t, n, i);
+            let d = this.resolveUniversalSelectorOptimized(a, t, r, o);
             if (d) return d;
           }
-          let c = this.pluginReg.getTargetResolver([o, s]);
+          let c = this.pluginReg.getTargetResolver([i, s]);
           if (!c) return [];
-          let l = c.resolve([o, s], t),
-            u = i ? this.filterByScope(l, i) : l;
+          let l = c.resolve([i, s], t),
+            u = o ? this.filterByScope(l, o) : l;
           return !u.length || !a || a.relationship === "none" || !a.filterBy
             ? u
             : this.applyRelationshipFilter(
                 u,
                 a.relationship,
-                this.resolveTargetsImpl(a.filterBy, t, n, i),
+                this.resolveTargetsImpl(a.filterBy, t, r, o),
                 a.firstMatchOnly
               );
         }
-        resolveUniversalSelectorOptimized(e, t, n, i) {
+        resolveUniversalSelectorOptimized(e, t, r, o) {
           if (!e.filterBy) return null;
-          let o = this.resolveTargetsImpl(e.filterBy, t, n, i),
-            s = o.length;
+          let i = this.resolveTargetsImpl(e.filterBy, t, r, o),
+            s = i.length;
           if (!s) return [];
           let a = !!e.firstMatchOnly;
           switch (e.relationship) {
             case "direct-child-of": {
               let c = [];
               for (let l = 0; l < s; l++) {
-                let u = o[l];
+                let u = i[l];
                 if (!u) continue;
                 let d = u.children;
                 for (let f = 0; f < d.length; f++)
@@ -3728,7 +3738,7 @@ var Or = m((Pt) => {
             case "within": {
               let c = [];
               for (let l = 0; l < s; l++) {
-                let u = o[l];
+                let u = i[l];
                 if (!u) continue;
                 let d = u.querySelectorAll("*");
                 for (let f = 0; f < d.length; f++)
@@ -3740,38 +3750,38 @@ var Or = m((Pt) => {
               let c = new Set(),
                 l = [];
               for (let u = 0; u < s; u++) {
-                let d = o[u];
+                let d = i[u];
                 if (!d) continue;
                 let f = d.parentElement;
                 if (f && !c.has(f) && (c.add(f), l.push(f), a)) break;
               }
-              return i ? this.filterByScope(l, i) : l;
+              return o ? this.filterByScope(l, o) : l;
             }
             case "next-sibling-of": {
               let c = [];
               for (let l = 0; l < s; l++) {
-                let u = o[l];
+                let u = i[l];
                 if (!u) continue;
                 let d = u.nextElementSibling;
                 if (d && (c.push(d), a)) break;
               }
-              return i ? this.filterByScope(c, i) : c;
+              return o ? this.filterByScope(c, o) : c;
             }
             case "prev-sibling-of": {
               let c = [];
               for (let l = 0; l < s; l++) {
-                let u = o[l];
+                let u = i[l];
                 if (!u) continue;
                 let d = u.previousElementSibling;
                 if (d && (c.push(d), a)) break;
               }
-              return i ? this.filterByScope(c, i) : c;
+              return o ? this.filterByScope(c, o) : c;
             }
             case "next-to": {
               let c = new Set(),
                 l = [];
               for (let u = 0; u < s; u++) {
-                let d = o[u];
+                let d = i[u];
                 if (!d) continue;
                 let f = d.parentElement;
                 if (f) {
@@ -3783,180 +3793,180 @@ var Or = m((Pt) => {
                   if (a && l.length) break;
                 }
               }
-              return i ? this.filterByScope(l, i) : l;
+              return o ? this.filterByScope(l, o) : l;
             }
             case "contains": {
               let c = new Set(),
                 l = [];
               for (let u = 0; u < s; u++) {
-                let d = o[u];
+                let d = i[u];
                 if (!d) continue;
                 let f = d.parentElement;
                 for (; f && !(c.has(f) || (c.add(f), l.push(f), a)); )
                   f = f.parentElement;
                 if (a && l.length) break;
               }
-              return i ? this.filterByScope(l, i) : l;
+              return o ? this.filterByScope(l, o) : l;
             }
             default:
               return null;
           }
         }
-        applyRelationshipFilter(e, t, n, i) {
-          if (!e.length || !n.length) return [];
+        applyRelationshipFilter(e, t, r, o) {
+          if (!e.length || !r.length) return [];
           if (t === "none") return e;
-          let o = [],
+          let i = [],
             s = new Set();
           switch (t) {
             case "direct-child-of": {
-              let a = new Set(n);
+              let a = new Set(r);
               for (let c = 0; c < e.length; c++) {
                 let l = e[c];
                 if (
                   !s.has(l) &&
                   l.parentElement &&
                   a.has(l.parentElement) &&
-                  (s.add(l), o.push(l), i)
+                  (s.add(l), i.push(l), o)
                 )
-                  return o;
+                  return i;
               }
-              return o;
+              return i;
             }
             case "direct-parent-of": {
               let a = new Set();
-              for (let c = 0; c < n.length; c++) {
-                let l = n[c].parentElement;
+              for (let c = 0; c < r.length; c++) {
+                let l = r[c].parentElement;
                 l && a.add(l);
               }
               for (let c = 0; c < e.length; c++) {
                 let l = e[c];
-                if (!s.has(l) && a.has(l) && (s.add(l), o.push(l), i)) return o;
+                if (!s.has(l) && a.has(l) && (s.add(l), i.push(l), o)) return i;
               }
-              return o;
+              return i;
             }
             case "next-sibling-of": {
-              let a = new Set(n);
+              let a = new Set(r);
               for (let c = 0; c < e.length; c++) {
                 let l = e[c];
                 if (s.has(l)) continue;
                 let u = l.previousElementSibling;
-                if (u && a.has(u) && (s.add(l), o.push(l), i)) return o;
+                if (u && a.has(u) && (s.add(l), i.push(l), o)) return i;
               }
-              return o;
+              return i;
             }
             case "prev-sibling-of": {
-              let a = new Set(n);
+              let a = new Set(r);
               for (let c = 0; c < e.length; c++) {
                 let l = e[c];
                 if (s.has(l)) continue;
                 let u = l.nextElementSibling;
-                if (u && a.has(u) && (s.add(l), o.push(l), i)) return o;
+                if (u && a.has(u) && (s.add(l), i.push(l), o)) return i;
               }
-              return o;
+              return i;
             }
             case "next-to": {
-              let a = new Set(n),
+              let a = new Set(r),
                 c = new Map();
-              for (let l = 0; l < n.length; l++) {
-                let u = n[l].parentElement;
+              for (let l = 0; l < r.length; l++) {
+                let u = r[l].parentElement;
                 u && c.set(u, (c.get(u) ?? 0) + 1);
               }
               for (let l = 0; l < e.length; l++) {
                 let u = e[l];
                 if (s.has(u) || !u.parentElement) continue;
                 let d = c.get(u.parentElement);
-                if (d && !(a.has(u) && d <= 1) && (s.add(u), o.push(u), i))
-                  return o;
+                if (d && !(a.has(u) && d <= 1) && (s.add(u), i.push(u), o))
+                  return i;
               }
-              return o;
+              return i;
             }
             case "within": {
-              let a = new Set(n);
+              let a = new Set(r);
               for (let c = 0; c < e.length; c++) {
                 let l = e[c];
                 if (s.has(l)) continue;
                 let u = l.parentElement;
                 for (; u; ) {
                   if (a.has(u)) {
-                    if ((s.add(l), o.push(l), i)) return o;
+                    if ((s.add(l), i.push(l), o)) return i;
                     break;
                   }
                   u = u.parentElement;
                 }
               }
-              return o;
+              return i;
             }
             case "contains": {
               let a = new Set();
-              for (let c = 0; c < n.length; c++) {
-                let l = n[c].parentElement;
+              for (let c = 0; c < r.length; c++) {
+                let l = r[c].parentElement;
                 for (; l && !a.has(l); ) a.add(l), (l = l.parentElement);
               }
               for (let c = 0; c < e.length; c++) {
                 let l = e[c];
-                if (!s.has(l) && a.has(l) && (s.add(l), o.push(l), i)) return o;
+                if (!s.has(l) && a.has(l) && (s.add(l), i.push(l), o)) return i;
               }
-              return o;
+              return i;
             }
             default:
               return [];
           }
         }
-        filterByInstance(e, t, n) {
+        filterByInstance(e, t, r) {
           if (!e.length) return e;
-          let i = n.closest(t);
-          if (!i) return e;
-          let o = -1;
+          let o = r.closest(t);
+          if (!o) return e;
+          let i = -1;
           for (let a = 0; a < e.length; a++)
-            if (e[a]?.closest(t) !== i) {
-              o = a;
+            if (e[a]?.closest(t) !== o) {
+              i = a;
               break;
             }
-          if (o === -1) return e;
-          let s = e.slice(0, o);
-          for (let a = o + 1; a < e.length; a++) {
+          if (i === -1) return e;
+          let s = e.slice(0, i);
+          for (let a = i + 1; a < e.length; a++) {
             let c = e[a];
-            c?.closest(t) === i && s.push(c);
+            c?.closest(t) === o && s.push(c);
           }
           return s;
         }
         filterByScope(e, t) {
           if (!e.length) return e;
-          let n = -1;
-          for (let o = 0; o < e.length; o++)
-            if (!e[o]?.closest(t)) {
-              n = o;
+          let r = -1;
+          for (let i = 0; i < e.length; i++)
+            if (!e[i]?.closest(t)) {
+              r = i;
               break;
             }
-          if (n === -1) return e;
-          let i = e.slice(0, n);
-          for (let o = n + 1; o < e.length; o++) {
-            let s = e[o];
-            s?.closest(t) && i.push(s);
+          if (r === -1) return e;
+          let o = e.slice(0, r);
+          for (let i = r + 1; i < e.length; i++) {
+            let s = e[i];
+            s?.closest(t) && o.push(s);
           }
-          return i;
+          return o;
         }
-        filterByVariant(e, t, n) {
+        filterByVariant(e, t, r) {
           if (!e.length) return e;
-          let i = (a) => {
+          let o = (a) => {
               let c = a.closest(t);
               if (!c) return !1;
               let l = c.getAttribute("data-wf-variant-state");
-              return l != null && n.includes(l);
+              return l != null && r.includes(l);
             },
-            o = -1;
+            i = -1;
           for (let a = 0; a < e.length; a++) {
             let c = e[a];
-            if (!c || !i(c)) {
-              o = a;
+            if (!c || !o(c)) {
+              i = a;
               break;
             }
           }
-          if (o === -1) return e;
-          let s = e.slice(0, o);
-          for (let a = o + 1; a < e.length; a++) {
+          if (i === -1) return e;
+          let s = e.slice(0, i);
+          for (let a = i + 1; a < e.length; a++) {
             let c = e[a];
-            c && i(c) && s.push(c);
+            c && o(c) && s.push(c);
           }
           return s;
         }
@@ -3967,25 +3977,25 @@ var Or = m((Pt) => {
         }
         decrementTimelineRefCount(e) {
           let t = this.timelineRefCounts.get(e) || 0,
-            n = Math.max(0, t - 1);
-          return this.timelineRefCounts.set(e, n), n;
+            r = Math.max(0, t - 1);
+          return this.timelineRefCounts.set(e, r), r;
         }
         decrementTimelineReferences(e) {
           let t = new Set(),
-            n = this.interactionTimelineRefs.get(e);
-          if (!n) return t;
-          for (let i of n) this.decrementTimelineRefCount(i) === 0 && t.add(i);
+            r = this.interactionTimelineRefs.get(e);
+          if (!r) return t;
+          for (let o of r) this.decrementTimelineRefCount(o) === 0 && t.add(o);
           return t;
         }
         unbindAllTriggers(e) {
           let t = this.triggerCleanupFunctions.get(e);
           if (t) {
-            for (let [, n] of t)
-              for (let i of n)
+            for (let [, r] of t)
+              for (let o of r)
                 try {
-                  i();
-                } catch (o) {
-                  console.error("Error during trigger cleanup:", o);
+                  o();
+                } catch (i) {
+                  console.error("Error during trigger cleanup:", i);
                 }
             this.triggerCleanupFunctions.delete(e);
           }
@@ -3993,14 +4003,14 @@ var Or = m((Pt) => {
         cleanupTriggerObservers(e) {
           let t = this.triggerObservers.get(e);
           if (t) {
-            for (let [n, i] of t) {
+            for (let [r, o] of t) {
               try {
-                i();
-              } catch (o) {
-                console.error("Error during trigger observer cleanup:", o);
+                o();
+              } catch (i) {
+                console.error("Error during trigger observer cleanup:", i);
               }
-              this.pendingReactiveUpdates.delete(n),
-                this.reactiveExecutionContext.delete(n);
+              this.pendingReactiveUpdates.delete(r),
+                this.reactiveExecutionContext.delete(r);
             }
             this.reactiveCallbackQueues.delete(e),
               this.triggerObservers.delete(e);
@@ -4009,11 +4019,11 @@ var Or = m((Pt) => {
         cleanupContinuousControlsForInteraction(e) {
           let t = this.continuousCleanups.get(e);
           if (t) {
-            for (let [, n] of t)
+            for (let [, r] of t)
               try {
-                n();
-              } catch (i) {
-                console.error("Error during continuous control cleanup:", i);
+                r();
+              } catch (o) {
+                console.error("Error during continuous control cleanup:", o);
               }
             this.continuousCleanups.delete(e);
           }
@@ -4023,8 +4033,8 @@ var Or = m((Pt) => {
             for (let [, t] of e)
               try {
                 t();
-              } catch (n) {
-                console.error("Error during continuous control cleanup:", n);
+              } catch (r) {
+                console.error("Error during continuous control cleanup:", r);
               }
           this.continuousCleanups.clear();
         }
@@ -4033,106 +4043,106 @@ var Or = m((Pt) => {
             this.cleanupContinuousControlsForInteraction(e);
           let t = this.interactionTimelineRefs.get(e);
           if (t)
-            for (let n of t)
-              this.decrementTimelineRefCount(n) === 0 &&
-                this.destroyTimelineInstance(n);
+            for (let r of t)
+              this.decrementTimelineRefCount(r) === 0 &&
+                this.destroyTimelineInstance(r);
           this.triggeredElements.delete(e);
         }
       }),
       fe(he, "instance"),
       he);
 });
-var Ir = m((xt) => {
+var xr = m((Pt) => {
   "use strict";
-  Object.defineProperty(xt, "__esModule", { value: !0 });
-  function Ls(r, e) {
-    for (var t in e) Object.defineProperty(r, t, { enumerable: !0, get: e[t] });
+  Object.defineProperty(Pt, "__esModule", { value: !0 });
+  function js(n, e) {
+    for (var t in e) Object.defineProperty(n, t, { enumerable: !0, get: e[t] });
   }
-  Ls(xt, {
+  js(Pt, {
     EASING_NAMES: function () {
-      return Bs.EASING_NAMES;
+      return Us.EASING_NAMES;
     },
     IX3: function () {
-      return Ds.IX3;
+      return Vs.IX3;
     },
     convertEaseConfigToGSAP: function () {
-      return _r.convertEaseConfigToGSAP;
+      return Rr.convertEaseConfigToGSAP;
     },
     convertEaseConfigToLinear: function () {
-      return _r.convertEaseConfigToLinear;
+      return Rr.convertEaseConfigToLinear;
     },
   });
-  var Ds = Or(),
-    Bs = pe(),
-    _r = mt();
+  var Vs = Ir(),
+    Us = pe(),
+    Rr = mt();
 });
-var Ee = m((Nt) => {
+var Me = m((Nt) => {
   "use strict";
   Object.defineProperty(Nt, "__esModule", { value: !0 });
-  function js(r, e) {
-    for (var t in e) Object.defineProperty(r, t, { enumerable: !0, get: e[t] });
+  function qs(n, e) {
+    for (var t in e) Object.defineProperty(n, t, { enumerable: !0, get: e[t] });
   }
-  js(Nt, {
+  qs(Nt, {
     getScrollY: function () {
-      return qs;
+      return Gs;
     },
     initScrollCache: function () {
-      return Us;
+      return Hs;
     },
     noop: function () {
-      return Vs;
+      return $s;
     },
   });
-  var Vs = () => {},
+  var $s = () => {},
     kt = 0,
-    Fe = 0,
+    Le = 0,
     me = null;
-  function Us() {
-    (Fe += 1),
+  function Hs() {
+    (Le += 1),
       me ||
         ((me = () => {
           kt = window.scrollY;
         }),
         (kt = window.scrollY),
         window.addEventListener("scroll", me, { passive: !0 }));
-    let r = !1;
+    let n = !1;
     return () => {
-      r ||
-        ((r = !0),
-        (Fe = Math.max(0, Fe - 1)),
-        Fe === 0 &&
+      n ||
+        ((n = !0),
+        (Le = Math.max(0, Le - 1)),
+        Le === 0 &&
           me &&
           (window.removeEventListener("scroll", me), (me = null)));
     };
   }
-  function qs() {
+  function Gs() {
     return kt;
   }
 });
 var Bt = m((Dt) => {
   "use strict";
   Object.defineProperty(Dt, "__esModule", { value: !0 });
-  function $s(r, e) {
-    for (var t in e) Object.defineProperty(r, t, { enumerable: !0, get: e[t] });
+  function zs(n, e) {
+    for (var t in e) Object.defineProperty(n, t, { enumerable: !0, get: e[t] });
   }
-  $s(Dt, {
+  zs(Dt, {
     COMPONENT_TIMELINE_ROLES: function () {
-      return oa;
+      return ca;
     },
     DEFAULT_MOUSE_FOLLOW_ANCHOR: function () {
-      return Ws;
+      return Zs;
     },
     DEFAULT_MOUSE_MOVE_INTERVAL_DISTANCE: function () {
-      return Ys;
+      return Qs;
     },
     IX3_WF_EXTENSION_KEYS: function () {
       return Ft;
     },
     MOUSE_MOVE_CHANNELS: function () {
-      return ra;
+      return sa;
     },
     MOUSE_MOVE_TIMELINE_ROLES: function () {
-      return Xs;
+      return Ks;
     },
     TIMELINE_ROLE_NAMES: function () {
       return B;
@@ -4141,109 +4151,109 @@ var Bt = m((Dt) => {
       return Lt;
     },
     VELOCITY_CAPABLE_PROPS: function () {
-      return Rr;
+      return Pr;
     },
     canUseVelocityInfluenceProperty: function () {
-      return Qs;
-    },
-    getEffectiveFollowMode: function () {
-      return Gs;
-    },
-    getMouseFollowConfig: function () {
-      return Hs;
-    },
-    getMouseMoveTimelineContext: function () {
-      return Le;
-    },
-    getOppositeMouseFollowAxis: function () {
       return ea;
     },
+    getEffectiveFollowMode: function () {
+      return Ys;
+    },
+    getMouseFollowConfig: function () {
+      return Ws;
+    },
+    getMouseMoveTimelineContext: function () {
+      return De;
+    },
+    getOppositeMouseFollowAxis: function () {
+      return ra;
+    },
     getSingleAxisMouseFollowMode: function () {
-      return zs;
+      return Xs;
     },
     isMouseMoveIntervalRole: function () {
-      return Ks;
-    },
-    isVelocityInfluenceEnabled: function () {
-      return Zs;
-    },
-    mouseFollowAxisToRole: function () {
       return ta;
     },
-    mouseFollowRoleToAxis: function () {
+    isVelocityInfluenceEnabled: function () {
       return Js;
     },
-    mouseFollowRoleToSiblingRole: function () {
+    mouseFollowAxisToRole: function () {
+      return ia;
+    },
+    mouseFollowRoleToAxis: function () {
       return na;
     },
+    mouseFollowRoleToSiblingRole: function () {
+      return oa;
+    },
     narrowMouseMoveIntervalPayload: function () {
-      return ia;
+      return aa;
     },
   });
   var Ft;
-  (function (r) {
-    (r.CLASS = "wf:class"),
-      (r.BODY = "wf:body"),
-      (r.ID = "wf:id"),
-      (r.TRIGGER_ONLY = "wf:trigger-only"),
-      (r.TRIGGER_ONLY_PARENT = "wf:trigger-only-parent"),
-      (r.SELECTOR = "wf:selector"),
-      (r.ATTRIBUTE = "wf:attribute"),
-      (r.INST = "wf:inst"),
-      (r.ANY_ELEMENT = "wf:any-element"),
-      (r.VIEWPORT = "wf:viewport"),
-      (r.STYLE = "wf:style"),
-      (r.TRANSFORM = "wf:transform"),
-      (r.LOTTIE = "wf:lottie"),
-      (r.SPLINE = "wf:spline"),
-      (r.VARIABLE = "wf:variable"),
-      (r.RIVE = "wf:rive"),
-      (r.ANIMATE_RIVE = "wf:animate-rive"),
-      (r.MOUSE_FOLLOW = "wf:mouse-follow"),
-      (r.CLICK = "wf:click"),
-      (r.HOVER = "wf:hover"),
-      (r.LOAD = "wf:load"),
-      (r.FOCUS = "wf:focus"),
-      (r.BLUR = "wf:blur"),
-      (r.SCROLL = "wf:scroll"),
-      (r.CUSTOM = "wf:custom"),
-      (r.CHANGE = "wf:change"),
-      (r.MOUSE_MOVE = "wf:mouse-move"),
-      (r.NAVBAR = "wf:navbar"),
-      (r.DROPDOWN = "wf:dropdown"),
-      (r.PREFERS_REDUCED_MOTION = "wf:prefersReducedMotion"),
-      (r.WEBFLOW_BREAKPOINTS = "wf:webflowBreakpoints"),
-      (r.CUSTOM_MEDIA_QUERY = "wf:customMediaQuery"),
-      (r.COLOR_SCHEME = "wf:colorScheme"),
-      (r.ELEMENT_DATA_ATTRIBUTE = "wf:elementDataAttribute"),
-      (r.CURRENT_TIME = "wf:currentTime"),
-      (r.ELEMENT_STATE = "wf:elementState");
+  (function (n) {
+    (n.CLASS = "wf:class"),
+      (n.BODY = "wf:body"),
+      (n.ID = "wf:id"),
+      (n.TRIGGER_ONLY = "wf:trigger-only"),
+      (n.TRIGGER_ONLY_PARENT = "wf:trigger-only-parent"),
+      (n.SELECTOR = "wf:selector"),
+      (n.ATTRIBUTE = "wf:attribute"),
+      (n.INST = "wf:inst"),
+      (n.ANY_ELEMENT = "wf:any-element"),
+      (n.VIEWPORT = "wf:viewport"),
+      (n.STYLE = "wf:style"),
+      (n.TRANSFORM = "wf:transform"),
+      (n.LOTTIE = "wf:lottie"),
+      (n.SPLINE = "wf:spline"),
+      (n.VARIABLE = "wf:variable"),
+      (n.RIVE = "wf:rive"),
+      (n.ANIMATE_RIVE = "wf:animate-rive"),
+      (n.MOUSE_FOLLOW = "wf:mouse-follow"),
+      (n.CLICK = "wf:click"),
+      (n.HOVER = "wf:hover"),
+      (n.LOAD = "wf:load"),
+      (n.FOCUS = "wf:focus"),
+      (n.BLUR = "wf:blur"),
+      (n.SCROLL = "wf:scroll"),
+      (n.CUSTOM = "wf:custom"),
+      (n.CHANGE = "wf:change"),
+      (n.MOUSE_MOVE = "wf:mouse-move"),
+      (n.NAVBAR = "wf:navbar"),
+      (n.DROPDOWN = "wf:dropdown"),
+      (n.PREFERS_REDUCED_MOTION = "wf:prefersReducedMotion"),
+      (n.WEBFLOW_BREAKPOINTS = "wf:webflowBreakpoints"),
+      (n.CUSTOM_MEDIA_QUERY = "wf:customMediaQuery"),
+      (n.COLOR_SCHEME = "wf:colorScheme"),
+      (n.ELEMENT_DATA_ATTRIBUTE = "wf:elementDataAttribute"),
+      (n.CURRENT_TIME = "wf:currentTime"),
+      (n.ELEMENT_STATE = "wf:elementState");
   })(Ft || (Ft = {}));
   var Lt;
-  (function (r) {
-    (r.ALL = "all"),
-      (r.PARENT = "parent"),
-      (r.CHILDREN = "children"),
-      (r.SIBLINGS = "siblings"),
-      (r.NEXT = "next"),
-      (r.PREVIOUS = "previous"),
-      (r.FIRST_ANCESTOR = "first-ancestor"),
-      (r.FIRST_DESCENDANT = "first-descendant"),
-      (r.DESCENDANTS = "descendants"),
-      (r.ANCESTORS = "ancestors");
+  (function (n) {
+    (n.ALL = "all"),
+      (n.PARENT = "parent"),
+      (n.CHILDREN = "children"),
+      (n.SIBLINGS = "siblings"),
+      (n.NEXT = "next"),
+      (n.PREVIOUS = "previous"),
+      (n.FIRST_ANCESTOR = "first-ancestor"),
+      (n.FIRST_DESCENDANT = "first-descendant"),
+      (n.DESCENDANTS = "descendants"),
+      (n.ANCESTORS = "ancestors");
   })(Lt || (Lt = {}));
-  function Hs(r) {
-    let e = r?.properties?.["wf:mouse-follow"];
+  function Ws(n) {
+    let e = n?.properties?.["wf:mouse-follow"];
     if (!(typeof e != "object" || e === null || Array.isArray(e))) return e;
   }
-  function Gs(r) {
-    return r?.followMode ?? "full";
+  function Ys(n) {
+    return n?.followMode ?? "full";
   }
-  function zs(r) {
-    return r === "x" ? "x-only" : "y-only";
+  function Xs(n) {
+    return n === "x" ? "x-only" : "y-only";
   }
-  var Ws = "50% 50%",
-    Ys = 100,
+  var Zs = "50% 50%",
+    Qs = 100,
     B = {
       MOUSE_X: "mouseX",
       MOUSE_Y: "mouseY",
@@ -4251,21 +4261,21 @@ var Bt = m((Dt) => {
       OPEN: "open",
       CLOSE: "close",
     };
-  function Le(r) {
-    return r === B.MOUSE_X
-      ? { kind: "mouse-x", role: r, axis: "x", siblingRole: B.MOUSE_Y }
-      : r === B.MOUSE_Y
-      ? { kind: "mouse-y", role: r, axis: "y", siblingRole: B.MOUSE_X }
-      : r === B.INTERVAL
-      ? { kind: "interval", role: r }
-      : { kind: "other", role: r ?? void 0 };
+  function De(n) {
+    return n === B.MOUSE_X
+      ? { kind: "mouse-x", role: n, axis: "x", siblingRole: B.MOUSE_Y }
+      : n === B.MOUSE_Y
+      ? { kind: "mouse-y", role: n, axis: "y", siblingRole: B.MOUSE_X }
+      : n === B.INTERVAL
+      ? { kind: "interval", role: n }
+      : { kind: "other", role: n ?? void 0 };
   }
-  var Xs = {
+  var Ks = {
       MOUSE_X: { role: B.MOUSE_X, label: "Mouse X" },
       MOUSE_Y: { role: B.MOUSE_Y, label: "Mouse Y" },
       INTERVAL: { role: B.INTERVAL, label: "Interval" },
     },
-    Rr = new Set([
+    Pr = new Set([
       "x",
       "y",
       "scale",
@@ -4276,44 +4286,44 @@ var Bt = m((Dt) => {
       "skewY",
       "opacity",
     ]);
-  function Zs(r) {
+  function Js(n) {
     return (
-      r?.pluginConfig?.type === "mouseMove" &&
-      !!r.pluginConfig.velocityInfluence
+      n?.pluginConfig?.type === "mouseMove" &&
+      !!n.pluginConfig.velocityInfluence
     );
   }
-  function Qs(r) {
-    return Rr.has(r);
+  function ea(n) {
+    return Pr.has(n);
   }
-  function Ks(r) {
-    return Le(r).kind === "interval";
+  function ta(n) {
+    return De(n).kind === "interval";
   }
-  function Js(r) {
-    let e = Le(r);
+  function na(n) {
+    let e = De(n);
     return e.kind === "mouse-x" || e.kind === "mouse-y" ? e.axis : null;
   }
-  function ea(r) {
-    return r === "x" ? "y" : "x";
+  function ra(n) {
+    return n === "x" ? "y" : "x";
   }
-  function ta(r) {
-    return r === "x" ? B.MOUSE_X : B.MOUSE_Y;
+  function ia(n) {
+    return n === "x" ? B.MOUSE_X : B.MOUSE_Y;
   }
-  function na(r) {
-    let e = Le(r);
+  function oa(n) {
+    let e = De(n);
     return e.kind === "mouse-x" || e.kind === "mouse-y" ? e.siblingRole : null;
   }
-  var ra = { POSITION: "wf:mouse-move:position", LEAVE: "wf:mouse-move:leave" };
-  function ia(r) {
-    if (typeof r != "object" || r === null) return {};
-    let e = r,
+  var sa = { POSITION: "wf:mouse-move:position", LEAVE: "wf:mouse-move:leave" };
+  function aa(n) {
+    if (typeof n != "object" || n === null) return {};
+    let e = n,
       t = {},
-      n = e.cursorPos;
+      r = e.cursorPos;
     return (
-      typeof n == "object" &&
-        n !== null &&
-        typeof n.x == "number" &&
-        typeof n.y == "number" &&
-        (t.cursorPos = { x: n.x, y: n.y }),
+      typeof r == "object" &&
+        r !== null &&
+        typeof r.x == "number" &&
+        typeof r.y == "number" &&
+        (t.cursorPos = { x: r.x, y: r.y }),
       typeof e.velocityFactor == "number" &&
         (t.velocityFactor = e.velocityFactor),
       typeof e.dirX == "number" && (t.dirX = e.dirX),
@@ -4321,7 +4331,7 @@ var Bt = m((Dt) => {
       t
     );
   }
-  var oa = {
+  var ca = {
     OPEN: {
       role: B.OPEN,
       label: "Open",
@@ -4339,193 +4349,211 @@ var Bt = m((Dt) => {
     },
   };
 });
-var Fr = m((Ut) => {
+var Dr = m((Ut) => {
   "use strict";
   Object.defineProperty(Ut, "__esModule", { value: !0 });
-  function sa(r, e) {
-    for (var t in e) Object.defineProperty(r, t, { enumerable: !0, get: e[t] });
+  function la(n, e) {
+    for (var t in e) Object.defineProperty(n, t, { enumerable: !0, get: e[t] });
   }
-  sa(Ut, {
+  la(Ut, {
     createLoadedMouseFollowActionNormalizer: function () {
-      return ga;
+      return ya;
     },
     forTestSuite: function () {
-      return ha;
+      return va;
     },
     getGroupedMouseFollowConfig: function () {
       return Vt;
     },
     getUnpairedMouseFollowAction: function () {
-      return la;
+      return fa;
     },
     getUnpairedMouseFollowConfig: function () {
-      return Pr;
+      return kr;
     },
     remapMouseFollowActionGroupsInTimelines: function () {
-      return pa;
+      return ma;
     },
     setGroupedMouseFollowActionConfig: function () {
-      return ca;
+      return da;
     },
     setMouseFollowActionConfig: function () {
-      return xr;
+      return Nr;
     },
     stripMouseFollowActionInstanceIds: function () {
-      return ua;
+      return pa;
     },
     stripMouseFollowConfigInstanceIds: function () {
       return jt;
     },
   });
-  var De = Bt();
-  function jt(r) {
-    let { groupId: e, syncedActionId: t, ...n } = r;
-    return n;
+  var Be = Bt();
+  function jt(n) {
+    let { groupId: e, syncedActionId: t, ...r } = n;
+    return r;
   }
-  function aa(r, e) {
-    return { ...jt(r), groupId: e };
+  function ua(n, e) {
+    return { ...jt(n), groupId: e };
   }
-  function Vt(r, e, t) {
-    let n = aa(r, e);
+  function Vt(n, e, t) {
+    let r = ua(n, e);
     return (
-      t?.axis !== void 0 && (n.axis = t.axis),
-      t?.followMode !== void 0 && (n.followMode = t.followMode),
-      n
+      t?.axis !== void 0 && (r.axis = t.axis),
+      t?.followMode !== void 0 && (r.followMode = t.followMode),
+      r
     );
   }
-  function Pr(r, e = r.axis) {
-    let { syncedActionId: t, ...n } = r,
-      i =
-        n.followMode === "full" && e
-          ? (0, De.getSingleAxisMouseFollowMode)(e)
-          : n.followMode;
-    return { ...n, ...(i !== void 0 ? { followMode: i } : {}) };
+  function kr(n, e = n.axis) {
+    let { syncedActionId: t, ...r } = n,
+      o =
+        r.followMode === "full" && e
+          ? (0, Be.getSingleAxisMouseFollowMode)(e)
+          : r.followMode;
+    return { ...r, ...(o !== void 0 ? { followMode: o } : {}) };
   }
-  function Be(r, e) {
-    let t = (0, De.getMouseFollowConfig)(r);
-    if (!t) return r;
-    let n = e(t);
-    return n === t
-      ? r
+  function je(n, e) {
+    let t = (0, Be.getMouseFollowConfig)(n);
+    if (!t) return n;
+    let r = e(t);
+    return r === t
+      ? n
       : {
-          ...r,
+          ...n,
           properties: {
-            ...r.properties,
-            [De.IX3_WF_EXTENSION_KEYS.MOUSE_FOLLOW]: n,
+            ...n.properties,
+            [Be.IX3_WF_EXTENSION_KEYS.MOUSE_FOLLOW]: r,
           },
         };
   }
-  function xr(r, e) {
+  function Nr(n, e) {
     return {
-      ...r,
+      ...n,
       properties: {
-        ...r.properties,
-        [De.IX3_WF_EXTENSION_KEYS.MOUSE_FOLLOW]: e,
+        ...n.properties,
+        [Be.IX3_WF_EXTENSION_KEYS.MOUSE_FOLLOW]: e,
       },
     };
   }
-  function ca(r, e, t, n) {
-    return xr(r, Vt(e, t, n));
+  function da(n, e, t, r) {
+    return Nr(n, Vt(e, t, r));
   }
-  function la(r, e) {
-    return Be(r, (t) => Pr(t, e));
+  function fa(n, e) {
+    return je(n, (t) => kr(t, e));
   }
-  function ua(r) {
-    return Be(r, jt);
+  function pa(n) {
+    return je(n, jt);
   }
-  function da(r, e, t) {
-    return t[e] ? [r, e].sort().join(":") : `single:${r}`;
+  function ga(n, e, t) {
+    return t[e] ? [n, e].sort().join(":") : `single:${n}`;
   }
-  function fa(r, e, t) {
+  function ha(n, e, t) {
     return (
       e.groupId ??
-      (e.syncedActionId ? da(r, e.syncedActionId, t) : `single:${r}`)
+      (e.syncedActionId ? ga(n, e.syncedActionId, t) : `single:${n}`)
     );
   }
-  function kr(r, e) {
+  function Fr(n, e) {
     let t = {};
-    return (n, i = n.id) =>
-      Be(n, (o) => {
-        let s = fa(i, o, e),
-          a = t[s] ?? r(s);
-        return (t[s] = a), Vt(o, a);
+    return (r, o = r.id) =>
+      je(r, (i) => {
+        let s = ha(o, i, e),
+          a = t[s] ?? n(s);
+        return (t[s] = a), Vt(i, a);
       });
   }
-  function Nr(r, e, t) {
-    let n = t ?? Object.fromEntries(r.map((o) => [o.id, o.id])),
-      i = kr(() => e(), n);
-    return (o, s) => i(o, s ?? o.id);
+  function Lr(n, e, t) {
+    let r = t ?? Object.fromEntries(n.map((i) => [i.id, i.id])),
+      o = Fr(() => e(), r);
+    return (i, s) => o(i, s ?? i.id);
   }
-  function pa(
-    r,
-    { generateGroupId: e, actionIdMap: t, mapAction: n = (i) => i }
+  function ma(
+    n,
+    { generateGroupId: e, actionIdMap: t, mapAction: r = (o) => o }
   ) {
-    let i = Nr(
-      r.flatMap((o) => o.actions ?? []),
+    let o = Lr(
+      n.flatMap((i) => i.actions ?? []),
       e,
       t
     );
-    return r.map((o) => {
+    return n.map((i) => {
       let s = !1,
-        a = o.actions?.map((c) => {
+        a = i.actions?.map((c) => {
           let l = c.id,
-            u = n(c),
-            d = i(u, l);
+            u = r(c),
+            d = o(u, l);
           return (s = s || d !== c), d;
         });
-      return s && a ? { ...o, actions: a } : o;
+      return s && a ? { ...i, actions: a } : i;
     });
   }
-  function ga(r) {
-    let e = Object.fromEntries(r.map((n) => [n.id, n.id])),
-      t = kr((n) => n, e);
-    return (n, i) => {
-      let o = t(n);
-      return i ? Be(o, (s) => (s.axis ? s : { ...s, axis: i })) : o;
+  function ya(n) {
+    let e = Object.fromEntries(n.map((r) => [r.id, r.id])),
+      t = Fr((r) => r, e);
+    return (r, o) => {
+      let i = t(r);
+      return o ? je(i, (s) => (s.axis ? s : { ...s, axis: o })) : i;
     };
   }
-  var ha = { createMouseFollowActionGroupRemapper: Nr };
+  var va = { createMouseFollowActionGroupRemapper: Lr };
 });
-var oe = m((Me) => {
+var jr = m((qt) => {
   "use strict";
-  Object.defineProperty(Me, "__esModule", { value: !0 });
-  Object.defineProperty(Me, "CORE_PLUGIN_INFO", {
-    enumerable: !0,
-    get: function () {
-      return ma;
+  Object.defineProperty(qt, "__esModule", { value: !0 });
+  function ba(n, e) {
+    for (var t in e) Object.defineProperty(n, t, { enumerable: !0, get: e[t] });
+  }
+  ba(qt, {
+    TRANSIENT_IX3_CLONE_ATTR: function () {
+      return Br;
+    },
+    isTransientIX3Clone: function () {
+      return Ta;
     },
   });
-  Lr(Bt(), Me);
-  Lr(Fr(), Me);
-  function Lr(r, e) {
+  var Br = "data-ix3-clone",
+    Ta = (n) => !!n.closest?.(`[${Br}]`);
+});
+var te = m((ye) => {
+  "use strict";
+  Object.defineProperty(ye, "__esModule", { value: !0 });
+  Object.defineProperty(ye, "CORE_PLUGIN_INFO", {
+    enumerable: !0,
+    get: function () {
+      return wa;
+    },
+  });
+  $t(Bt(), ye);
+  $t(Dr(), ye);
+  $t(jr(), ye);
+  function $t(n, e) {
     return (
-      Object.keys(r).forEach(function (t) {
+      Object.keys(n).forEach(function (t) {
         t !== "default" &&
           !Object.prototype.hasOwnProperty.call(e, t) &&
           Object.defineProperty(e, t, {
             enumerable: !0,
             get: function () {
-              return r[t];
+              return n[t];
             },
           });
       }),
-      r
+      n
     );
   }
-  var ma = { namespace: "wf", pluginId: "core", version: "1.0.0" };
+  var wa = { namespace: "wf", pluginId: "core", version: "1.0.0" };
 });
-var Br = m((qt) => {
+var Ur = m((Ht) => {
   "use strict";
-  Object.defineProperty(qt, "__esModule", { value: !0 });
-  Object.defineProperty(qt, "TouchScrollGuard", {
+  Object.defineProperty(Ht, "__esModule", { value: !0 });
+  Object.defineProperty(Ht, "TouchScrollGuard", {
     enumerable: !0,
     get: function () {
-      return va;
+      return Ca;
     },
   });
-  var Dr = Ee();
-  function ya(r) {
-    let e = r;
+  var Vr = Me();
+  function Sa(n) {
+    let e = n;
     for (; e && e !== document.body && e !== document.documentElement; ) {
       if (e instanceof HTMLElement) {
         let t = getComputedStyle(e).overflowY;
@@ -4539,7 +4567,7 @@ var Br = m((qt) => {
     }
     return null;
   }
-  var va = class {
+  var Ca = class {
     isScrolling = !1;
     toleranceDeg;
     refX = 0;
@@ -4549,11 +4577,11 @@ var Br = m((qt) => {
     effectFromBoundary = !1;
     scroller = null;
     maxScroll = 0;
-    constructor(e, t, n) {
-      this.toleranceDeg = n?.tolerance ?? 18;
-      let i = (0, Dr.initScrollCache)();
-      t.addEventListener("abort", i);
-      let o = (c) => {
+    constructor(e, t, r) {
+      this.toleranceDeg = r?.tolerance ?? 18;
+      let o = (0, Vr.initScrollCache)();
+      t.addEventListener("abort", o);
+      let i = (c) => {
           let l = c.touches[0];
           l &&
             ((this.refX = l.clientX),
@@ -4562,7 +4590,7 @@ var Br = m((qt) => {
             (this.locked = null),
             (this.effectFromBoundary = !1),
             (this.isScrolling = !1),
-            (this.scroller = ya(c.target ?? e)),
+            (this.scroller = Sa(c.target ?? e)),
             (this.maxScroll = this.scroller
               ? this.scroller.scrollHeight - this.scroller.clientHeight
               : document.documentElement.scrollHeight - window.innerHeight));
@@ -4575,90 +4603,89 @@ var Br = m((qt) => {
             f = u - this.refY,
             g = u > this.lastY,
             h = u < this.lastY,
-            p = this.scroller ? this.scroller.scrollTop : (0, Dr.getScrollY)(),
+            p = this.scroller ? this.scroller.scrollTop : (0, Vr.getScrollY)(),
             y = this.maxScroll,
-            S = p <= 1 && g,
+            E = p <= 1 && g,
             M = y > 0 && p >= y - 1 && h;
-          this.locked === null && this.decide(d, f, S || M),
+          this.locked === null && this.decide(d, f, E || M),
             this.locked === "scroll" &&
-              (S || M) &&
+              (E || M) &&
               ((this.refX = l.clientX),
               (this.refY = u),
               (this.locked = "effect"),
               (this.effectFromBoundary = !0)),
             this.locked === "effect" &&
               this.effectFromBoundary &&
-              !(S || M) &&
+              !(E || M) &&
               ((this.refX = l.clientX),
               (this.refY = u),
               (this.locked = null),
               (this.effectFromBoundary = !1)),
-            (this.lastY = u);
-          let w = Math.abs(f) > Math.abs(d);
-          (this.isScrolling =
-            this.locked === "scroll" ||
-            (this.locked === null && w) ||
-            (this.locked === "effect" && !c.cancelable && !(S || M))),
+            (this.lastY = u),
+            (this.isScrolling =
+              this.locked === "scroll" ||
+              this.locked === null ||
+              (this.locked === "effect" && !c.cancelable && !(E || M))),
             this.locked === "effect" && c.cancelable && c.preventDefault();
         },
         a = () => {
           (this.locked = null), (this.isScrolling = !1);
         };
-      e.addEventListener("touchstart", o, { passive: !0, signal: t }),
+      e.addEventListener("touchstart", i, { passive: !0, signal: t }),
         e.addEventListener("touchmove", s, { passive: !1, signal: t }),
         e.addEventListener("touchend", a, { passive: !0, signal: t }),
         e.addEventListener("touchcancel", a, { passive: !0, signal: t });
     }
-    decide(e, t, n) {
+    decide(e, t, r) {
       if (Math.abs(e) < 10 && Math.abs(t) < 10) return;
       Math.atan2(Math.abs(e), Math.abs(t)) * (180 / Math.PI) > this.toleranceDeg
         ? ((this.locked = "effect"), (this.effectFromBoundary = !1))
-        : n
+        : r
         ? ((this.locked = "effect"), (this.effectFromBoundary = !0))
         : (this.locked = "scroll");
     }
   };
 });
-var jr = m(($t) => {
+var qr = m((Gt) => {
   "use strict";
-  Object.defineProperty($t, "__esModule", { value: !0 });
-  Object.defineProperty($t, "VelocityController", {
+  Object.defineProperty(Gt, "__esModule", { value: !0 });
+  Object.defineProperty(Gt, "VelocityController", {
     enumerable: !0,
     get: function () {
-      return Sa;
+      return _a;
     },
   });
-  var ba = {
+  var Ea = {
     adaptiveMax: 2800,
     adaptAlpha: 0.05,
     adaptDecay: 0.99,
     hardMin: 600,
     hardMax: 4e3,
   };
-  function Ta(r, e) {
-    let t = Math.max(e.hardMin, Math.min(e.hardMax, r));
+  function Ma(n, e) {
+    let t = Math.max(e.hardMin, Math.min(e.hardMax, n));
     (e.adaptiveMax = Math.max(t, e.adaptiveMax * e.adaptDecay)),
       (e.adaptiveMax += (t - e.adaptiveMax) * e.adaptAlpha),
       (e.adaptiveMax = Math.max(e.hardMin, Math.min(e.hardMax, e.adaptiveMax)));
   }
-  var wa = (r) => r * r;
-  function Ca(r, e, t, n) {
-    let i = Math.hypot(r, e);
-    Ta(i, t);
-    let o = Math.max(1, t.adaptiveMax),
-      s = wa(Math.min(1, i / o)),
+  var Aa = (n) => n * n;
+  function Oa(n, e, t, r) {
+    let o = Math.hypot(n, e);
+    Ma(o, t);
+    let i = Math.max(1, t.adaptiveMax),
+      s = Aa(Math.min(1, o / i)),
       a = 0,
       c = 0;
     return (
-      n.x && n.y
-        ? i > 0 && ((a = r / i), (c = e / i))
-        : n.x
-        ? r !== 0 && (a = Math.sign(r))
-        : n.y && e !== 0 && (c = Math.sign(e)),
+      r.x && r.y
+        ? o > 0 && ((a = n / o), (c = e / o))
+        : r.x
+        ? n !== 0 && (a = Math.sign(n))
+        : r.y && e !== 0 && (c = Math.sign(e)),
       { n: s, dirX: a, dirY: c }
     );
   }
-  var Sa = class {
+  var _a = class {
     config;
     velState;
     lastDirX;
@@ -4672,14 +4699,18 @@ var jr = m(($t) => {
     }
     constructor(e) {
       (this.config = e),
-        (this.velState = { ...ba }),
+        (this.velState = { ...Ea }),
         (this.lastDirX = 0),
         (this.lastDirY = 0),
         (this.lastNormVelocity = 0);
     }
     update(e, t) {
-      let { n, dirX: i, dirY: o } = Ca(e, t, this.velState, this.config.axes);
-      (this.lastNormVelocity = n), (this.lastDirX = i), (this.lastDirY = o);
+      let {
+        n: r,
+        dirX: o,
+        dirY: i,
+      } = Oa(e, t, this.velState, this.config.axes);
+      (this.lastNormVelocity = r), (this.lastDirX = o), (this.lastDirY = i);
     }
     reset() {
       (this.lastDirX = 0), (this.lastDirY = 0), (this.lastNormVelocity = 0);
@@ -4689,18 +4720,18 @@ var jr = m(($t) => {
     }
   };
 });
-var Vr = m((Ht) => {
+var $r = m((zt) => {
   "use strict";
-  Object.defineProperty(Ht, "__esModule", { value: !0 });
-  Object.defineProperty(Ht, "IntervalController", {
+  Object.defineProperty(zt, "__esModule", { value: !0 });
+  Object.defineProperty(zt, "IntervalController", {
     enumerable: !0,
     get: function () {
-      return Aa;
+      return xa;
     },
   });
-  var Ea = oe(),
-    Ma = 16,
-    Aa = class {
+  var Ia = te(),
+    Ra = 16,
+    xa = class {
       config;
       accum;
       lastX;
@@ -4729,14 +4760,14 @@ var Vr = m((Ht) => {
       }
       update(e) {
         if (this.destroyed || !this.isActive) return;
-        let { x: t, y: n, velocityFactor: i, dirX: o, dirY: s } = e;
+        let { x: t, y: r, velocityFactor: o, dirX: i, dirY: s } = e;
         if (!this.initialized) {
-          (this.lastX = t), (this.lastY = n), (this.initialized = !0);
+          (this.lastX = t), (this.lastY = r), (this.initialized = !0);
           return;
         }
         let a = t - this.lastX,
-          c = n - this.lastY;
-        (this.lastX = t), (this.lastY = n);
+          c = r - this.lastY;
+        (this.lastX = t), (this.lastY = r);
         let { axes: l, distance: u } = this.config;
         l.x && l.y
           ? (this.accum += Math.hypot(a, c))
@@ -4744,16 +4775,16 @@ var Vr = m((Ht) => {
           ? (this.accum += Math.abs(a))
           : l.y && (this.accum += Math.abs(c));
         let d = 0;
-        for (; this.accum >= u && d < Ma; ) {
+        for (; this.accum >= u && d < Ra; ) {
           this.accum -= u;
           let f = {
-            cursorPos: { x: t, y: n },
-            velocityFactor: i,
-            dirX: o,
+            cursorPos: { x: t, y: r },
+            velocityFactor: o,
+            dirX: i,
             dirY: s,
           };
           this.config.channelManager.fireInterval?.(
-            Ea.TIMELINE_ROLE_NAMES.INTERVAL,
+            Ia.TIMELINE_ROLE_NAMES.INTERVAL,
             {
               targetIndex: this.cycleIndex++,
               element: this.config.element,
@@ -4772,40 +4803,39 @@ var Vr = m((Ht) => {
       }
     };
 });
-var je = m((Gt) => {
-  "use strict";
-  Object.defineProperty(Gt, "__esModule", { value: !0 });
-  function Oa(r, e) {
-    for (var t in e) Object.defineProperty(r, t, { enumerable: !0, get: e[t] });
-  }
-  Oa(Gt, {
-    TRANSIENT_IX3_CLONE_ATTR: function () {
-      return Ur;
-    },
-    isTransientIX3Clone: function () {
-      return _a;
-    },
-  });
-  var Ur = "data-ix3-clone",
-    _a = (r) => !!r.closest?.(`[${Ur}]`);
-});
-var Xr = m((Wt) => {
+var Ve = m((Wt) => {
   "use strict";
   Object.defineProperty(Wt, "__esModule", { value: !0 });
-  Object.defineProperty(Wt, "fireMouseMoveInterval", {
-    enumerable: !0,
-    get: function () {
-      return ja;
+  function Pa(n, e) {
+    for (var t in e) Object.defineProperty(n, t, { enumerable: !0, get: e[t] });
+  }
+  Pa(Wt, {
+    TRANSIENT_IX3_CLONE_ATTR: function () {
+      return Hr.TRANSIENT_IX3_CLONE_ATTR;
+    },
+    isTransientIX3Clone: function () {
+      return Hr.isTransientIX3Clone;
     },
   });
-  var Ia = oe(),
-    Yr = je(),
-    zt = new Set(["x", "y"]),
-    Ra = new Set(["scale", "scaleX", "scaleY"]),
-    qr = new WeakMap(),
-    $r = new WeakMap();
-  function Pa(r) {
-    let e = qr.get(r);
+  var Hr = te();
+});
+var Kr = m((Xt) => {
+  "use strict";
+  Object.defineProperty(Xt, "__esModule", { value: !0 });
+  Object.defineProperty(Xt, "fireMouseMoveInterval", {
+    enumerable: !0,
+    get: function () {
+      return $a;
+    },
+  });
+  var ka = te(),
+    Qr = Ve(),
+    Yt = new Set(["x", "y"]),
+    Na = new Set(["scale", "scaleX", "scaleY"]),
+    Gr = new WeakMap(),
+    zr = new WeakMap();
+  function Fa(n) {
+    let e = Gr.get(n);
     return (
       e ||
         ((e = {
@@ -4813,361 +4843,368 @@ var Xr = m((Wt) => {
           intervalClones: new Set(),
           baselineValues: new Map(),
         }),
-        qr.set(r, e)),
+        Gr.set(n, e)),
       e
     );
   }
-  function xa(r, e, t, n) {
-    let i = $r.get(r);
-    i || ((i = new Set()), $r.set(r, i)),
-      !i.has(t) &&
-        (i.add(t),
-        n(() => {
-          let o = e.activeIntervalEls.get(t);
-          if (o)
-            for (let s of o)
+  function La(n, e, t, r) {
+    let o = zr.get(n);
+    o || ((o = new Set()), zr.set(n, o)),
+      !o.has(t) &&
+        (o.add(t),
+        r(() => {
+          let i = e.activeIntervalEls.get(t);
+          if (i)
+            for (let s of i)
               e.intervalClones.has(s) &&
                 (s.isConnected && s.remove(), e.intervalClones.delete(s));
           e.activeIntervalEls.delete(t),
             e.baselineValues.delete(t),
-            i.delete(t);
+            o.delete(t);
         }));
   }
-  function Hr(r) {
-    if (r)
-      for (let e in r) {
-        if (!zt.has(e)) continue;
-        let t = r[e];
-        (typeof t == "number" || typeof t == "string") && (r[e] = `+=${t}`);
+  function Wr(n) {
+    if (n)
+      for (let e in n) {
+        if (!Yt.has(e)) continue;
+        let t = n[e];
+        (typeof t == "number" || typeof t == "string") && (n[e] = `+=${t}`);
       }
   }
-  function Gr(r, e, t, n) {
-    if (r)
-      for (let i in r) {
-        let o = r[i],
+  function Yr(n, e, t, r) {
+    if (n)
+      for (let o in n) {
+        let i = n[o],
           s,
           a = "";
-        if (typeof o == "number") s = o;
-        else if (typeof o == "string") {
-          if (((s = parseFloat(o)), isNaN(s))) continue;
-          a = o.replace(/^-?[\d.]+/, "");
+        if (typeof i == "number") s = i;
+        else if (typeof i == "string") {
+          if (((s = parseFloat(i)), isNaN(s))) continue;
+          a = i.replace(/^-?[\d.]+/, "");
         } else continue;
-        if (zt.has(i)) {
-          let c = i === "y" ? n : t;
-          r[i] = `+=${s * e * c}${a}`;
-        } else if (i === "rotation") {
-          let c = Math.abs(t) >= Math.abs(n) ? t : -n;
-          r[i] = s * e * c;
-        } else Ra.has(i) ? (r[i] = 1 + (s - 1) * e) : (r[i] = s * e);
+        if (Yt.has(o)) {
+          let c = o === "y" ? r : t;
+          n[o] = `+=${s * e * c}${a}`;
+        } else if (o === "rotation") {
+          let c = Math.abs(t) >= Math.abs(r) ? t : -r;
+          n[o] = s * e * c;
+        } else Na.has(o) ? (n[o] = 1 + (s - 1) * e) : (n[o] = s * e);
       }
   }
-  function ka(r, e) {
-    let t = r.getOneShotTimelineContext(e),
-      n = t?.timelineDef;
-    if (!t || !n?.actions?.length) return null;
-    let i = n.triggerMetadata,
-      o = i?.pluginConfig?.type === "mouseMove" ? i.pluginConfig : void 0;
-    return i?.role !== "interval" && !o
+  function Da(n, e) {
+    let t = n.getOneShotTimelineContext(e),
+      r = t?.timelineDef;
+    if (!t || !r?.actions?.length) return null;
+    let o = r.triggerMetadata,
+      i = o?.pluginConfig?.type === "mouseMove" ? o.pluginConfig : void 0;
+    return o?.role !== "interval" && !i
       ? null
       : {
           oneShot: t,
-          mouseMoveMeta: o ?? { type: "mouseMove" },
-          axes: i?.axes,
+          mouseMoveMeta: i ?? { type: "mouseMove" },
+          axes: o?.axes,
         };
   }
-  function Na(r, e, t, n, i) {
-    let o = r.cloneNode(!0);
-    o.removeAttribute("style"),
-      o.removeAttribute("id"),
-      o.removeAttribute("data-w-id"),
-      o.setAttribute(Yr.TRANSIENT_IX3_CLONE_ATTR, "true"),
-      (o.style.position = "absolute"),
-      (o.style.margin = "0"),
-      (o.style.pointerEvents = "none"),
-      r.insertAdjacentElement("beforebegin", o);
-    let s = e.baselineValues.get(i)?.get(r);
-    return s && n.set(o, { ...s }), e.intervalClones.add(o), t.add(o), o;
+  function Ba(n, e, t, r, o) {
+    let i = n.cloneNode(!0);
+    i.removeAttribute("style"),
+      i.removeAttribute("id"),
+      i.removeAttribute("data-w-id"),
+      i.setAttribute(Qr.TRANSIENT_IX3_CLONE_ATTR, "true"),
+      (i.style.position = "absolute"),
+      (i.style.margin = "0"),
+      (i.style.pointerEvents = "none"),
+      n.insertAdjacentElement("beforebegin", i);
+    let s = e.baselineValues.get(o)?.get(n);
+    return s && r.set(i, { ...s }), e.intervalClones.add(i), t.add(i), i;
   }
-  function Fa(r, e) {
+  function ja(n, e) {
     let t = [],
-      n = new Set();
-    for (let i of r.timelineDef.actions)
-      for (let o in i.properties) {
-        let s = r.getActionTweenConfig(i, o, [e]);
+      r = new Set();
+    for (let o of n.timelineDef.actions)
+      for (let i in o.properties) {
+        let s = n.getActionTweenConfig(o, i, [e]);
         if (s) {
           for (let a of [s.to, s.from])
             if (a)
-              for (let c of Object.keys(a)) zt.has(c) ? t.push(c) : n.add(c);
+              for (let c of Object.keys(a)) Yt.has(c) ? t.push(c) : r.add(c);
         }
       }
-    return { clearProps: t, baselineProps: n };
+    return { clearProps: t, baselineProps: r };
   }
-  function La(r, e, t, n, i) {
-    let { clearProps: o, baselineProps: s } = Fa(r, t);
+  function Va(n, e, t, r, o) {
+    let { clearProps: i, baselineProps: s } = ja(n, t);
     if (s.size > 0) {
       let a = {};
       for (let l of s) a[l] = e.getProperty(t, l);
-      let c = n.baselineValues.get(i);
-      c || ((c = new WeakMap()), n.baselineValues.set(i, c)), c.set(t, a);
+      let c = r.baselineValues.get(o);
+      c || ((c = new WeakMap()), r.baselineValues.set(o, c)), c.set(t, a);
     }
-    o.length !== 0 && e.set(t, { clearProps: o.join(",") });
+    i.length !== 0 && e.set(t, { clearProps: i.join(",") });
   }
-  function Da(r, e, t) {
-    return (n, i, o) => {
+  function Ua(n, e, t) {
+    return (r, o, i) => {
       (
-        i.pluginConfig?.type === "mouseMove"
-          ? i.pluginConfig.velocityInfluence
+        o.pluginConfig?.type === "mouseMove"
+          ? o.pluginConfig.velocityInfluence
           : !1
       )
-        ? r != null && (Gr(o.to, r, e, t), o.from && Gr(o.from, r, e, t))
-        : (Hr(o.to), o.from && Hr(o.from));
+        ? n != null && (Yr(i.to, n, e, t), i.from && Yr(i.from, n, e, t))
+        : (Wr(i.to), i.from && Wr(i.from));
     };
   }
-  function Ba(r, e, t, n, i, o, s, a) {
+  function qa(n, e, t, r, o, i, s, a) {
     let [c] = t;
-    if (c && (r.set(c, { zIndex: n + 1 + i }, 0), !(!o || (!s && !a))))
+    if (c && (n.set(c, { zIndex: r + 1 + o }, 0), !(!i || (!s && !a))))
       for (let l of t) {
         let u = l.getBoundingClientRect(),
           d = {};
         if (s) {
           let f = Number(e.getProperty(l, "x")) || 0;
-          d.x = o.x - (u.left + u.width / 2 - f);
+          d.x = i.x - (u.left + u.width / 2 - f);
         }
         if (a) {
           let f = Number(e.getProperty(l, "y")) || 0;
-          d.y = o.y - (u.top + u.height / 2 - f);
+          d.y = i.y - (u.top + u.height / 2 - f);
         }
-        r.set(l, d, 0);
+        n.set(l, d, 0);
       }
   }
-  function zr(r) {
-    for (let e of r) e();
-    r.clear();
+  function Xr(n) {
+    for (let e of n) e();
+    n.clear();
   }
-  function Wr(r, e, t) {
-    r.activeIntervalEls.get(e)?.delete(t),
-      r.intervalClones.has(t) &&
-        (t.isConnected && t.remove(), r.intervalClones.delete(t));
+  function Zr(n, e, t) {
+    n.activeIntervalEls.get(e)?.delete(t),
+      n.intervalClones.has(t) &&
+        (t.isConnected && t.remove(), n.intervalClones.delete(t));
   }
-  var ja = ({
-    coordinator: r,
+  var $a = ({
+    coordinator: n,
     timelineId: e,
     element: t,
-    options: n,
-    animation: i,
+    options: r,
+    animation: o,
   }) => {
-    if (!i.hasGsap()) return;
-    let o = n.targetIndex;
-    if (o == null) return;
-    let s = ka(r, e);
+    if (!o.hasGsap()) return;
+    let i = r.targetIndex;
+    if (i == null) return;
+    let s = Da(n, e);
     if (!s) return;
     let { oneShot: a, mouseMoveMeta: c, axes: l } = s,
-      u = Pa(r),
+      u = Fa(n),
       d = a
         .getFirstActionTargets(t)
-        .filter((j) => !(0, Yr.isTransientIX3Clone)(j));
+        .filter((j) => !(0, Qr.isTransientIX3Clone)(j));
     if (!d.length) return;
-    let f = [d[o % d.length]],
+    let f = [d[i % d.length]],
       g = f,
       h = f[0],
       p = u.activeIntervalEls.get(e);
     p || ((p = new Set()), u.activeIntervalEls.set(e, p)),
-      p.has(h) ? (g = [Na(h, u, p, i, e)]) : (La(a, i, h, u, e), p.add(h));
+      p.has(h) ? (g = [Ba(h, u, p, o, e)]) : (Va(a, o, h, u, e), p.add(h));
     let y = g[0],
-      S = l?.x === !1 && l?.y === !1,
-      M = S || (l?.x ?? c?.setMouseX ?? !0),
-      w = S || (l?.y ?? c?.setMouseY ?? !0),
-      C = (0, Ia.narrowMouseMoveIntervalPayload)(n.pluginPayload),
-      v = C.cursorPos,
-      T = C.velocityFactor,
-      E = C.dirX ?? 0,
-      _ = C.dirY ?? 0,
+      E = l?.x === !1 && l?.y === !1,
+      M = E || (l?.x ?? c?.setMouseX ?? !0),
+      S = E || (l?.y ?? c?.setMouseY ?? !0),
+      w = (0, ka.narrowMouseMoveIntervalPayload)(r.pluginPayload),
+      v = w.cursorPos,
+      T = w.velocityFactor,
+      C = w.dirX ?? 0,
+      _ = w.dirY ?? 0,
       I = new Set(),
-      P = a.buildActionTimeline({
+      x = a.buildActionTimeline({
         targets: g,
         cleanupBucket: I,
-        varsTransform: Da(T, E, _),
+        varsTransform: Ua(T, C, _),
         beforeTweens: (j) => {
-          Ba(j, i, g, d.length, o, v, M, w);
+          qa(j, o, g, d.length, i, v, M, S);
         },
       });
-    if (!P) {
-      zr(I), Wr(u, e, y);
+    if (!x) {
+      Xr(I), Zr(u, e, y);
       return;
     }
     let G = null,
       R = !1,
       A = (j) => {
-        R || ((R = !0), G?.(), j && P.kill(), zr(I), Wr(u, e, y));
+        R || ((R = !0), G?.(), j && x.kill(), Xr(I), Zr(u, e, y));
       };
     (G = a.registerCleanup(() => A(!0))),
-      P.eventCallback("onComplete", () => {
+      x.eventCallback("onComplete", () => {
         A(!1);
       }),
-      xa(r, u, e, a.registerCleanup);
+      La(n, u, e, a.registerCleanup);
   };
 });
-var ti = m((Zt) => {
+var ii = m((Kt) => {
   "use strict";
-  Object.defineProperty(Zt, "__esModule", { value: !0 });
-  Object.defineProperty(Zt, "buildMouseMove", {
+  Object.defineProperty(Kt, "__esModule", { value: !0 });
+  Object.defineProperty(Kt, "buildMouseMove", {
     enumerable: !0,
     get: function () {
-      return Xa;
+      return Ja;
     },
   });
-  var te = oe(),
-    Ae = Ee(),
-    Va = Br(),
-    Ua = jr(),
-    qa = Vr(),
-    $a = Xr(),
-    Ha = 50,
-    Zr = 50,
-    Yt = null;
-  function Ga() {
+  var ne = te(),
+    Ae = Me(),
+    Ha = Ur(),
+    Ga = qr(),
+    za = $r(),
+    Wa = Kr(),
+    Ya = 50,
+    Jr = 50,
+    Zt = null;
+  function Xa() {
     return (
-      Yt === null &&
-        (Yt = "ontouchstart" in window || navigator.maxTouchPoints > 0),
-      Yt
+      Zt === null &&
+        (Zt = "ontouchstart" in window || navigator.maxTouchPoints > 0),
+      Zt
     );
   }
-  var Jr = 0,
-    ei = 0,
-    Ve = 0,
+  var ni = 0,
+    ri = 0,
+    Ue = 0,
     se = null;
-  function za() {
-    (Ve += 1),
+  function Za() {
+    (Ue += 1),
       se ||
         ((se = () => {
-          (Jr = window.innerWidth), (ei = window.innerHeight);
+          (ni = window.innerWidth), (ri = window.innerHeight);
         }),
         se(),
         window.addEventListener("resize", se));
-    let r = !1;
+    let n = !1;
     return () => {
-      r ||
-        ((r = !0),
-        (Ve = Math.max(0, Ve - 1)),
-        Ve === 0 &&
+      n ||
+        ((n = !0),
+        (Ue = Math.max(0, Ue - 1)),
+        Ue === 0 &&
           se &&
           (window.removeEventListener("resize", se), (se = null)));
     };
   }
-  var Ue = (r) => Math.max(0, Math.min(1, r));
-  function Wa(r, e, t) {
-    return e === t || r === t || (r < t && e > t) || (r > t && e < t);
+  var qe = (n) => Math.max(0, Math.min(1, n));
+  function Qa(n, e, t) {
+    return e === t || n === t || (n < t && e > t) || (n > t && e < t);
   }
-  function qe(r, e, t) {
-    let n = r.tween;
-    (r.tween = null),
-      (r.takeoverTarget = null),
-      (r.proxy.value = e),
-      (r.lastValue = e),
-      r.channel?.setProgress(e),
-      t && n?.kill();
+  function Oe(n, e, t) {
+    let r = n.tween;
+    (n.tween = null),
+      (n.takeoverTarget = null),
+      (n.proxy.value = e),
+      (n.lastValue = e),
+      n.channel?.setProgress(e),
+      t && r?.kill();
   }
-  function Qr(r, e) {
-    if (r.tween) {
-      if (r.proxy.value === e) {
-        qe(r, e, !0);
+  function ei(n, e) {
+    if (n.tween) {
+      if (n.proxy.value === e) {
+        Oe(n, e, !0);
         return;
       }
-      r.takeoverTarget = e;
+      let t = n.tweenTarget - n.proxy.value,
+        r = e - n.proxy.value;
+      if (t * r < 0) {
+        Oe(n, e, !0);
+        return;
+      }
+      n.takeoverTarget = e;
       return;
     }
-    (r.proxy.value = e), (r.lastValue = e), r.channel?.setProgress(e);
+    (n.proxy.value = e), (n.lastValue = e), n.channel?.setProgress(e);
   }
-  function Xt(r) {
-    let e = r.tween;
-    (r.tween = null), (r.takeoverTarget = null), e?.kill();
+  function Qt(n) {
+    let e = n.tween;
+    (n.tween = null), (n.takeoverTarget = null), e?.kill();
   }
-  function Kr(r, e, t, n) {
-    Xt(e), (e.lastValue = e.proxy.value);
-    let i = r.to(e.proxy, {
+  function ti(n, e, t, r) {
+    Qt(e), (e.lastValue = e.proxy.value), (e.tweenTarget = t);
+    let o = n.to(e.proxy, {
       value: t,
-      duration: n,
+      duration: r,
       ease: "power2.out",
       onUpdate: () => {
-        let o = e.proxy.value,
+        let i = e.proxy.value,
           s = e.takeoverTarget;
-        if (s != null && Wa(e.lastValue, o, s)) {
-          qe(e, s, !0);
+        if (s != null && Qa(e.lastValue, i, s)) {
+          Oe(e, s, !0);
           return;
         }
-        (e.lastValue = o), e.channel?.setProgress(o);
+        (e.lastValue = i), e.channel?.setImmediate(i);
       },
       onComplete: () => {
-        let o = e.takeoverTarget;
-        (e.tween = null), (e.takeoverTarget = null), o != null && qe(e, o, !1);
+        let i = e.takeoverTarget;
+        (e.tween = null), (e.takeoverTarget = null), i != null && Oe(e, i, !1);
       },
     });
-    if (!i) {
-      qe(e, t, !1);
+    if (!o) {
+      Oe(e, t, !1);
       return;
     }
-    e.tween = i;
+    e.tween = o;
   }
-  function Ya(r, e, t, n) {
-    let i = Math.abs(t - r),
-      o = Math.abs(n - e),
-      s = Math.max(i, o);
+  function Ka(n, e, t, r) {
+    let o = Math.abs(t - n),
+      i = Math.abs(r - e),
+      s = Math.max(o, i);
     return 0.1 + Math.min(s / 0.5, 1) * 0.5;
   }
-  function Xa(r) {
-    r.addTrigger("mouse-move", (e, t, n, i) => {
-      let o = e[1].pluginConfig,
-        s = e[2]?.[0] === te.IX3_WF_EXTENSION_KEYS.VIEWPORT;
+  function Ja(n) {
+    n.addTrigger("mouse-move", (e, t, r, o) => {
+      let i = e[1].pluginConfig,
+        s = e[2]?.[0] === ne.IX3_WF_EXTENSION_KEYS.VIEWPORT;
       return (
-        i({
+        o({
           type: "continuous",
           setup: (a) => {
             let { animation: c } = a;
             if (!c.hasGsap() || !c.hasObserver()) return Ae.noop;
-            let l = s ? za() : Ae.noop;
+            let l = s ? Za() : Ae.noop;
             a.registerIntervalHandler(
-              te.IX3_WF_EXTENSION_KEYS.MOUSE_MOVE,
-              $a.fireMouseMoveInterval
+              ne.IX3_WF_EXTENSION_KEYS.MOUSE_MOVE,
+              Wa.fireMouseMoveInterval
             );
-            let u = o?.smoothness ?? Ha,
-              d = (o?.restingState?.x ?? Zr) / 100,
-              f = (o?.restingState?.y ?? Zr) / 100,
+            let u = i?.smoothness ?? Ya,
+              d = (i?.restingState?.x ?? Jr) / 100,
+              f = (i?.restingState?.y ?? Jr) / 100,
               g = a.registerChannel({
-                role: te.TIMELINE_ROLE_NAMES.MOUSE_X,
+                role: ne.TIMELINE_ROLE_NAMES.MOUSE_X,
                 initialValue: d,
                 element: t,
                 smoothing: u,
               }),
               h = a.registerChannel({
-                role: te.TIMELINE_ROLE_NAMES.MOUSE_Y,
+                role: ne.TIMELINE_ROLE_NAMES.MOUSE_Y,
                 initialValue: f,
                 element: t,
                 smoothing: u,
               }),
               p = new AbortController(),
               { signal: y } = p,
-              S = a.getMetadata(te.TIMELINE_ROLE_NAMES.INTERVAL),
+              E = a.getMetadata(ne.TIMELINE_ROLE_NAMES.INTERVAL),
               M = {
-                x: S?.axes?.x !== !1 || S?.axes?.y === !1,
-                y: S?.axes?.y !== !1 || S?.axes?.x === !1,
+                x: E?.axes?.x !== !1 || E?.axes?.y === !1,
+                y: E?.axes?.y !== !1 || E?.axes?.x === !1,
               },
-              w = S
-                ? new qa.IntervalController({
+              S = E
+                ? new za.IntervalController({
                     distance:
-                      S.distance ?? te.DEFAULT_MOUSE_MOVE_INTERVAL_DISTANCE,
+                      E.distance ?? ne.DEFAULT_MOUSE_MOVE_INTERVAL_DISTANCE,
                     axes: M,
                     channelManager: a,
                     element: t,
                     signal: y,
                   })
                 : null,
-              C = w ? new Ua.VelocityController({ axes: M }) : null,
+              w = S ? new Ga.VelocityController({ axes: M }) : null,
               v = {
                 proxy: { value: d },
                 channel: g,
                 tween: null,
                 takeoverTarget: null,
                 lastValue: d,
+                tweenTarget: d,
               },
               T = {
                 proxy: { value: f },
@@ -5175,16 +5212,17 @@ var ti = m((Zt) => {
                 tween: null,
                 takeoverTarget: null,
                 lastValue: f,
+                tweenTarget: f,
               },
-              E = !1,
+              C = !1,
               _ = (k, U) => {
-                let q = Ya(v.proxy.value, T.proxy.value, k, U);
-                Kr(c, v, k, q), Kr(c, T, U, q);
+                let q = Ka(v.proxy.value, T.proxy.value, k, U);
+                ti(c, v, k, q), ti(c, T, U, q);
               },
-              I = Ga(),
-              P = s ? document.documentElement : t,
+              I = Xa(),
+              x = s ? document.documentElement : t,
               G = null;
-            I && (G = new Va.TouchScrollGuard(P, y));
+            I && (G = new Ha.TouchScrollGuard(x, y));
             let R = null,
               A = () => {
                 R = null;
@@ -5208,7 +5246,7 @@ var ti = m((Zt) => {
             try {
               if (
                 ((J = c.createObserver({
-                  target: P,
+                  target: x,
                   type: I ? "pointer,touch" : "pointer",
                   tolerance: 0,
                   onMove: (k) => {
@@ -5218,58 +5256,58 @@ var ti = m((Zt) => {
                       $,
                       ue;
                     if (s)
-                      ($ = Ue(U / Math.max(1, Jr))),
-                        (ue = Ue(q / Math.max(1, ei)));
+                      ($ = qe(U / Math.max(1, ni))),
+                        (ue = qe(q / Math.max(1, ri)));
                     else {
                       let Y = j();
-                      ($ = Ue((U - Y.left) / Math.max(1, Y.width))),
-                        (ue = Ue((q - Y.top) / Math.max(1, Y.height)));
+                      ($ = qe((U - Y.left) / Math.max(1, Y.width))),
+                        (ue = qe((q - Y.top) / Math.max(1, Y.height)));
                     }
-                    E ? (Qr(v, $), Qr(T, ue)) : ((E = !0), _($, ue)),
+                    C ? (ei(v, $), ei(T, ue)) : ((C = !0), _($, ue)),
                       a.publishChannel(
-                        te.MOUSE_MOVE_CHANNELS.POSITION,
+                        ne.MOUSE_MOVE_CHANNELS.POSITION,
                         { x: U, y: q, triggerEl: t, isViewport: s },
                         t
                       ),
-                      C &&
-                        (C.update(k.velocityX, k.velocityY),
-                        w.update({
+                      w &&
+                        (w.update(k.velocityX, k.velocityY),
+                        S.update({
                           x: U,
                           y: q,
-                          velocityFactor: C.lastNormVelocity,
-                          dirX: C.dirX,
-                          dirY: C.dirY,
+                          velocityFactor: w.lastNormVelocity,
+                          dirX: w.dirX,
+                          dirY: w.dirY,
                         }));
                   },
                 })),
                 !J)
               )
-                return w?.destroy(), C?.destroy(), p.abort(), l(), Ae.noop;
+                return S?.destroy(), w?.destroy(), p.abort(), l(), Ae.noop;
             } catch {
-              return w?.destroy(), C?.destroy(), p.abort(), l(), Ae.noop;
+              return S?.destroy(), w?.destroy(), p.abort(), l(), Ae.noop;
             }
             let V = () => {
               a.isPreviewEnabled() &&
-                ((E = !1),
+                ((C = !1),
                 _(d, f),
-                C?.reset(),
-                a.publishChannel(te.MOUSE_MOVE_CHANNELS.LEAVE, void 0, t),
-                w?.reset());
+                w?.reset(),
+                a.publishChannel(ne.MOUSE_MOVE_CHANNELS.LEAVE, void 0, t),
+                S?.reset());
             };
             return (
               s
-                ? (P.addEventListener("mouseleave", V, { signal: y }),
+                ? (x.addEventListener("mouseleave", V, { signal: y }),
                   window.addEventListener("blur", V, { signal: y }))
                 : t.addEventListener("mouseleave", V, { signal: y }),
-              P.addEventListener("touchend", V, { signal: y, passive: !0 }),
-              P.addEventListener("touchcancel", V, { signal: y, passive: !0 }),
+              x.addEventListener("touchend", V, { signal: y, passive: !0 }),
+              x.addEventListener("touchcancel", V, { signal: y, passive: !0 }),
               () => {
                 J.kill(),
                   p.abort(),
-                  Xt(v),
-                  Xt(T),
+                  Qt(v),
+                  Qt(T),
+                  S?.destroy(),
                   w?.destroy(),
-                  C?.destroy(),
                   l();
               }
             );
@@ -5280,375 +5318,414 @@ var ti = m((Zt) => {
     });
   }
 });
-var ri = m((Qt) => {
+var si = m((Jt) => {
   "use strict";
-  Object.defineProperty(Qt, "__esModule", { value: !0 });
-  Object.defineProperty(Qt, "build", {
+  Object.defineProperty(Jt, "__esModule", { value: !0 });
+  Object.defineProperty(Jt, "build", {
     enumerable: !0,
     get: function () {
-      return Qa;
+      return tc;
     },
   });
-  var Oe = Ee(),
-    Za = ti();
-  function Qa(r) {
-    Ka(r),
-      Ja(r),
-      (0, Za.buildMouseMove)(r),
-      ec(r),
-      tc(r),
-      r.addTrigger("load", (e, t, n, i) => {
-        let o = e[1],
+  var _e = Me(),
+    ec = ii();
+  function tc(n) {
+    nc(n),
+      rc(n),
+      (0, ec.buildMouseMove)(n),
+      ic(n),
+      oc(n),
+      n.addTrigger("load", (e, t, r, o) => {
+        let i = e[1],
           s = !1,
           a = () => {
-            s || ((s = !0), i({ target: t }));
+            s || ((s = !0), o({ target: t }));
           };
-        switch (o.pluginConfig?.triggerPoint) {
+        switch (i.pluginConfig?.triggerPoint) {
           case "immediate":
-            return a(), Oe.noop;
+            return a(), _e.noop;
           case "fullyLoaded":
             return document.readyState === "complete"
-              ? (a(), Oe.noop)
-              : n.addEventListener(window, "load", a);
+              ? (a(), _e.noop)
+              : r.addEventListener(window, "load", a);
           case "DOMContentLoaded":
           default:
             return document.readyState === "complete" ||
               document.readyState === "interactive"
-              ? (a(), Oe.noop)
-              : n.addEventListener(document, "DOMContentLoaded", a);
+              ? (a(), _e.noop)
+              : r.addEventListener(document, "DOMContentLoaded", a);
         }
       }),
-      r.addTrigger("focus", (e, t, n, i) => {
-        let o = e[1];
-        return n.addEventListener(
+      n.addTrigger("focus", (e, t, r, o) => {
+        let i = e[1];
+        return r.addEventListener(
           t,
-          o.pluginConfig?.useFocusWithin ? "focusin" : "focus",
-          i,
-          { delegate: !o.pluginConfig?.useFocusWithin }
+          i.pluginConfig?.useFocusWithin ? "focusin" : "focus",
+          o,
+          { delegate: !i.pluginConfig?.useFocusWithin }
         );
       }),
-      r.addTrigger("blur", (e, t, n, i) => {
-        let o = e[1];
-        return n.addEventListener(
+      n.addTrigger("blur", (e, t, r, o) => {
+        let i = e[1];
+        return r.addEventListener(
           t,
-          o.pluginConfig?.useFocusWithin ? "focusout" : "blur",
-          i,
-          { delegate: !o.pluginConfig?.useFocusWithin }
+          i.pluginConfig?.useFocusWithin ? "focusout" : "blur",
+          o,
+          { delegate: !i.pluginConfig?.useFocusWithin }
         );
       }),
-      r.addTrigger("scroll", (e, t, n, i) => (i({ target: t }), Oe.noop)),
-      r.addTrigger("custom", (e, t, n, i) => {
+      n.addTrigger("scroll", (e, t, r, o) => (o({ target: t }), _e.noop)),
+      n.addTrigger("custom", (e, t, r, o) => {
         let s = e[1].pluginConfig?.eventName;
         return s
-          ? n.addEventListener(t, s, i, { delegate: !1, kind: "custom" })
-          : Oe.noop;
+          ? r.addEventListener(t, s, o, { delegate: !1, kind: "custom" })
+          : _e.noop;
       }),
-      r.addTrigger("change", (e, t, n, i) =>
-        n.addEventListener(t, "change", i)
+      n.addTrigger("change", (e, t, r, o) =>
+        r.addEventListener(t, "change", o)
       );
   }
-  function Ka(r) {
+  function nc(n) {
     let e = new WeakMap();
-    r.addTrigger("click", (t, n, i, o) => {
+    n.addTrigger("click", (t, r, o, i) => {
       let [, s] = t,
-        a = i.addEventListener(
-          n,
+        a = o.addEventListener(
+          r,
           "click",
           (c) => {
             let l = s.pluginConfig?.click,
-              u = e.get(n) || new WeakMap();
-            e.set(n, u);
+              u = e.get(r) || new WeakMap();
+            e.set(r, u);
             let f = (u.get(t) || 0) + 1;
             switch ((u.set(t, f), l)) {
               case "each": {
-                o(c);
+                i(c);
                 break;
               }
               case "first": {
-                f === 1 && o(c);
+                f === 1 && i(c);
                 break;
               }
               case "second": {
-                f === 2 && o(c);
+                f === 2 && i(c);
                 break;
               }
               case "odd": {
-                f % 2 === 1 && o(c);
+                f % 2 === 1 && i(c);
                 break;
               }
               case "even": {
-                f % 2 === 0 && o(c);
+                f % 2 === 0 && i(c);
                 break;
               }
               case "custom": {
                 let g = s.pluginConfig?.custom;
-                g && f === g && o(c);
+                g && f === g && i(c);
                 break;
               }
               default:
-                o(c);
+                i(c);
             }
           },
           { delegate: !0 }
         );
       return () => {
-        a(), e.delete(n);
+        a(), e.delete(r);
       };
     });
   }
-  function Ja(r) {
+  function rc(n) {
     let e = new WeakMap();
-    r.addTrigger("hover", (t, n, i, o) => {
+    n.addTrigger("hover", (t, r, o, i) => {
       let [, s] = t,
         a = [],
         c = (l, u) => {
           if ((s.pluginConfig?.type ?? "mouseenter") !== u) return;
           let f = s.pluginConfig?.hover || "each",
-            g = e.get(n) || new Map();
-          e.set(n, g);
+            g = e.get(r) || new Map();
+          e.set(r, g);
           let p = (g.get(u) || 0) + 1;
           switch ((g.set(u, p), f)) {
             case "each": {
-              o(l);
+              i(l);
               break;
             }
             case "first": {
-              p === 1 && o(l);
+              p === 1 && i(l);
               break;
             }
             case "second": {
-              p === 2 && o(l);
+              p === 2 && i(l);
               break;
             }
             case "odd": {
-              p % 2 === 1 && o(l);
+              p % 2 === 1 && i(l);
               break;
             }
             case "even": {
-              p % 2 === 0 && o(l);
+              p % 2 === 0 && i(l);
               break;
             }
             case "custom": {
               let y = s.pluginConfig?.custom;
-              y && p === y && o(l);
+              y && p === y && i(l);
               break;
             }
             default:
-              o(l);
+              i(l);
           }
         };
       return (
         a.push(
-          i.addEventListener(n, "mouseenter", (l) => {
+          o.addEventListener(r, "mouseenter", (l) => {
             c(l, "mouseenter");
           })
         ),
         a.push(
-          i.addEventListener(n, "mouseover", (l) => {
+          o.addEventListener(r, "mouseover", (l) => {
             c(l, "mouseover");
           })
         ),
         a.push(
-          i.addEventListener(n, "mouseleave", (l) => {
+          o.addEventListener(r, "mouseleave", (l) => {
             c(l, "mouseleave");
           })
         ),
         () => {
-          a.forEach((l) => l()), (a.length = 0), e.delete(n);
+          a.forEach((l) => l()), (a.length = 0), e.delete(r);
         }
       );
     });
   }
-  function ni(r, e) {
-    r.addTrigger(e, (t, n, i, o) => {
+  function oi(n, e) {
+    n.addTrigger(e, (t, r, o, i) => {
       let s = t[1].pluginConfig?.event,
         a = "IX3_COMPONENT_STATE_CHANGE";
-      return i.addEventListener(n, a, (c) => {
+      return o.addEventListener(r, a, (c) => {
         let l = c.detail;
         if (!l || typeof l != "object") return;
         let { component: u, state: d } = l;
         u !== e ||
           !d ||
           (s && d !== s) ||
-          o({ type: "timeline-role", role: d });
+          i({ type: "timeline-role", role: d });
       });
     });
   }
-  function ec(r) {
-    ni(r, "navbar");
+  function ic(n) {
+    oi(n, "navbar");
   }
-  function tc(r) {
-    ni(r, "dropdown");
+  function oc(n) {
+    oi(n, "dropdown");
   }
 });
-var ye = m((Kt) => {
+var ve = m((en) => {
   "use strict";
-  Object.defineProperty(Kt, "__esModule", { value: !0 });
-  function nc(r, e) {
-    for (var t in e) Object.defineProperty(r, t, { enumerable: !0, get: e[t] });
+  Object.defineProperty(en, "__esModule", { value: !0 });
+  function sc(n, e) {
+    for (var t in e) Object.defineProperty(n, t, { enumerable: !0, get: e[t] });
   }
-  nc(Kt, {
+  sc(en, {
     resolveToNumber: function () {
-      return rc;
-    },
-    resolveToString: function () {
-      return ic;
-    },
-  });
-  function rc(r, e) {
-    if (typeof r == "number") return r;
-    if (typeof r == "string") {
-      let t = r;
-      if (t.startsWith("var(")) {
-        let i = t.slice(4, -1).split(",")[0]?.trim() ?? "";
-        if (!i || ((t = getComputedStyle(e).getPropertyValue(i).trim()), !t))
-          return;
-      }
-      let n = parseFloat(t);
-      return isNaN(n) ? void 0 : n;
-    }
-  }
-  function ic(r, e) {
-    if (typeof r == "string") {
-      if (r.startsWith("var(")) {
-        let t = r.slice(4, -1).split(",")[0]?.trim() ?? "";
-        return (t && getComputedStyle(e).getPropertyValue(t).trim()) || void 0;
-      }
-      return r;
-    }
-  }
-});
-var ai = m((tn) => {
-  "use strict";
-  Object.defineProperty(tn, "__esModule", { value: !0 });
-  function oc(r, e) {
-    for (var t in e) Object.defineProperty(r, t, { enumerable: !0, get: e[t] });
-  }
-  oc(tn, {
-    buildMouseFollowAction: function () {
-      return lc;
-    },
-    forTestSuite: function () {
       return ac;
     },
+    resolveToString: function () {
+      return cc;
+    },
   });
-  var Jt = oe(),
-    $e = Ee(),
-    sc = 0.5,
+  function ac(n, e) {
+    if (typeof n == "number") return n;
+    if (typeof n == "string") {
+      let t = n;
+      if (t.startsWith("var(")) {
+        let o = t.slice(4, -1).split(",")[0]?.trim() ?? "";
+        if (!o || ((t = getComputedStyle(e).getPropertyValue(o).trim()), !t))
+          return;
+      }
+      let r = parseFloat(t);
+      return isNaN(r) ? void 0 : r;
+    }
+  }
+  function cc(n, e) {
+    if (typeof n == "string") {
+      if (n.startsWith("var(")) {
+        let t = n.slice(4, -1).split(",")[0]?.trim() ?? "";
+        return (t && getComputedStyle(e).getPropertyValue(t).trim()) || void 0;
+      }
+      return n;
+    }
+  }
+});
+var ui = m((rn) => {
+  "use strict";
+  Object.defineProperty(rn, "__esModule", { value: !0 });
+  function lc(n, e) {
+    for (var t in e) Object.defineProperty(n, t, { enumerable: !0, get: e[t] });
+  }
+  lc(rn, {
+    buildMouseFollowAction: function () {
+      return hc;
+    },
+    forTestSuite: function () {
+      return pc;
+    },
+  });
+  var tn = te(),
+    $e = Me(),
+    uc = 0.5,
     He = 50;
-  function ii(r, e) {
-    if (r <= 1) return [0];
+  function dc(n) {
+    let e = 2166136261;
+    for (let t = 0; t < n.length; t++)
+      (e ^= n.charCodeAt(t)), (e = Math.imul(e, 16777619));
+    return e >>> 0;
+  }
+  function fc(n) {
+    let e = n >>> 0;
+    return () => {
+      e = (e + 1831565813) | 0;
+      let t = Math.imul(e ^ (e >>> 15), 1 | e);
+      return (
+        (t ^= t + Math.imul(t ^ (t >>> 7), 61 | t)),
+        ((t ^ (t >>> 14)) >>> 0) / 4294967296
+      );
+    };
+  }
+  function ai(n, e, t) {
+    if (n <= 1) return [0];
+    if (typeof e == "number") {
+      let r = Math.max(0, Math.min(n - 1, Math.floor(e))),
+        o = [r];
+      for (let i = 1; o.length < n; i++)
+        r + i < n && o.push(r + i), r - i >= 0 && o.push(r - i);
+      return o;
+    }
     switch (e) {
       case "start":
-        return Array.from({ length: r }, (t, n) => n);
+        return Array.from({ length: n }, (r, o) => o);
       case "center": {
-        let t = [],
-          n = Math.floor((r - 1) / 2);
-        t.push(n);
-        for (let i = 1; t.length < r; i++)
-          n + i < r && t.push(n + i), n - i >= 0 && t.push(n - i);
-        return t;
+        let r = [],
+          o = Math.floor((n - 1) / 2);
+        r.push(o);
+        for (let i = 1; r.length < n; i++)
+          o + i < n && r.push(o + i), o - i >= 0 && r.push(o - i);
+        return r;
+      }
+      case "random": {
+        let r = t != null && t !== "" ? fc(dc(t)) : Math.random,
+          o = Array.from({ length: n }, (i, s) => s);
+        for (let i = n - 1; i > 0; i--) {
+          let s = Math.floor(r() * (i + 1));
+          [o[i], o[s]] = [o[s], o[i]];
+        }
+        return o;
       }
       case "edges": {
-        let t = [],
-          n = 0,
-          i = r - 1;
-        for (; n <= i; ) t.push(n), n !== i && t.push(i), n++, i--;
-        return t;
+        let r = [],
+          o = 0,
+          i = n - 1;
+        for (; o <= i; ) r.push(o), o !== i && r.push(i), o++, i--;
+        return r;
       }
       case "end":
       default:
-        return Array.from({ length: r }, (t, n) => r - 1 - n);
+        return Array.from({ length: n }, (r, o) => n - 1 - o);
     }
   }
-  function en(r) {
-    if (r == null) return He;
-    let e = typeof r == "number" ? r * 1e3 : parseFloat(r);
+  function nn(n) {
+    if (n == null) return He;
+    let e = typeof n == "number" ? n * 1e3 : parseFloat(n);
     return Number.isFinite(e) && e >= 0 ? e : He;
   }
-  var _e = (r) => {
-      if (typeof r != "string") return 0.5;
-      let e = /^(-?\d+(?:\.\d+)?)%$/.exec(r.trim());
+  var Ie = (n) => {
+      if (typeof n != "string") return 0.5;
+      let e = /^(-?\d+(?:\.\d+)?)%$/.exec(n.trim());
       if (e) return Math.max(0, Math.min(1, parseFloat(e[1]) / 100));
-      let t = r.trim().toLowerCase();
+      let t = n.trim().toLowerCase();
       return t === "left" || t === "top"
         ? 0
         : t === "right" || t === "bottom"
         ? 1
         : 0.5;
     },
-    oi = (r, e) => {
-      if (r?.amount != null) {
-        let t = en(r.amount),
-          n = e > 1 ? t / (e - 1) : He;
-        return Math.max(1, n);
+    ci = (n, e) => {
+      if (n?.amount != null) {
+        let t = nn(n.amount),
+          r = e > 1 ? t / (e - 1) : He;
+        return Math.max(1, r);
       }
-      return r?.each != null ? Math.max(1, en(r.each)) : 1;
+      return n?.each != null ? Math.max(1, nn(n.each)) : 1;
     },
-    si = (r) => {
-      if (!r) return { x: 0.5, y: 0.5 };
-      if (typeof r == "string") {
-        let [e, t] = r.trim().split(/\s+/);
-        return { x: _e(e ?? "50%"), y: _e(t ?? "50%") };
+    li = (n) => {
+      if (!n) return { x: 0.5, y: 0.5 };
+      if (typeof n == "string") {
+        let [e, t] = n.trim().split(/\s+/);
+        return { x: Ie(e ?? "50%"), y: Ie(t ?? "50%") };
       }
-      return { x: _e(r.x), y: _e(r.y) };
+      return { x: Ie(n.x), y: Ie(n.y) };
     },
-    ac = {
+    pc = {
       DEFAULT_STAGGER_MS: He,
-      computeMouseFollowSmoothingMs: oi,
-      getChainOrder: ii,
-      parseAnchor: si,
-      parseAnchorAxis: _e,
-      staggerEachToMs: en,
+      computeMouseFollowSmoothingMs: ci,
+      getChainOrder: ai,
+      parseAnchor: li,
+      parseAnchorAxis: Ie,
+      staggerEachToMs: nn,
     };
-  function cc(r, e, t, n) {
+  function gc(n, e, t, r) {
     if (!t.length) return;
-    let i = n?.animation;
-    if (!i?.hasGsap()) return;
-    let o =
+    let o = r?.animation;
+    if (!o?.hasGsap()) return;
+    let i =
         typeof window < "u" &&
         typeof window.matchMedia == "function" &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches,
       s = e,
       a = s?.leaveBehavior ?? "return",
       c = s?.onEnter ?? "animate",
-      l = n?.timelineRole,
+      l = r?.timelineRole,
       u = l === "mouseX" ? "x" : l === "mouseY" ? "y" : s?.axis ?? "x",
       d = u,
       f = s?.followMode;
     if (
       f != null &&
       f !== "full" &&
-      f !== (0, Jt.getSingleAxisMouseFollowMode)(u)
+      f !== (0, tn.getSingleAxisMouseFollowMode)(u)
     )
       return;
-    let g = si(s?.anchor),
+    let g = li(s?.anchor),
       h = u === "x" ? g.x : g.y,
-      p = t.map((b) => i.getProperty(b, d)),
-      y = t.map((b) => i.quickSetter(b, d, "px"));
+      p = t.map((b) => o.getProperty(b, d)),
+      y = t.map((b) => o.quickSetter(b, d, "px"));
     if (y.some((b) => b == null)) return;
-    let S = y,
+    let E = y,
       M = (0, $e.initScrollCache)(),
-      w = t.map((b) => {
+      S = t.map((b) => {
         let O = b.getBoundingClientRect();
         return u === "x"
           ? O.left + O.width * h
           : O.top + O.height * h + (0, $e.getScrollY)();
       }),
-      C = r.timing?.stagger,
+      w = n.timing?.stagger,
       v = t.length,
-      T = oi(C, v),
-      E = C?.from,
-      I = ii(
+      T = ci(w, v),
+      C = w?.from,
+      I = ai(
         v,
-        E === "start" || E === "center" || E === "edges" || E === "end"
-          ? E
-          : "end"
+        typeof C == "number" ||
+          C === "start" ||
+          C === "center" ||
+          C === "edges" ||
+          C === "end" ||
+          C === "random"
+          ? C
+          : "end",
+        s?.groupId ?? s?.syncedActionId
       );
     if (I.length === 0) return;
-    let P = new Float64Array(v),
+    let x = new Float64Array(v),
       G = I[0],
-      R = { value: w[G] ?? 0 },
+      R = { value: S[G] ?? 0 },
       A = null,
       j = !1,
       J = 0,
@@ -5664,45 +5741,45 @@ var ai = m((tn) => {
         let D = 1 - Math.exp(-O / T),
           N = !1;
         for (let F = 0; F < I.length; F++) {
-          let x = I[F],
+          let P = I[F],
             de;
           if (F === 0) de = R.value;
           else {
-            let Kn = I[F - 1];
-            de = w[Kn] + P[Kn];
+            let er = I[F - 1];
+            de = S[er] + x[er];
           }
-          let Qn = de - w[x],
-            nt = Qn - P[x];
-          Math.abs(nt) > sc
-            ? ((P[x] = P[x] + nt * D), S[x](P[x]), (N = !0))
-            : nt !== 0 && ((P[x] = Qn), S[x](P[x]));
+          let Jn = de - S[P],
+            nt = Jn - x[P];
+          Math.abs(nt) > uc
+            ? ((x[P] = x[P] + nt * D), E[P](x[P]), (N = !0))
+            : nt !== 0 && ((x[P] = Jn), E[P](x[P]));
         }
         A?.isActive() && (N = !0), N || Y();
       },
       Y = () => {
         k && (U?.(), (U = null), (k = !1));
       },
-      Xn = (b) => {
+      Qn = (b) => {
         A?.kill(), (A = null), ($ = 0), (R.value = b);
         for (let O = 0; O < I.length; O++) {
           let D = I[O],
-            N = b - w[D];
-          (P[D] = N), S[D](N);
+            N = b - S[D];
+          (x[D] = N), E[D](N);
         }
         Y();
       },
-      oo = () => {
-        A?.kill(), (A = null), ($ = 0), (R.value = w[G] ?? 0);
+      co = () => {
+        A?.kill(), (A = null), ($ = 0), (R.value = S[G] ?? 0);
         for (let b = 0; b < I.length; b++) {
           let O = I[b];
-          (P[O] = 0), S[O](0);
+          (x[O] = 0), E[O](0);
         }
         Y();
       },
       ee = () => {
-        k || ((q = performance.now()), (U = i.addTicker(ue)), (k = !0));
+        k || ((q = performance.now()), (U = o.addTicker(ue)), (k = !0));
       },
-      so = (b, O) => {
+      lo = (b, O) => {
         (V = b),
           (J = O
             ? u === "x"
@@ -5712,18 +5789,18 @@ var ai = m((tn) => {
             ? b.offsetWidth
             : b.offsetHeight);
       },
-      ao = (b) => {
-        V || so(b.triggerEl, b.isViewport);
+      uo = (b) => {
+        V || lo(b.triggerEl, b.isViewport);
         let O = u === "x" ? b.x : b.y + (0, $e.getScrollY)();
-        if (o) {
-          (j = !0), Xn(O);
+        if (i) {
+          (j = !0), Qn(O);
           return;
         }
         if (j)
           if (A) {
             let D = Math.max($ - performance.now(), 50);
             A.kill();
-            let N = i.to(R, {
+            let N = o.to(R, {
               value: O,
               duration: D / 1e3,
               ease: "power2.out",
@@ -5740,43 +5817,43 @@ var ai = m((tn) => {
           } else R.value = O;
         else {
           if (((j = !0), c === "snap")) {
-            Xn(O);
+            Qn(O);
             return;
           }
           let D = Math.abs(O - R.value),
             F = 0.1 + Math.min(D / (J || 1), 1) * 0.5;
           ($ = performance.now() + F * 1e3), A?.kill();
-          let x = i.to(R, {
+          let P = o.to(R, {
             value: O,
             duration: F,
             ease: "power2.out",
             onUpdate: ee,
             onComplete: () => {
-              A === x && ((A = null), ($ = 0));
+              A === P && ((A = null), ($ = 0));
             },
           });
-          if (!x) {
+          if (!P) {
             (R.value = O), ee();
             return;
           }
-          A = x;
+          A = P;
         }
         ee();
       },
-      co = () => {
+      fo = () => {
         if (((j = !1), a === "stay")) {
           ee();
           return;
         }
-        if (o) {
-          oo();
+        if (i) {
+          co();
           return;
         }
-        let b = w[G] ?? 0,
+        let b = S[G] ?? 0,
           O = Math.abs(R.value - b),
           N = 0.1 + Math.min(O / (J || 1), 1) * 0.5;
         A?.kill();
-        let F = i.to(R, {
+        let F = o.to(R, {
           value: b,
           duration: N,
           ease: "power2.out",
@@ -5791,77 +5868,77 @@ var ai = m((tn) => {
         }
         A = F;
       },
-      lo = n?.subscribeChannel?.(Jt.MOUSE_MOVE_CHANNELS.POSITION, ao),
-      uo = n?.subscribeChannel?.(Jt.MOUSE_MOVE_CHANNELS.LEAVE, co),
-      Zn = new AbortController(),
-      { signal: fo } = Zn,
+      po = r?.subscribeChannel?.(tn.MOUSE_MOVE_CHANNELS.POSITION, uo),
+      go = r?.subscribeChannel?.(tn.MOUSE_MOVE_CHANNELS.LEAVE, fo),
+      Kn = new AbortController(),
+      { signal: ho } = Kn,
       tt = 0,
-      po = () => {
+      mo = () => {
         clearTimeout(tt),
           (tt = window.setTimeout(() => {
             V && (J = u === "x" ? V.offsetWidth : V.offsetHeight);
             for (let b = 0; b < t.length; b++) {
               let O = t[b],
-                D = i.getProperty(O, d),
+                D = o.getProperty(O, d),
                 N = typeof D == "number" ? D : parseFloat(String(D)),
                 F = Number.isFinite(N) ? N : 0,
-                x = O.getBoundingClientRect(),
-                de = u === "x" ? x.left + x.width * h : x.top + x.height * h;
-              (w[b] = u === "x" ? de - F : de - F + (0, $e.getScrollY)()),
-                (P[b] = F);
+                P = O.getBoundingClientRect(),
+                de = u === "x" ? P.left + P.width * h : P.top + P.height * h;
+              (S[b] = u === "x" ? de - F : de - F + (0, $e.getScrollY)()),
+                (x[b] = F);
             }
             if (!j) {
-              let b = w[G];
+              let b = S[G];
               b !== void 0 &&
                 (A?.isActive() && (A.kill(), (A = null)), (R.value = b));
             }
           }, 250));
       };
     return (
-      window.addEventListener("resize", po, { signal: fo }),
+      window.addEventListener("resize", mo, { signal: ho }),
       () => {
-        A?.kill(), Y(), clearTimeout(tt), Zn.abort(), lo?.(), uo?.(), M();
-        for (let b = 0; b < t.length; b++) i.set(t[b], { [d]: p[b] });
+        A?.kill(), Y(), clearTimeout(tt), Kn.abort(), po?.(), go?.(), M();
+        for (let b = 0; b < t.length; b++) o.set(t[b], { [d]: p[b] });
       }
     );
   }
-  function lc(r) {
-    r.addAction("mouse-follow", {
+  function hc(n) {
+    n.addAction("mouse-follow", {
       requiresTriggerElementContext: !0,
-      createCustomTween: (e, t, n, i, o, s, a) => cc(t, n, o, a),
+      createCustomTween: (e, t, r, o, i, s, a) => gc(t, r, i, a),
     });
   }
 });
-var li = m((nn) => {
+var fi = m((on) => {
   "use strict";
-  Object.defineProperty(nn, "__esModule", { value: !0 });
-  Object.defineProperty(nn, "build", {
+  Object.defineProperty(on, "__esModule", { value: !0 });
+  Object.defineProperty(on, "build", {
     enumerable: !0,
     get: function () {
-      return dc;
+      return yc;
     },
   });
-  var Ie = ye(),
-    uc = ai();
-  function ci(r, e) {
-    return e != null && typeof r == "string" && r.startsWith("var(")
-      ? (0, Ie.resolveToString)(r, e) ?? r
-      : r;
+  var Re = ve(),
+    mc = ui();
+  function di(n, e) {
+    return e != null && typeof n == "string" && n.startsWith("var(")
+      ? (0, Re.resolveToString)(n, e) ?? n
+      : n;
   }
-  function dc(r) {
-    (0, uc.buildMouseFollowAction)(r),
-      r
+  function yc(n) {
+    (0, mc.buildMouseFollowAction)(n),
+      n
         .addAction("class", {
-          createCustomTween: (e, t, n, i, o, s) => {
-            let a = n.class,
+          createCustomTween: (e, t, r, o, i, s) => {
+            let a = r.class,
               c = a?.selectors || [],
               l = a?.operation,
               u = c
-                ? o.map((f) => ({ element: f, classList: [...f.classList] }))
+                ? i.map((f) => ({ element: f, classList: [...f.classList] }))
                 : [],
               d = () => {
                 if (!(!l || !c))
-                  for (let f of o)
+                  for (let f of i)
                     l === "addClass"
                       ? c.forEach((g) => f.classList.add(g))
                       : l === "removeClass"
@@ -5892,34 +5969,34 @@ var li = m((nn) => {
         })
         .addAction("style", {
           createTweenConfig: (e, t) => {
-            let n = { to: {}, from: {} },
-              i = t?.[0];
-            for (let o in e) {
-              let s = e[o],
-                a = ci(Array.isArray(s) ? s[1] : s, i),
-                c = Array.isArray(s) ? ci(s[0], i) : void 0;
-              a != null && (n.to[o] = a), c != null && (n.from[o] = c);
+            let r = { to: {}, from: {} },
+              o = t?.[0];
+            for (let i in e) {
+              let s = e[i],
+                a = di(Array.isArray(s) ? s[1] : s, o),
+                c = Array.isArray(s) ? di(s[0], o) : void 0;
+              a != null && (r.to[i] = a), c != null && (r.from[i] = c);
             }
-            return n;
+            return r;
           },
         })
         .addAction("transform", {
           createTweenConfig: (e, t) => {
-            let n = { to: {}, from: {} },
-              i = t?.[0];
-            for (let o in e) {
-              let s = e[o],
+            let r = { to: {}, from: {} },
+              o = t?.[0];
+            for (let i in e) {
+              let s = e[i],
                 a = Array.isArray(s) ? s[1] : s,
                 c = Array.isArray(s) ? s[0] : void 0;
-              switch (o) {
+              switch (i) {
                 case "autoAlpha":
                 case "opacity": {
                   if (a != null && typeof a == "string") {
-                    let l = i ? (0, Ie.resolveToNumber)(a, i) : parseFloat(a);
+                    let l = o ? (0, Re.resolveToNumber)(a, o) : parseFloat(a);
                     a = l !== void 0 ? l / 100 : a;
                   }
                   if (c != null && typeof c == "string") {
-                    let l = i ? (0, Ie.resolveToNumber)(c, i) : parseFloat(c);
+                    let l = o ? (0, Re.resolveToNumber)(c, o) : parseFloat(c);
                     c = l !== void 0 ? l / 100 : c;
                   }
                   break;
@@ -5935,57 +6012,57 @@ var li = m((nn) => {
                 case "xPercent":
                 case "yPercent": {
                   if (a != null && typeof a == "string") {
-                    let l = i ? (0, Ie.resolveToNumber)(a, i) : parseFloat(a);
+                    let l = o ? (0, Re.resolveToNumber)(a, o) : parseFloat(a);
                     a = l !== void 0 ? l : a;
                   }
                   if (c != null && typeof c == "string") {
-                    let l = i ? (0, Ie.resolveToNumber)(c, i) : parseFloat(c);
+                    let l = o ? (0, Re.resolveToNumber)(c, o) : parseFloat(c);
                     c = l !== void 0 ? l : c;
                   }
                   break;
                 }
               }
-              a != null && (n.to[o] = a), c != null && (n.from[o] = c);
+              a != null && (r.to[i] = a), c != null && (r.from[i] = c);
             }
-            return n;
+            return r;
           },
         });
   }
 });
-var fi = m((rn) => {
+var hi = m((sn) => {
   "use strict";
-  Object.defineProperty(rn, "__esModule", { value: !0 });
-  Object.defineProperty(rn, "buildLottieAction", {
+  Object.defineProperty(sn, "__esModule", { value: !0 });
+  Object.defineProperty(sn, "buildLottieAction", {
     enumerable: !0,
     get: function () {
-      return pc;
+      return bc;
     },
   });
-  var fc = ye();
-  function pc(r) {
-    r.addAction("lottie", {
-      createCustomTween: (e, t, n, i, o, s) => {
-        let a = n.lottie;
-        if (!a || !o.length || !window.Webflow) return;
+  var vc = ve();
+  function bc(n) {
+    n.addAction("lottie", {
+      createCustomTween: (e, t, r, o, i, s) => {
+        let a = r.lottie;
+        if (!a || !i.length || !window.Webflow) return;
         let c = window.Webflow.require?.("lottie");
         if (!c) return;
         let l = [],
           u = !1;
-        for (let d of o) {
-          let f = di(a.from, d, ui.FROM),
-            g = di(a.to, d, ui.TO),
+        for (let d of i) {
+          let f = gi(a.from, d, pi.FROM),
+            g = gi(a.to, d, pi.TO),
             h = c.createInstance(d);
           if (!h) continue;
           l.push(h);
           let p = () => {
             if (u) return;
             let y = h.frames,
-              S = Math.round(f * y),
+              E = Math.round(f * y),
               M = Math.round(g * y);
-            h.gsapFrame === null && (h.gsapFrame = S);
-            let w = i;
-            w.ease || (w = { ...w, ease: "none" }),
-              e.fromTo(h, { gsapFrame: S }, { gsapFrame: M, ...w }, s || 0);
+            h.gsapFrame === null && (h.gsapFrame = E);
+            let S = o;
+            S.ease || (S = { ...S, ease: "none" }),
+              e.fromTo(h, { gsapFrame: E }, { gsapFrame: M, ...S }, s || 0);
           };
           h.isLoaded ? p() : h.onDataReady(p);
         }
@@ -5996,64 +6073,64 @@ var fi = m((rn) => {
       },
     });
   }
-  var ui = { DURATION: 1, FROM: 0, TO: 1 };
-  function di(r, e, t) {
-    if (typeof r == "number") return r;
-    let n = (0, fc.resolveToNumber)(r, e);
-    return n !== void 0 ? n / 100 : t;
+  var pi = { DURATION: 1, FROM: 0, TO: 1 };
+  function gi(n, e, t) {
+    if (typeof n == "number") return n;
+    let r = (0, vc.resolveToNumber)(n, e);
+    return r !== void 0 ? r / 100 : t;
   }
 });
-var sn = m((on) => {
+var cn = m((an) => {
   "use strict";
-  Object.defineProperty(on, "__esModule", { value: !0 });
-  Object.defineProperty(on, "RIVE_CONSTANTS", {
+  Object.defineProperty(an, "__esModule", { value: !0 });
+  Object.defineProperty(an, "RIVE_CONSTANTS", {
     enumerable: !0,
     get: function () {
-      return gc;
-    },
-  });
-  var gc = { MINIMUM_TIME: 0.001, MAX_BYTE_VALUE: 255 };
-});
-var ln = m((cn) => {
-  "use strict";
-  Object.defineProperty(cn, "__esModule", { value: !0 });
-  function hc(r, e) {
-    for (var t in e) Object.defineProperty(r, t, { enumerable: !0, get: e[t] });
-  }
-  hc(cn, {
-    clearSurfaceCache: function () {
-      return mc;
-    },
-    surfaceCache: function () {
-      return an;
-    },
-  });
-  var an = new WeakMap();
-  function mc(r, e) {
-    if (!e) return;
-    let t = `${e.name}:${e.instanceName ?? ""}`,
-      n = an.get(r);
-    n && (n.delete(t), n.size === 0 && an.delete(r));
-  }
-});
-var Re = m((un) => {
-  "use strict";
-  Object.defineProperty(un, "__esModule", { value: !0 });
-  function yc(r, e) {
-    for (var t in e) Object.defineProperty(r, t, { enumerable: !0, get: e[t] });
-  }
-  yc(un, {
-    parseVmKey: function () {
       return Tc;
     },
-    vmKey: function () {
-      return vc;
+  });
+  var Tc = { MINIMUM_TIME: 0.001, MAX_BYTE_VALUE: 255 };
+});
+var dn = m((un) => {
+  "use strict";
+  Object.defineProperty(un, "__esModule", { value: !0 });
+  function wc(n, e) {
+    for (var t in e) Object.defineProperty(n, t, { enumerable: !0, get: e[t] });
+  }
+  wc(un, {
+    clearSurfaceCache: function () {
+      return Sc;
+    },
+    surfaceCache: function () {
+      return ln;
     },
   });
-  function vc(r, e, t) {
-    return `vm:${r}:${e}:${t}`;
+  var ln = new WeakMap();
+  function Sc(n, e) {
+    if (!e) return;
+    let t = `${e.name}:${e.instanceName ?? ""}`,
+      r = ln.get(n);
+    r && (r.delete(t), r.size === 0 && ln.delete(n));
   }
-  var bc = new Set([
+});
+var xe = m((fn) => {
+  "use strict";
+  Object.defineProperty(fn, "__esModule", { value: !0 });
+  function Cc(n, e) {
+    for (var t in e) Object.defineProperty(n, t, { enumerable: !0, get: e[t] });
+  }
+  Cc(fn, {
+    parseVmKey: function () {
+      return Ac;
+    },
+    vmKey: function () {
+      return Ec;
+    },
+  });
+  function Ec(n, e, t) {
+    return `vm:${n}:${e}:${t}`;
+  }
+  var Mc = new Set([
     "string",
     "number",
     "boolean",
@@ -6062,101 +6139,101 @@ var Re = m((un) => {
     "trigger",
     "artboard",
   ]);
-  function Tc(r) {
-    if (!r.startsWith("vm:")) return null;
-    let e = r.lastIndexOf(":"),
-      t = r.slice(e + 1);
-    if (!bc.has(t)) return null;
-    let n = r.slice(3, e),
-      i = n.indexOf(":");
-    return i === -1
+  function Ac(n) {
+    if (!n.startsWith("vm:")) return null;
+    let e = n.lastIndexOf(":"),
+      t = n.slice(e + 1);
+    if (!Mc.has(t)) return null;
+    let r = n.slice(3, e),
+      o = r.indexOf(":");
+    return o === -1
       ? null
-      : { vmName: n.slice(0, i), propName: n.slice(i + 1), propType: t };
+      : { vmName: r.slice(0, o), propName: r.slice(o + 1), propType: t };
   }
 });
-var Ge = m((dn) => {
+var Ge = m((pn) => {
   "use strict";
-  Object.defineProperty(dn, "__esModule", { value: !0 });
-  function wc(r, e) {
-    for (var t in e) Object.defineProperty(r, t, { enumerable: !0, get: e[t] });
+  Object.defineProperty(pn, "__esModule", { value: !0 });
+  function Oc(n, e) {
+    for (var t in e) Object.defineProperty(n, t, { enumerable: !0, get: e[t] });
   }
-  wc(dn, {
+  Oc(pn, {
     getVmiProperty: function () {
-      return pi;
+      return mi;
     },
     storeOriginalValues: function () {
-      return Sc;
+      return Ic;
     },
   });
-  var Cc = Re();
-  function Sc(r, e) {
+  var _c = xe();
+  function Ic(n, e) {
     let t = { viewModelProperties: {} };
-    for (let n of r) Ec(e, n.propertyName, n.propertyType, t);
+    for (let r of n) Rc(e, r.propertyName, r.propertyType, t);
     return t;
   }
-  function Ec(r, e, t, n) {
-    let i = (0, Cc.vmKey)(r.name, e, t);
-    if (!(i in n.viewModelProperties)) {
+  function Rc(n, e, t, r) {
+    let o = (0, _c.vmKey)(n.name, e, t);
+    if (!(o in r.viewModelProperties)) {
       if (t === "artboard") {
-        let s = r.riveInstance.viewModelInstance?.artboard?.(e)?.name;
-        s != null && (n.viewModelProperties[i] = s);
+        let s = n.riveInstance.viewModelInstance?.artboard?.(e)?.name;
+        s != null && (r.viewModelProperties[o] = s);
         return;
       }
-      let o = r.riveInstance.viewModelInstance
-        ? Mc(r.riveInstance.viewModelInstance, t, e)
+      let i = n.riveInstance.viewModelInstance
+        ? xc(n.riveInstance.viewModelInstance, t, e)
         : null;
-      o != null && (n.viewModelProperties[i] = o);
+      i != null && (r.viewModelProperties[o] = i);
     }
   }
-  function pi(r, e, t) {
+  function mi(n, e, t) {
     switch (e) {
       case "number":
-        return r.number(t);
+        return n.number(t);
       case "boolean":
-        return r.boolean(t);
+        return n.boolean(t);
       case "string":
-        return r.string(t);
+        return n.string(t);
       case "color":
-        return r.color(t);
+        return n.color(t);
       case "enum":
-        return r.enum(t);
+        return n.enum(t);
       default:
         return null;
     }
   }
-  function Mc(r, e, t) {
-    let n = pi(r, e, t);
-    return n ? n.value : void 0;
+  function xc(n, e, t) {
+    let r = mi(n, e, t);
+    return r ? r.value : void 0;
   }
 });
-var pn = m((fn) => {
+var hn = m((gn) => {
   "use strict";
-  Object.defineProperty(fn, "__esModule", { value: !0 });
-  Object.defineProperty(fn, "parseColorToAARRGGBB", {
+  Object.defineProperty(gn, "__esModule", { value: !0 });
+  Object.defineProperty(gn, "parseColorToAARRGGBB", {
     enumerable: !0,
     get: function () {
-      return Oc;
+      return kc;
     },
   });
-  var Ac = sn();
-  function Oc(r) {
-    let e = r.trim();
+  var Pc = cn();
+  function kc(n) {
+    let e = n.trim();
     if (!e) return null;
     try {
-      let { red: t, green: n, blue: i, alpha: o } = Ic(e);
-      return t === void 0 || n === void 0 || i === void 0
+      let { red: t, green: r, blue: o, alpha: i } = Fc(e);
+      return t === void 0 || r === void 0 || o === void 0
         ? null
-        : ((Math.round(o * Ac.RIVE_CONSTANTS.MAX_BYTE_VALUE) << 24) |
+        : ((Math.round(i * Pc.RIVE_CONSTANTS.MAX_BYTE_VALUE) << 24) |
             (t << 16) |
-            (n << 8) |
-            i) >>>
+            (r << 8) |
+            o) >>>
             0;
     } catch {
       return null;
     }
   }
   var ae = null;
-  function _c(r) {
+  function Nc(n) {
     if (!ae) {
       let e = document.createElement("canvas");
       if (((e.width = 1), (e.height = 1), (ae = e.getContext("2d")), !ae))
@@ -6164,47 +6241,47 @@ var pn = m((fn) => {
     }
     return (
       (ae.fillStyle = "#000000"),
-      (ae.fillStyle = r),
-      ae.fillStyle === "#000000" && r.toLowerCase() !== "black"
+      (ae.fillStyle = n),
+      ae.fillStyle === "#000000" && n.toLowerCase() !== "black"
         ? null
         : ae.fillStyle
     );
   }
-  function gi(r, e, t) {
-    let n = (1 - Math.abs(2 * t - 1)) * e,
-      i = n * (1 - Math.abs(((r / 60) % 2) - 1)),
-      o = t - n / 2,
+  function yi(n, e, t) {
+    let r = (1 - Math.abs(2 * t - 1)) * e,
+      o = r * (1 - Math.abs(((n / 60) % 2) - 1)),
+      i = t - r / 2,
       s,
       a,
       c;
     return (
-      r >= 0 && r < 60
-        ? ((s = n), (a = i), (c = 0))
-        : r >= 60 && r < 120
-        ? ((s = i), (a = n), (c = 0))
-        : r >= 120 && r < 180
-        ? ((s = 0), (a = n), (c = i))
-        : r >= 180 && r < 240
-        ? ((s = 0), (a = i), (c = n))
-        : r >= 240 && r < 300
-        ? ((s = i), (a = 0), (c = n))
-        : ((s = n), (a = 0), (c = i)),
+      n >= 0 && n < 60
+        ? ((s = r), (a = o), (c = 0))
+        : n >= 60 && n < 120
+        ? ((s = o), (a = r), (c = 0))
+        : n >= 120 && n < 180
+        ? ((s = 0), (a = r), (c = o))
+        : n >= 180 && n < 240
+        ? ((s = 0), (a = o), (c = r))
+        : n >= 240 && n < 300
+        ? ((s = o), (a = 0), (c = r))
+        : ((s = r), (a = 0), (c = o)),
       {
-        red: Math.round((s + o) * 255),
-        green: Math.round((a + o) * 255),
-        blue: Math.round((c + o) * 255),
+        red: Math.round((s + i) * 255),
+        green: Math.round((a + i) * 255),
+        blue: Math.round((c + i) * 255),
       }
     );
   }
-  function Ic(r) {
+  function Fc(n) {
     let e,
       t,
-      n,
-      i = 1,
-      o = r.replace(/\s/g, "").toLowerCase(),
-      s = o;
+      r,
+      o = 1,
+      i = n.replace(/\s/g, "").toLowerCase(),
+      s = i;
     if (!s.startsWith("#") && !s.startsWith("rgb") && !s.startsWith("hsl")) {
-      let a = _c(o);
+      let a = Nc(i);
       a && (s = a);
     }
     if (s.startsWith("#")) {
@@ -6212,94 +6289,94 @@ var pn = m((fn) => {
       a.length === 3 || a.length === 4
         ? ((e = parseInt(a.charAt(0) + a.charAt(0), 16)),
           (t = parseInt(a.charAt(1) + a.charAt(1), 16)),
-          (n = parseInt(a.charAt(2) + a.charAt(2), 16)),
-          a.length === 4 && (i = parseInt(a.charAt(3) + a.charAt(3), 16) / 255))
+          (r = parseInt(a.charAt(2) + a.charAt(2), 16)),
+          a.length === 4 && (o = parseInt(a.charAt(3) + a.charAt(3), 16) / 255))
         : (a.length === 6 || a.length === 8) &&
           ((e = parseInt(a.substring(0, 2), 16)),
           (t = parseInt(a.substring(2, 4), 16)),
-          (n = parseInt(a.substring(4, 6), 16)),
-          a.length === 8 && (i = parseInt(a.substring(6, 8), 16) / 255));
+          (r = parseInt(a.substring(4, 6), 16)),
+          a.length === 8 && (o = parseInt(a.substring(6, 8), 16) / 255));
     } else if (s.startsWith("rgba")) {
       let a = s.match(/rgba\(([^)]+)\)/)?.[1]?.split(",");
       (e = parseInt(a?.[0] ?? "", 10)),
         (t = parseInt(a?.[1] ?? "", 10)),
-        (n = parseInt(a?.[2] ?? "", 10)),
-        (i = parseFloat(a?.[3] ?? ""));
+        (r = parseInt(a?.[2] ?? "", 10)),
+        (o = parseFloat(a?.[3] ?? ""));
     } else if (s.startsWith("rgb")) {
       let a = s.match(/rgb\(([^)]+)\)/)?.[1]?.split(",");
       (e = parseInt(a?.[0] ?? "", 10)),
         (t = parseInt(a?.[1] ?? "", 10)),
-        (n = parseInt(a?.[2] ?? "", 10));
+        (r = parseInt(a?.[2] ?? "", 10));
     } else if (s.startsWith("hsla")) {
       let a = s.match(/hsla\(([^)]+)\)/)?.[1]?.split(","),
         c = parseFloat(a?.[0] ?? ""),
         l = parseFloat(a?.[1]?.replace("%", "") ?? "") / 100,
         u = parseFloat(a?.[2]?.replace("%", "") ?? "") / 100;
-      (i = parseFloat(a?.[3] ?? "")),
-        ({ red: e, green: t, blue: n } = gi(c, l, u));
+      (o = parseFloat(a?.[3] ?? "")),
+        ({ red: e, green: t, blue: r } = yi(c, l, u));
     } else if (s.startsWith("hsl")) {
       let a = s.match(/hsl\(([^)]+)\)/)?.[1]?.split(","),
         c = parseFloat(a?.[0] ?? ""),
         l = parseFloat(a?.[1]?.replace("%", "") ?? "") / 100,
         u = parseFloat(a?.[2]?.replace("%", "") ?? "") / 100;
-      ({ red: e, green: t, blue: n } = gi(c, l, u));
+      ({ red: e, green: t, blue: r } = yi(c, l, u));
     }
     if (
       Number.isNaN(e) ||
       Number.isNaN(t) ||
-      Number.isNaN(n) ||
-      Number.isNaN(i)
+      Number.isNaN(r) ||
+      Number.isNaN(o)
     )
-      throw new Error(`Invalid color value: '${r}'`);
-    return { red: e, green: t, blue: n, alpha: i };
+      throw new Error(`Invalid color value: '${n}'`);
+    return { red: e, green: t, blue: r, alpha: o };
   }
 });
-var hn = m((gn) => {
+var yn = m((mn) => {
   "use strict";
-  Object.defineProperty(gn, "__esModule", { value: !0 });
-  Object.defineProperty(gn, "setVmiValue", {
+  Object.defineProperty(mn, "__esModule", { value: !0 });
+  Object.defineProperty(mn, "setVmiValue", {
     enumerable: !0,
     get: function () {
-      return kc;
+      return jc;
     },
   });
-  var Rc = Re(),
-    Pc = Ge(),
-    xc = pn();
-  function kc(r, e, t, n, i, o) {
-    let s = r.riveInstance.viewModelInstance;
+  var Lc = xe(),
+    Dc = Ge(),
+    Bc = hn();
+  function jc(n, e, t, r, o, i) {
+    let s = n.riveInstance.viewModelInstance;
     if (e === "trigger") {
-      if (o) return;
+      if (i) return;
       s?.trigger?.(t)?.fire?.();
       return;
     }
     if (!s) return;
-    let a = (0, Pc.getVmiProperty)(s, e, t);
+    let a = (0, Dc.getVmiProperty)(s, e, t);
     if (!a) return;
-    let c = i?.viewModelProperties[(0, Rc.vmKey)(r.name, t, e)],
-      l = o ? c ?? n : n,
+    let c = o?.viewModelProperties[(0, Lc.vmKey)(n.name, t, e)],
+      l = i ? c ?? r : r,
       u = `${e}:${t}`;
     switch (e) {
       case "number":
-        typeof l == "number" && ((a.value = l), (r.currentValues[u] = l));
+        typeof l == "number" && ((a.value = l), (n.currentValues[u] = l));
         return;
       case "boolean":
-        typeof l == "boolean" && ((a.value = l), (r.currentValues[u] = l));
+        typeof l == "boolean" && ((a.value = l), (n.currentValues[u] = l));
         return;
       case "string":
-        typeof l == "string" && ((a.value = l), (r.currentValues[u] = l));
+        typeof l == "string" && ((a.value = l), (n.currentValues[u] = l));
         return;
       case "enum":
-        typeof l == "string" && ((a.value = l), (r.currentValues[u] = l));
+        typeof l == "string" && ((a.value = l), (n.currentValues[u] = l));
         return;
       case "color": {
         let d =
           typeof l == "number"
             ? l
             : typeof l == "string"
-            ? (0, xc.parseColorToAARRGGBB)(l)
+            ? (0, Bc.parseColorToAARRGGBB)(l)
             : null;
-        d != null && ((a.value = d), (r.currentValues[u] = d));
+        d != null && ((a.value = d), (n.currentValues[u] = d));
         return;
       }
       default:
@@ -6307,79 +6384,79 @@ var hn = m((gn) => {
     }
   }
 });
-var mi = m((mn) => {
+var bi = m((vn) => {
   "use strict";
-  Object.defineProperty(mn, "__esModule", { value: !0 });
-  function Nc(r, e) {
-    for (var t in e) Object.defineProperty(r, t, { enumerable: !0, get: e[t] });
+  Object.defineProperty(vn, "__esModule", { value: !0 });
+  function Vc(n, e) {
+    for (var t in e) Object.defineProperty(n, t, { enumerable: !0, get: e[t] });
   }
-  Nc(mn, {
+  Vc(vn, {
     createCleanupFunction: function () {
-      return Bc;
+      return Hc;
     },
     restoreViewModelProperties: function () {
-      return hi;
+      return vi;
     },
   });
-  var Fc = Re(),
-    Lc = hn(),
-    Dc = ln();
-  function hi(r, e, t) {
-    let n = r.viewModelInstance ?? null;
-    if (n)
-      for (let [i, o] of Object.entries(t.viewModelProperties)) {
-        let s = (0, Fc.parseVmKey)(i);
+  var Uc = xe(),
+    qc = yn(),
+    $c = dn();
+  function vi(n, e, t) {
+    let r = n.viewModelInstance ?? null;
+    if (r)
+      for (let [o, i] of Object.entries(t.viewModelProperties)) {
+        let s = (0, Uc.parseVmKey)(o);
         if (!s || s.vmName !== e) continue;
-        let a = { name: e, riveInstance: r, currentValues: {} };
+        let a = { name: e, riveInstance: n, currentValues: {} };
         if (s.propType === "artboard") {
-          if (typeof o != "string") continue;
-          let c = n.artboard?.(s.propName),
-            l = r.getArtboard?.(o);
+          if (typeof i != "string") continue;
+          let c = r.artboard?.(s.propName),
+            l = n.getArtboard?.(i);
           c && l && (c.value = l);
           continue;
         }
-        (0, Lc.setVmiValue)(a, s.propType, s.propName, o);
+        (0, qc.setVmiValue)(a, s.propType, s.propName, i);
       }
   }
-  function Bc(r, e, t) {
+  function Hc(n, e, t) {
     return () => {
-      !e || !r || (hi(r, e.name, t), (0, Dc.clearSurfaceCache)(r, e));
+      !e || !n || (vi(n, e.name, t), (0, $c.clearSurfaceCache)(n, e));
     };
   }
 });
-var bi = m((yn) => {
+var Si = m((bn) => {
   "use strict";
-  Object.defineProperty(yn, "__esModule", { value: !0 });
-  function jc(r, e) {
-    for (var t in e) Object.defineProperty(r, t, { enumerable: !0, get: e[t] });
+  Object.defineProperty(bn, "__esModule", { value: !0 });
+  function Gc(n, e) {
+    for (var t in e) Object.defineProperty(n, t, { enumerable: !0, get: e[t] });
   }
-  jc(yn, {
+  Gc(bn, {
     interpolateAARRGGBB: function () {
-      return vi;
+      return wi;
     },
     setupAnimateTimeline: function () {
-      return qc;
+      return Yc;
     },
   });
-  var Vc = Ge(),
-    Uc = pn(),
-    yi = ye();
-  function vi(r, e, t) {
-    let n = (r >>> 24) & 255,
-      i = (r >>> 16) & 255,
-      o = (r >>> 8) & 255,
-      s = r & 255,
+  var zc = Ge(),
+    Wc = hn(),
+    Ti = ve();
+  function wi(n, e, t) {
+    let r = (n >>> 24) & 255,
+      o = (n >>> 16) & 255,
+      i = (n >>> 8) & 255,
+      s = n & 255,
       a = (e >>> 24) & 255,
       c = (e >>> 16) & 255,
       l = (e >>> 8) & 255,
       u = e & 255,
-      d = Math.round(n + (a - n) * t),
-      f = Math.round(i + (c - i) * t),
-      g = Math.round(o + (l - o) * t),
+      d = Math.round(r + (a - r) * t),
+      f = Math.round(o + (c - o) * t),
+      g = Math.round(i + (l - i) * t),
       h = Math.round(s + (u - s) * t);
     return ((d << 24) | (f << 16) | (g << 8) | h) >>> 0;
   }
-  function qc(r, e, t, n, i, o) {
+  function Yc(n, e, t, r, o, i) {
     if (t.length === 0) return;
     let s = e.riveInstance.viewModelInstance;
     if (s)
@@ -6387,7 +6464,7 @@ var bi = m((yn) => {
         if (
           a.value === null ||
           a.value === void 0 ||
-          !(0, Vc.getVmiProperty)(s, a.propertyType, a.propertyName)
+          !(0, zc.getVmiProperty)(s, a.propertyType, a.propertyName)
         )
           continue;
         let l,
@@ -6395,48 +6472,48 @@ var bi = m((yn) => {
         if (typeof u == "string" && u.startsWith("var(")) {
           if (
             (a.propertyType === "number"
-              ? (l = (0, yi.resolveToNumber)(u, o))
+              ? (l = (0, Ti.resolveToNumber)(u, i))
               : a.propertyType === "color" &&
-                (l = (0, yi.resolveToString)(u, o)),
+                (l = (0, Ti.resolveToString)(u, i)),
             l === void 0)
           )
             continue;
         } else l = u;
         a.propertyType === "number"
-          ? $c(e, r, a.propertyName, l, n, i)
-          : a.propertyType === "color" && Hc(e, r, a.propertyName, l, n, i);
+          ? Xc(e, n, a.propertyName, l, r, o)
+          : a.propertyType === "color" && Zc(e, n, a.propertyName, l, r, o);
       }
   }
-  function $c(r, e, t, n, i, o) {
-    let s = r.riveInstance.viewModelInstance;
+  function Xc(n, e, t, r, o, i) {
+    let s = n.riveInstance.viewModelInstance;
     if (!s) return;
     let a = s.number(t);
     if (!a) return;
-    let c = typeof n == "number" ? n : parseFloat(String(n));
+    let c = typeof r == "number" ? r : parseFloat(String(r));
     if (isNaN(c)) return;
     let l = { v: a.value };
     e.to(
       l,
       {
-        ...i,
+        ...o,
         v: c,
         onStart() {
-          let u = r.currentValues[`number:${t}`];
+          let u = n.currentValues[`number:${t}`];
           (l.v = typeof u == "number" ? u : a.value), this.invalidate();
         },
         onUpdate: () => {
           a.value = l.v;
         },
       },
-      o ?? 0
+      i ?? 0
     );
   }
-  function Hc(r, e, t, n, i, o) {
-    let s = r.riveInstance.viewModelInstance;
+  function Zc(n, e, t, r, o, i) {
+    let s = n.riveInstance.viewModelInstance;
     if (!s) return;
     let a = s.color(t);
     if (!a) return;
-    let c = typeof n == "number" ? n : (0, Uc.parseColorToAARRGGBB)(String(n));
+    let c = typeof r == "number" ? r : (0, Wc.parseColorToAARRGGBB)(String(r));
     if (c == null) return;
     let l = { fromPacked: a.value },
       u = { t: 0 };
@@ -6444,64 +6521,64 @@ var bi = m((yn) => {
       u,
       { t: 0 },
       {
-        ...i,
+        ...o,
         t: 1,
         onStart() {
-          let d = r.currentValues[`color:${t}`];
+          let d = n.currentValues[`color:${t}`];
           (l.fromPacked = typeof d == "number" ? d : a.value),
             this.invalidate();
         },
         onUpdate: () => {
-          a.value = vi(l.fromPacked, c, u.t);
+          a.value = wi(l.fromPacked, c, u.t);
         },
       },
-      o ?? 0
+      i ?? 0
     );
   }
 });
-var Ei = m((Tn) => {
+var Oi = m((Sn) => {
   "use strict";
-  Object.defineProperty(Tn, "__esModule", { value: !0 });
-  function Gc(r, e) {
-    for (var t in e) Object.defineProperty(r, t, { enumerable: !0, get: e[t] });
+  Object.defineProperty(Sn, "__esModule", { value: !0 });
+  function Qc(n, e) {
+    for (var t in e) Object.defineProperty(n, t, { enumerable: !0, get: e[t] });
   }
-  Gc(Tn, {
+  Qc(Sn, {
     resolveSurfaceArea: function () {
-      return bn;
+      return wn;
     },
     setupAnimateAnimation: function () {
-      return Qc;
+      return rl;
     },
     setupAnimation: function () {
-      return Zc;
+      return nl;
     },
     setupTimeline: function () {
-      return Si;
+      return Ai;
     },
   });
-  var Ti = sn(),
-    vn = ln(),
-    wi = Ge(),
-    Ci = mi(),
-    zc = hn(),
-    Wc = bi(),
-    Yc = Re(),
-    ze = ye();
-  function bn(r, e) {
+  var Ci = cn(),
+    Tn = dn(),
+    Ei = Ge(),
+    Mi = bi(),
+    Kc = yn(),
+    Jc = Si(),
+    el = xe(),
+    ze = ve();
+  function wn(n, e) {
     if (!e) return null;
     let t = `${e.name}:${e.instanceName ?? ""}`,
-      n = vn.surfaceCache.get(r)?.get(t);
-    if (n) return n;
-    let o =
-      (r.viewModelByName?.(e.name) ?? void 0)?.instanceByName?.(
+      r = Tn.surfaceCache.get(n)?.get(t);
+    if (r) return r;
+    let i =
+      (n.viewModelByName?.(e.name) ?? void 0)?.instanceByName?.(
         e.instanceName ?? ""
       ) ?? null;
-    r.bindViewModelInstance?.(o);
-    let s = { name: e.name, riveInstance: r, currentValues: {} },
-      a = vn.surfaceCache.get(r);
-    return a || ((a = new Map()), vn.surfaceCache.set(r, a)), a.set(t, s), s;
+    n.bindViewModelInstance?.(i);
+    let s = { name: e.name, riveInstance: n, currentValues: {} },
+      a = Tn.surfaceCache.get(n);
+    return a || ((a = new Map()), Tn.surfaceCache.set(n, a)), a.set(t, s), s;
   }
-  function Si(r, e, t, n, i, o) {
+  function Ai(n, e, t, r, o, i) {
     if (t.length === 0) return;
     for (let c of t) {
       if (
@@ -6516,9 +6593,9 @@ var Ei = m((Tn) => {
       typeof l == "string" && l.startsWith("var(")
         ? (u =
             c.propertyType === "number"
-              ? (0, ze.resolveToNumber)(l, o)
+              ? (0, ze.resolveToNumber)(l, i)
               : c.propertyType === "color"
-              ? (0, ze.resolveToString)(l, o)
+              ? (0, ze.resolveToString)(l, i)
               : void 0)
         : (u = l),
         u !== void 0 &&
@@ -6536,22 +6613,22 @@ var Ei = m((Tn) => {
           if (typeof d == "string" && d.startsWith("var(")) {
             if (
               (l.propertyType === "number"
-                ? (u = (0, ze.resolveToNumber)(d, o))
+                ? (u = (0, ze.resolveToNumber)(d, i))
                 : l.propertyType === "color" &&
-                  (u = (0, ze.resolveToString)(d, o)),
+                  (u = (0, ze.resolveToString)(d, i)),
               u === void 0)
             )
               continue;
           } else u = d;
-          Xc(e, l.propertyName, l.propertyType, u, n, c);
+          tl(e, l.propertyName, l.propertyType, u, r, c);
         }
       },
       a = { int: 0 };
-    r.to(
+    n.to(
       a,
       {
         int: 1,
-        duration: Ti.RIVE_CONSTANTS.MINIMUM_TIME,
+        duration: Ci.RIVE_CONSTANTS.MINIMUM_TIME,
         onStart: () => {
           s(!1);
         },
@@ -6559,213 +6636,213 @@ var Ei = m((Tn) => {
           s(!0);
         },
       },
-      i ?? Ti.RIVE_CONSTANTS.MINIMUM_TIME
+      o ?? Ci.RIVE_CONSTANTS.MINIMUM_TIME
     );
   }
-  function Xc(r, e, t, n, i, o) {
+  function tl(n, e, t, r, o, i) {
     if (t === "artboard") {
-      if (typeof n != "string") return;
-      let s = r.riveInstance.viewModelInstance?.artboard?.(e);
+      if (typeof r != "string") return;
+      let s = n.riveInstance.viewModelInstance?.artboard?.(e);
       if (!s) return;
-      if (o) {
-        let c = (0, Yc.vmKey)(r.name, e, t),
-          l = i?.viewModelProperties[c];
+      if (i) {
+        let c = (0, el.vmKey)(n.name, e, t),
+          l = o?.viewModelProperties[c];
         if (typeof l == "string") {
-          let u = r.riveInstance.getArtboard?.(l);
+          let u = n.riveInstance.getArtboard?.(l);
           u && (s.value = u);
         }
         return;
       }
-      let a = r.riveInstance.getArtboard?.(n);
+      let a = n.riveInstance.getArtboard?.(r);
       if (!a) return;
       s.value = a;
       return;
     }
-    (0, zc.setVmiValue)(r, t, e, n, i, o);
+    (0, Kc.setVmiValue)(n, t, e, r, o, i);
   }
-  function Zc(r, e, t, n, i) {
-    let o = e.animationSource,
-      s = bn(r, o);
+  function nl(n, e, t, r, o) {
+    let i = e.animationSource,
+      s = wn(n, i);
     if (!s) return;
     let a = e.addedProperties ?? {},
       c = Object.values(a),
-      l = (0, wi.storeOriginalValues)(c, s);
-    return Si(t, s, c, l, n, i), (0, Ci.createCleanupFunction)(r, o, l);
+      l = (0, Ei.storeOriginalValues)(c, s);
+    return Ai(t, s, c, l, r, o), (0, Mi.createCleanupFunction)(n, i, l);
   }
-  function Qc(r, e, t, n, i, o) {
+  function rl(n, e, t, r, o, i) {
     let s = e.animationSource,
-      a = bn(r, s);
+      a = wn(n, s);
     if (!a) return;
     let c = e.addedProperties ?? {},
       l = Object.values(c),
-      u = (0, wi.storeOriginalValues)(l, a);
+      u = (0, Ei.storeOriginalValues)(l, a);
     return (
-      (0, Wc.setupAnimateTimeline)(t, a, l, n, i, o),
-      (0, Ci.createCleanupFunction)(r, s, u)
+      (0, Jc.setupAnimateTimeline)(t, a, l, r, o, i),
+      (0, Mi.createCleanupFunction)(n, s, u)
     );
   }
 });
-var Ri = m((wn) => {
+var ki = m((Cn) => {
   "use strict";
-  Object.defineProperty(wn, "__esModule", { value: !0 });
-  function Kc(r, e) {
-    for (var t in e) Object.defineProperty(r, t, { enumerable: !0, get: e[t] });
+  Object.defineProperty(Cn, "__esModule", { value: !0 });
+  function il(n, e) {
+    for (var t in e) Object.defineProperty(n, t, { enumerable: !0, get: e[t] });
   }
-  Kc(wn, {
+  il(Cn, {
     buildAnimateRiveAction: function () {
-      return tl;
+      return al;
     },
     buildRiveAction: function () {
-      return el;
+      return sl;
     },
   });
-  var Oi = Ei();
-  function Mi(r) {
+  var Ri = Oi();
+  function _i(n) {
     return (
-      typeof r == "object" &&
-      r !== null &&
-      "loaded" in r &&
-      typeof r.loaded == "boolean"
+      typeof n == "object" &&
+      n !== null &&
+      "loaded" in n &&
+      typeof n.loaded == "boolean"
     );
   }
-  function Ai(r) {
-    !r.isPlaying && r.play && r.play();
+  function Ii(n) {
+    !n.isPlaying && n.play && n.play();
   }
-  function Jc(r, e, t) {
-    let i = e.getInstance(r)?.rive,
-      o = Mi(i) ? i : null;
-    if (o?.loaded) return Ai(o), t(o, r);
+  function ol(n, e, t) {
+    let o = e.getInstance(n)?.rive,
+      i = _i(o) ? o : null;
+    if (i?.loaded) return Ii(i), t(i, n);
     let s,
       a = !1,
       c = () => {
-        if (a || !r.isConnected) return;
-        let u = e.getInstance(r)?.rive,
-          d = Mi(u) ? u : null;
-        d?.loaded && (Ai(d), (s = t(d, r))),
-          r.removeEventListener("w-rive-load", c);
+        if (a || !n.isConnected) return;
+        let u = e.getInstance(n)?.rive,
+          d = _i(u) ? u : null;
+        d?.loaded && (Ii(d), (s = t(d, n))),
+          n.removeEventListener("w-rive-load", c);
       };
     return (
-      r.addEventListener("w-rive-load", c),
+      n.addEventListener("w-rive-load", c),
       () => {
-        (a = !0), r.removeEventListener("w-rive-load", c), s?.();
+        (a = !0), n.removeEventListener("w-rive-load", c), s?.();
       }
     );
   }
-  function _i(r, e, t) {
-    let n = [];
-    for (let i of r) {
-      let o = Jc(i, e, t);
-      o && n.push(o);
+  function xi(n, e, t) {
+    let r = [];
+    for (let o of n) {
+      let i = ol(o, e, t);
+      i && r.push(i);
     }
-    if (n.length !== 0)
+    if (r.length !== 0)
       return () => {
-        for (let i of n) i();
+        for (let o of r) o();
       };
   }
-  function Ii() {
+  function Pi() {
     return window.Webflow ? window.Webflow.require?.("rive") ?? null : null;
   }
-  function el(r) {
-    r.addAction("rive", {
-      createCustomTween: (e, t, n, i, o, s) => {
-        let a = n.rive;
-        if (!a || !o.length) return;
-        let c = Ii();
-        if (c) return _i(o, c, (l, u) => (0, Oi.setupAnimation)(l, a, e, s, u));
+  function sl(n) {
+    n.addAction("rive", {
+      createCustomTween: (e, t, r, o, i, s) => {
+        let a = r.rive;
+        if (!a || !i.length) return;
+        let c = Pi();
+        if (c) return xi(i, c, (l, u) => (0, Ri.setupAnimation)(l, a, e, s, u));
       },
     });
   }
-  function tl(r) {
-    r.addAction("animate-rive", {
-      createCustomTween: (e, t, n, i, o, s) => {
-        let a = n.rive;
-        if (!a || !o.length) return;
-        let c = Ii();
+  function al(n) {
+    n.addAction("animate-rive", {
+      createCustomTween: (e, t, r, o, i, s) => {
+        let a = r.rive;
+        if (!a || !i.length) return;
+        let c = Pi();
         if (c)
-          return _i(o, c, (l, u) =>
-            (0, Oi.setupAnimateAnimation)(l, a, e, i, s, u)
+          return xi(i, c, (l, u) =>
+            (0, Ri.setupAnimateAnimation)(l, a, e, o, s, u)
           );
       },
     });
   }
 });
-var ce = m((Cn) => {
+var ce = m((En) => {
   "use strict";
-  Object.defineProperty(Cn, "__esModule", { value: !0 });
-  function nl(r, e) {
-    for (var t in e) Object.defineProperty(r, t, { enumerable: !0, get: e[t] });
+  Object.defineProperty(En, "__esModule", { value: !0 });
+  function cl(n, e) {
+    for (var t in e) Object.defineProperty(n, t, { enumerable: !0, get: e[t] });
   }
-  nl(Cn, {
+  cl(En, {
     checkTt: function () {
-      return al;
+      return pl;
     },
     hasBBoxUpdate: function () {
-      return ol;
+      return dl;
     },
     hasIntensity: function () {
-      return rl;
+      return ll;
     },
     hasMatrixUpdate: function () {
-      return sl;
+      return fl;
     },
     hasRenderOrder: function () {
-      return il;
+      return ul;
     },
   });
   var We = X(),
-    rl = (r) => "intensity" in r,
-    il = (r) => "renderOrder" in r,
-    ol = (r) => "singleBBoxNeedsUpdate" in r && "recursiveBBoxNeedsUpdate" in r,
-    sl = (r) => "updateMatrix" in r && "updateMatrixWorld" in r,
-    al = (r, e) =>
+    ll = (n) => "intensity" in n,
+    ul = (n) => "renderOrder" in n,
+    dl = (n) => "singleBBoxNeedsUpdate" in n && "recursiveBBoxNeedsUpdate" in n,
+    fl = (n) => "updateMatrix" in n && "updateMatrixWorld" in n,
+    pl = (n, e) =>
       e === "from"
-        ? r === We.TweenType.From || r === We.TweenType.FromTo
-        : r === We.TweenType.To || r === We.TweenType.FromTo;
+        ? n === We.TweenType.From || n === We.TweenType.FromTo
+        : n === We.TweenType.To || n === We.TweenType.FromTo;
 });
-var En = m((Sn) => {
-  "use strict";
-  Object.defineProperty(Sn, "__esModule", { value: !0 });
-  Object.defineProperty(Sn, "colorDataToCss", {
-    enumerable: !0,
-    get: function () {
-      return cl;
-    },
-  });
-  var cl = ({ r, g: e, b: t, a: n }) => {
-    let i = (l) => Math.round(Math.min(1, Math.max(0, l)) * 255),
-      o = i(r),
-      s = i(e),
-      a = i(t);
-    if (n === void 0 || n >= 1) return `rgba(${o}, ${s}, ${a}, 1)`;
-    let c = Math.min(1, Math.max(0, n));
-    return `rgba(${o}, ${s}, ${a}, ${c})`;
-  };
-});
-var Pi = m((Mn) => {
+var An = m((Mn) => {
   "use strict";
   Object.defineProperty(Mn, "__esModule", { value: !0 });
-  Object.defineProperty(Mn, "storeOriginalState", {
+  Object.defineProperty(Mn, "colorDataToCss", {
     enumerable: !0,
     get: function () {
-      return dl;
+      return gl;
     },
   });
-  var ll = ce(),
-    ul = En(),
-    dl = (r, e, t) => {
-      let n = r.material,
-        i = Array.isArray(n) ? n : n ? [n] : [],
-        o = e.spline._scene.entityByUuid[t]?.color,
-        s = o ? (0, ul.colorDataToCss)(o) : void 0,
-        a = r.rotation;
+  var gl = ({ r: n, g: e, b: t, a: r }) => {
+    let o = (l) => Math.round(Math.min(1, Math.max(0, l)) * 255),
+      i = o(n),
+      s = o(e),
+      a = o(t);
+    if (r === void 0 || r >= 1) return `rgba(${i}, ${s}, ${a}, 1)`;
+    let c = Math.min(1, Math.max(0, r));
+    return `rgba(${i}, ${s}, ${a}, ${c})`;
+  };
+});
+var Ni = m((On) => {
+  "use strict";
+  Object.defineProperty(On, "__esModule", { value: !0 });
+  Object.defineProperty(On, "storeOriginalState", {
+    enumerable: !0,
+    get: function () {
+      return yl;
+    },
+  });
+  var hl = ce(),
+    ml = An(),
+    yl = (n, e, t) => {
+      let r = n.material,
+        o = Array.isArray(r) ? r : r ? [r] : [],
+        i = e.spline._scene.entityByUuid[t]?.color,
+        s = i ? (0, ml.colorDataToCss)(i) : void 0,
+        a = n.rotation;
       return {
-        position: { ...r.position },
+        position: { ...n.position },
         rotation: { x: a._x ?? 0, y: a._y ?? 0, z: a._z ?? 0 },
-        scale: { ...r.scale },
+        scale: { ...n.scale },
         ...(s ? { color: s } : {}),
-        intensity: r.intensity,
-        renderOrder: (0, ll.hasRenderOrder)(r) ? r.renderOrder : void 0,
-        materials: i?.map((c) => ({
+        intensity: n.intensity,
+        renderOrder: (0, hl.hasRenderOrder)(n) ? n.renderOrder : void 0,
+        materials: o?.map((c) => ({
           transparent: c.transparent,
           depthWrite: c.depthWrite,
           alpha: c.alpha,
@@ -6780,16 +6857,16 @@ var Pi = m((Mn) => {
       };
     };
 });
-var Pe = m((An) => {
+var Pe = m((_n) => {
   "use strict";
-  Object.defineProperty(An, "__esModule", { value: !0 });
-  Object.defineProperty(An, "SPLINE_CONSTANTS", {
+  Object.defineProperty(_n, "__esModule", { value: !0 });
+  Object.defineProperty(_n, "SPLINE_CONSTANTS", {
     enumerable: !0,
     get: function () {
-      return fl;
+      return vl;
     },
   });
-  var fl = {
+  var vl = {
     OPACITY_RENDER_ORDER: 999,
     TRANSITION_END_OFFSET: 0.001,
     DEFAULT_TRANSITION_DURATION: 0.5,
@@ -6799,69 +6876,69 @@ var Pe = m((An) => {
     MIN_ZOOM_VALUE: 1e-4,
   };
 });
-var Ye = m((On) => {
+var Ye = m((In) => {
   "use strict";
-  Object.defineProperty(On, "__esModule", { value: !0 });
-  function pl(r, e) {
-    for (var t in e) Object.defineProperty(r, t, { enumerable: !0, get: e[t] });
+  Object.defineProperty(In, "__esModule", { value: !0 });
+  function bl(n, e) {
+    for (var t in e) Object.defineProperty(n, t, { enumerable: !0, get: e[t] });
   }
-  pl(On, {
+  bl(In, {
     getAppZoom: function () {
-      return hl;
+      return wl;
     },
     setAppZoom: function () {
-      return ml;
+      return Sl;
     },
   });
-  var gl = Pe(),
-    hl = (r) => {
-      let e = r._camera;
+  var Tl = Pe(),
+    wl = (n) => {
+      let e = n._camera;
       return e._cameraType === "OrthographicCamera"
         ? e.orthoCamera.zoom
         : e.perspCamera.zoom;
     },
-    ml = (r, e) => {
-      let t = e > 0 ? e : gl.SPLINE_CONSTANTS.MIN_ZOOM_VALUE;
-      r.setZoom?.(t);
+    Sl = (n, e) => {
+      let t = e > 0 ? e : Tl.SPLINE_CONSTANTS.MIN_ZOOM_VALUE;
+      n.setZoom?.(t);
     };
 });
-var In = m((_n) => {
+var xn = m((Rn) => {
   "use strict";
-  Object.defineProperty(_n, "__esModule", { value: !0 });
-  Object.defineProperty(_n, "createCleanupFunction", {
+  Object.defineProperty(Rn, "__esModule", { value: !0 });
+  Object.defineProperty(Rn, "createCleanupFunction", {
     enumerable: !0,
     get: function () {
-      return vl;
+      return El;
     },
   });
-  var yl = Ye(),
+  var Cl = Ye(),
     Xe = ce(),
-    vl = (r, e, t, n, i, o) => () => {
-      if (!(!r || !t)) {
+    El = (n, e, t, r, o, i) => () => {
+      if (!(!n || !t)) {
         if (
-          (o && (r.state = void 0),
-          Object.assign(r.position, t.position),
-          Object.assign(r.rotation, {
+          (i && (n.state = void 0),
+          Object.assign(n.position, t.position),
+          Object.assign(n.rotation, {
             x: t.rotation.x,
             y: t.rotation.y,
             z: t.rotation.z,
           }),
-          Object.assign(r.scale, t.scale),
-          t.color && (r.color = t.color),
-          n.spline?.intensity &&
-            typeof n.spline.intensity == "object" &&
+          Object.assign(n.scale, t.scale),
+          t.color && (n.color = t.color),
+          r.spline?.intensity &&
+            typeof r.spline.intensity == "object" &&
             t.intensity !== void 0 &&
-            (0, Xe.hasIntensity)(r) &&
-            (r.intensity = t.intensity),
-          n.spline?.zoom && typeof n.spline.zoom == "object")
+            (0, Xe.hasIntensity)(n) &&
+            (n.intensity = t.intensity),
+          r.spline?.zoom && typeof r.spline.zoom == "object")
         ) {
           let s = e.spline;
-          typeof s?.setZoom == "function" && (0, yl.setAppZoom)(s, i ?? 1);
+          typeof s?.setZoom == "function" && (0, Cl.setAppZoom)(s, o ?? 1);
         }
         if (t.materials) {
-          let s = r.material,
+          let s = n.material,
             a = Array.isArray(s) ? s : s ? [s] : [];
-          (0, Xe.hasRenderOrder)(r) && (r.renderOrder = t.renderOrder ?? 0);
+          (0, Xe.hasRenderOrder)(n) && (n.renderOrder = t.renderOrder ?? 0);
           let c = Math.min(a.length, t.materials.length);
           for (let l = 0; l < c; l++) {
             let u = a[l],
@@ -6885,62 +6962,62 @@ var In = m((_n) => {
             }
           }
         }
-        (0, Xe.hasMatrixUpdate)(r) &&
-          (r.updateMatrix(), r.updateMatrixWorld(!0)),
-          (0, Xe.hasBBoxUpdate)(r) &&
-            ((r.singleBBoxNeedsUpdate = !0), (r.recursiveBBoxNeedsUpdate = !0)),
+        (0, Xe.hasMatrixUpdate)(n) &&
+          (n.updateMatrix(), n.updateMatrixWorld(!0)),
+          (0, Xe.hasBBoxUpdate)(n) &&
+            ((n.singleBBoxNeedsUpdate = !0), (n.recursiveBBoxNeedsUpdate = !0)),
           e.spline.requestRender();
       }
     };
 });
-var xi = m((Rn) => {
-  "use strict";
-  Object.defineProperty(Rn, "__esModule", { value: !0 });
-  function bl(r, e) {
-    for (var t in e) Object.defineProperty(r, t, { enumerable: !0, get: e[t] });
-  }
-  bl(Rn, {
-    warnNoObjectId: function () {
-      return Tl;
-    },
-    warnNoObjectsFound: function () {
-      return Cl;
-    },
-    warnObjectNotFound: function () {
-      return wl;
-    },
-  });
-  var Tl = () => {},
-    wl = (r) => {},
-    Cl = (r) => {};
-});
 var Fi = m((Pn) => {
   "use strict";
   Object.defineProperty(Pn, "__esModule", { value: !0 });
-  Object.defineProperty(Pn, "animateStateTransitions", {
-    enumerable: !0,
-    get: function () {
-      return El;
+  function Ml(n, e) {
+    for (var t in e) Object.defineProperty(n, t, { enumerable: !0, get: e[t] });
+  }
+  Ml(Pn, {
+    warnNoObjectId: function () {
+      return Al;
+    },
+    warnNoObjectsFound: function () {
+      return _l;
+    },
+    warnObjectNotFound: function () {
+      return Ol;
     },
   });
-  var ki = Pe(),
-    Sl = In(),
-    Ni = ce(),
-    El = (r, e, t, n, i, o, s, a, c, l) => {
+  var Al = () => {},
+    Ol = (n) => {},
+    _l = (n) => {};
+});
+var Bi = m((kn) => {
+  "use strict";
+  Object.defineProperty(kn, "__esModule", { value: !0 });
+  Object.defineProperty(kn, "animateStateTransitions", {
+    enumerable: !0,
+    get: function () {
+      return Rl;
+    },
+  });
+  var Li = Pe(),
+    Il = xn(),
+    Di = ce(),
+    Rl = (n, e, t, r, o, i, s, a, c, l) => {
       let u = [];
-      r.forEach((f) => {
+      n.forEach((f) => {
         if (!f.transition) {
           u.push(null);
           return;
         }
-        let g = c.duration ?? ki.SPLINE_CONSTANTS.DEFAULT_TRANSITION_DURATION,
+        let g = c.duration ?? Li.SPLINE_CONSTANTS.DEFAULT_TRANSITION_DURATION,
           h = f.transition({
             from:
-              e.stateName?.from && (0, Ni.checkTt)(a, "from")
+              e.stateName?.from && (0, Di.checkTt)(a, "from")
                 ? e.stateName.from
                 : void 0,
             to:
-              e.stateName?.to && (0, Ni.checkTt)(a, "to")
+              e.stateName?.to && (0, Di.checkTt)(a, "to")
                 ? e.stateName.to
                 : null,
             autoPlay: !1,
@@ -6954,7 +7031,7 @@ var Fi = m((Pn) => {
           { time: 0 },
           {
             ...c,
-            time: g - ki.SPLINE_CONSTANTS.TRANSITION_END_OFFSET,
+            time: g - Li.SPLINE_CONSTANTS.TRANSITION_END_OFFSET,
             onUpdate: () => {
               h.seek(p.time);
             },
@@ -6962,370 +7039,370 @@ var Fi = m((Pn) => {
           l || 0
         );
       });
-      let d = r.map((f, g) =>
-        (0, Sl.createCleanupFunction)(f, t, n[g], i, o, u[g])
+      let d = n.map((f, g) =>
+        (0, Il.createCleanupFunction)(f, t, r[g], o, i, u[g])
       );
       return () => d.forEach((f) => f?.());
     };
 });
-var Di = m((xn) => {
+var Vi = m((Nn) => {
   "use strict";
-  Object.defineProperty(xn, "__esModule", { value: !0 });
-  function Ml(r, e) {
-    for (var t in e) Object.defineProperty(r, t, { enumerable: !0, get: e[t] });
+  Object.defineProperty(Nn, "__esModule", { value: !0 });
+  function xl(n, e) {
+    for (var t in e) Object.defineProperty(n, t, { enumerable: !0, get: e[t] });
   }
-  Ml(xn, {
+  xl(Nn, {
     animateColor: function () {
-      return Il;
+      return Fl;
     },
     animateIntensity: function () {
-      return Ol;
+      return kl;
     },
     animateZoom: function () {
-      return _l;
+      return Nl;
     },
   });
-  var Li = Ye(),
-    Al = En(),
+  var ji = Ye(),
+    Pl = An(),
     le = ce(),
-    Ol = (r, e, t, n, i, o) => {
+    kl = (n, e, t, r, o, i) => {
       let s = e.intensity;
       if (!s || typeof s != "object") return;
-      let a = r.intensity ?? 0,
-        c = s.from && (0, le.checkTt)(n, "from") ? s.from : a,
-        l = s.to && (0, le.checkTt)(n, "to") ? s.to : a,
+      let a = n.intensity ?? 0,
+        c = s.from && (0, le.checkTt)(r, "from") ? s.from : a,
+        l = s.to && (0, le.checkTt)(r, "to") ? s.to : a,
         u = { v: c };
       t.fromTo(
         u,
         { v: c },
         {
-          ...i,
+          ...o,
           v: l,
           onUpdate: () => {
-            (0, le.hasIntensity)(r) && (r.intensity = u.v);
+            (0, le.hasIntensity)(n) && (n.intensity = u.v);
           },
         },
-        o || 0
+        i || 0
       );
     },
-    _l = (r, e, t, n, i, o) => {
+    Nl = (n, e, t, r, o, i) => {
       let s = e.zoom;
-      if (!s || typeof s != "object" || typeof r.spline?.setZoom != "function")
+      if (!s || typeof s != "object" || typeof n.spline?.setZoom != "function")
         return;
-      let a = (0, Li.getAppZoom)(r.spline),
-        c = s.from && (0, le.checkTt)(n, "from") ? s.from : a,
-        l = s.to && (0, le.checkTt)(n, "to") ? s.to : a,
+      let a = (0, ji.getAppZoom)(n.spline),
+        c = s.from && (0, le.checkTt)(r, "from") ? s.from : a,
+        l = s.to && (0, le.checkTt)(r, "to") ? s.to : a,
         u = { v: c };
       t.fromTo(
         u,
         { v: c },
         {
-          ...i,
+          ...o,
           v: l,
           onUpdate: () => {
-            (0, Li.setAppZoom)(r.spline, u.v);
+            (0, ji.setAppZoom)(n.spline, u.v);
           },
         },
-        o || 0
+        i || 0
       );
     },
-    Il = (r, e, t, n, i, o, s, a) => {
+    Fl = (n, e, t, r, o, i, s, a) => {
       let c = e.color;
       if (!c || typeof c != "object" || (!c.from && !c.to)) return;
       let l = s.spline._scene.entityByUuid[a]?.color,
-        u = (0, Al.colorDataToCss)(l ?? { r: 255, g: 255, b: 255 }),
-        d = c.from && (0, le.checkTt)(n, "from") ? c.from : u,
-        f = c.to && (0, le.checkTt)(n, "to") ? c.to : u,
+        u = (0, Pl.colorDataToCss)(l ?? { r: 255, g: 255, b: 255 }),
+        d = c.from && (0, le.checkTt)(r, "from") ? c.from : u,
+        f = c.to && (0, le.checkTt)(r, "to") ? c.to : u,
         g = window.gsap.utils.interpolate(d, f),
         h = { t: 0 };
       t.fromTo(
         h,
         { t: 0 },
         {
-          ...i,
+          ...o,
           t: 1,
           onUpdate: function () {
-            r.color = g(h.t);
+            n.color = g(h.t);
           },
         },
-        o || 0
+        i || 0
       );
     };
 });
-var ji = m((kn) => {
-  "use strict";
-  Object.defineProperty(kn, "__esModule", { value: !0 });
-  function Rl(r, e) {
-    for (var t in e) Object.defineProperty(r, t, { enumerable: !0, get: e[t] });
-  }
-  Rl(kn, {
-    createPropertyObject: function () {
-      return Bi;
-    },
-    createTransformTargets: function () {
-      return Pl;
-    },
-  });
-  var Bi = (r, e, t) => {
-      let n = {},
-        i = t[e];
-      return (
-        ["X", "Y", "Z"].forEach((o) => {
-          let s = `${e}${o}`,
-            a = r[s],
-            c = o.toLowerCase(),
-            l = i[c];
-          a &&
-            typeof a == "object" &&
-            (n[c] = { from: a.from ?? l, to: a.to ?? l });
-        }),
-        { props: n }
-      );
-    },
-    Pl = (r, e) => {
-      let t = ["position", "rotation", "scale"],
-        n = [];
-      return (
-        t.forEach((i) => {
-          let { props: o } = Bi(e, i, r);
-          Object.keys(o).length > 0 && n.push({ object: r[i], props: o });
-        }),
-        n
-      );
-    };
-});
-var Vi = m((Fn) => {
+var qi = m((Fn) => {
   "use strict";
   Object.defineProperty(Fn, "__esModule", { value: !0 });
-  Object.defineProperty(Fn, "fadeObject", {
+  function Ll(n, e) {
+    for (var t in e) Object.defineProperty(n, t, { enumerable: !0, get: e[t] });
+  }
+  Ll(Fn, {
+    createPropertyObject: function () {
+      return Ui;
+    },
+    createTransformTargets: function () {
+      return Dl;
+    },
+  });
+  var Ui = (n, e, t) => {
+      let r = {},
+        o = t[e];
+      return (
+        ["X", "Y", "Z"].forEach((i) => {
+          let s = `${e}${i}`,
+            a = n[s],
+            c = i.toLowerCase(),
+            l = o[c];
+          a &&
+            typeof a == "object" &&
+            (r[c] = { from: a.from ?? l, to: a.to ?? l });
+        }),
+        { props: r }
+      );
+    },
+    Dl = (n, e) => {
+      let t = ["position", "rotation", "scale"],
+        r = [];
+      return (
+        t.forEach((o) => {
+          let { props: i } = Ui(e, o, n);
+          Object.keys(i).length > 0 && r.push({ object: n[o], props: i });
+        }),
+        r
+      );
+    };
+});
+var $i = m((Dn) => {
+  "use strict";
+  Object.defineProperty(Dn, "__esModule", { value: !0 });
+  Object.defineProperty(Dn, "fadeObject", {
     enumerable: !0,
     get: function () {
-      return Ll;
+      return ql;
     },
   });
   var Ze = Pe(),
-    Nn = ce(),
-    xl = (r, e, t, n, i, o) => {
-      n.fromTo(r, { alpha: e }, { ...i, alpha: t }, o);
+    Ln = ce(),
+    Bl = (n, e, t, r, o, i) => {
+      r.fromTo(n, { alpha: e }, { ...o, alpha: t }, i);
     },
-    kl = (r, e, t, n, i, o) => {
-      let s = r.ior ?? Ze.SPLINE_CONSTANTS.DEFAULT_TRANSMISSION_IOR,
-        a = r.thickness ?? Ze.SPLINE_CONSTANTS.DEFAULT_TRANSMISSION_THICKNESS;
-      n.fromTo(
-        r,
+    jl = (n, e, t, r, o, i) => {
+      let s = n.ior ?? Ze.SPLINE_CONSTANTS.DEFAULT_TRANSMISSION_IOR,
+        a = n.thickness ?? Ze.SPLINE_CONSTANTS.DEFAULT_TRANSMISSION_THICKNESS;
+      r.fromTo(
+        n,
         { alpha: e, ior: s, thickness: a },
         {
-          ...i,
+          ...o,
           alpha: 1 - t,
           ior: window.gsap.utils.interpolate(s, 1, 1 - t),
           thickness: window.gsap.utils.interpolate(a, 0, 1 - t),
           onUpdate: () => {
-            r.visible =
-              r.alpha > Ze.SPLINE_CONSTANTS.OPACITY_TRANSPARENCY_THRESHOLD;
+            n.visible =
+              n.alpha > Ze.SPLINE_CONSTANTS.OPACITY_TRANSPARENCY_THRESHOLD;
           },
         },
-        o
+        i
       );
     },
-    Nl = (r, e, t, n, i, o) => {
-      r.alphaOverride !== void 0 &&
-        n.fromTo(r, { alphaOverride: e }, { ...i, alphaOverride: t }, o);
+    Vl = (n, e, t, r, o, i) => {
+      n.alphaOverride !== void 0 &&
+        r.fromTo(n, { alphaOverride: e }, { ...o, alphaOverride: t }, i);
     },
-    Fl = (r, e, t, n, i, o) => {
-      if (!r.visible) return;
-      let s = r.type;
+    Ul = (n, e, t, r, o, i) => {
+      if (!n.visible) return;
+      let s = n.type;
       s === "color" || s === "depth" || s === "outline"
-        ? xl(r, e, t, n, i, o)
+        ? Bl(n, e, t, r, o, i)
         : s === "transmission"
-        ? kl(r, e, t, n, i, o)
-        : s === "light" && Nl(r, e, t, n, i, o);
+        ? jl(n, e, t, r, o, i)
+        : s === "light" && Vl(n, e, t, r, o, i);
     },
-    Ll = (r, e, t, n, i, o) => {
-      if (!r) return;
-      let s = r.material,
+    ql = (n, e, t, r, o, i) => {
+      if (!n) return;
+      let s = n.material,
         a = s?.layers;
       if (a) {
         (s.transparent = !0),
-          (0, Nn.hasRenderOrder)(r) &&
-            (r.renderOrder = Ze.SPLINE_CONSTANTS.OPACITY_RENDER_ORDER);
+          (0, Ln.hasRenderOrder)(n) &&
+            (n.renderOrder = Ze.SPLINE_CONSTANTS.OPACITY_RENDER_ORDER);
         for (let c of a) {
           let l = c.type === "light" ? c.alphaOverride ?? 1 : c.alpha ?? 1,
-            u = e.from !== void 0 && (0, Nn.checkTt)(n, "from") ? e.from : l,
-            d = e.to !== void 0 && (0, Nn.checkTt)(n, "to") ? e.to : l;
-          Fl(c, u, d, t, i, o);
+            u = e.from !== void 0 && (0, Ln.checkTt)(r, "from") ? e.from : l,
+            d = e.to !== void 0 && (0, Ln.checkTt)(r, "to") ? e.to : l;
+          Ul(c, u, d, t, o, i);
         }
       }
     };
 });
-var qi = m((Bn) => {
+var Gi = m((Vn) => {
   "use strict";
-  Object.defineProperty(Bn, "__esModule", { value: !0 });
-  Object.defineProperty(Bn, "setupAnimation", {
+  Object.defineProperty(Vn, "__esModule", { value: !0 });
+  Object.defineProperty(Vn, "setupAnimation", {
     enumerable: !0,
     get: function () {
-      return $l;
+      return Xl;
     },
   });
-  var Dl = Pi(),
-    Bl = In(),
-    jl = Ye(),
-    Ln = xi(),
-    Vl = Fi(),
-    Dn = Di(),
-    Ul = ji(),
-    ql = Vi(),
+  var $l = Ni(),
+    Hl = xn(),
+    Gl = Ye(),
+    Bn = Fi(),
+    zl = Bi(),
+    jn = Vi(),
+    Wl = qi(),
+    Yl = $i(),
     Qe = ce(),
-    Ui = Pe(),
-    $l = (r, e, t, n, i, o) => {
+    Hi = Pe(),
+    Xl = (n, e, t, r, o, i) => {
       t.ease || (t = { ...t, ease: "none" });
       let { force3D: s, ...a } = t;
-      if (((t = { ...a }), !r.spline?.findObjectById)) return;
+      if (((t = { ...a }), !n.spline?.findObjectById)) return;
       let c = e.spline,
         l = (e.objectId || "").split(",").filter(Boolean);
       if (l.length === 0) {
-        (0, Ln.warnNoObjectId)();
+        (0, Bn.warnNoObjectId)();
         return;
       }
       let u = l.flatMap((p) => {
-        let y = r.spline.findObjectById?.(p);
-        return y || ((0, Ln.warnObjectNotFound)(p), []);
+        let y = n.spline.findObjectById?.(p);
+        return y || ((0, Bn.warnObjectNotFound)(p), []);
       });
       if (u.length === 0) {
-        (0, Ln.warnNoObjectsFound)(l);
+        (0, Bn.warnNoObjectsFound)(l);
         return;
       }
-      let d = u.map((p) => (0, Dl.storeOriginalState)(p, r, l[0] ?? "")),
-        f = (0, jl.getAppZoom)(r.spline);
+      let d = u.map((p) => (0, $l.storeOriginalState)(p, n, l[0] ?? "")),
+        f = (0, Gl.getAppZoom)(n.spline);
       if (
         e.animatingState &&
         c?.stateName &&
         (c.stateName.from || c.stateName.to)
       )
-        return (0, Vl.animateStateTransitions)(u, c, r, d, e, f, n, i, t, o);
+        return (0, zl.animateStateTransitions)(u, c, n, d, e, f, r, o, t, i);
       if (!c) return;
       let g = Object.keys(c);
       if (g.length === 0 || (g.length === 1 && g[0] === "stateName")) return;
       u.forEach((p) => {
-        (0, Dn.animateIntensity)(p, c, n, i, t, o),
-          (0, Dn.animateZoom)(r, c, n, i, t, o),
-          (0, Dn.animateColor)(p, c, n, i, t, o, r, l[0] ?? "");
+        (0, jn.animateIntensity)(p, c, r, o, t, i),
+          (0, jn.animateZoom)(n, c, r, o, t, i),
+          (0, jn.animateColor)(p, c, r, o, t, i, n, l[0] ?? "");
         let y = c.opacity && typeof c.opacity == "object" ? c.opacity : void 0;
         if (y !== void 0) {
           let M = {
               from: y.from !== void 0 ? y.from / 100 : void 0,
               to: y.to !== void 0 ? y.to / 100 : void 0,
             },
-            w =
+            S =
               t.immediateRender !== !1 &&
               M.from !== void 0 &&
-              (0, Qe.checkTt)(i, "from")
+              (0, Qe.checkTt)(o, "from")
                 ? M.from
                 : void 0;
-          if (((0, ql.fadeObject)(p, M, n, i, t, o), w !== void 0)) {
-            let C = p.material,
-              v = Array.isArray(C) ? C : C ? [C] : [];
+          if (((0, Yl.fadeObject)(p, M, r, o, t, i), S !== void 0)) {
+            let w = p.material,
+              v = Array.isArray(w) ? w : w ? [w] : [];
             for (let T of v)
               (T.transparent = !0),
                 (T.depthWrite =
-                  w > Ui.SPLINE_CONSTANTS.OPACITY_TRANSPARENCY_THRESHOLD);
+                  S > Hi.SPLINE_CONSTANTS.OPACITY_TRANSPARENCY_THRESHOLD);
             (0, Qe.hasRenderOrder)(p) &&
-              (p.renderOrder = Ui.SPLINE_CONSTANTS.OPACITY_RENDER_ORDER);
+              (p.renderOrder = Hi.SPLINE_CONSTANTS.OPACITY_RENDER_ORDER);
           }
         }
-        (0, Ul.createTransformTargets)(p, c).forEach(
-          ({ object: M, props: w }) => {
-            if (Object.keys(w).length === 0) return;
-            let C = {},
+        (0, Wl.createTransformTargets)(p, c).forEach(
+          ({ object: M, props: S }) => {
+            if (Object.keys(S).length === 0) return;
+            let w = {},
               v = {};
-            Object.keys(w).forEach((T) => {
-              let E = w[T];
-              E &&
-                typeof E == "object" &&
-                ((C[T] =
-                  (0, Qe.checkTt)(i, "from") && E.from ? E.from : M[T] ?? 0),
-                (v[T] = (0, Qe.checkTt)(i, "to") && E.to ? E.to : M[T] ?? 0));
+            Object.keys(S).forEach((T) => {
+              let C = S[T];
+              C &&
+                typeof C == "object" &&
+                ((w[T] =
+                  (0, Qe.checkTt)(o, "from") && C.from ? C.from : M[T] ?? 0),
+                (v[T] = (0, Qe.checkTt)(o, "to") && C.to ? C.to : M[T] ?? 0));
             }),
-              !(Object.keys(C).length === 0 && Object.keys(v).length === 0) &&
-                n.fromTo(M, C, { ...t, ...v }, o || 0);
+              !(Object.keys(w).length === 0 && Object.keys(v).length === 0) &&
+                r.fromTo(M, w, { ...t, ...v }, i || 0);
           }
         );
       });
-      let h = u.map((p, y) => (0, Bl.createCleanupFunction)(p, r, d[y], e, f));
+      let h = u.map((p, y) => (0, Hl.createCleanupFunction)(p, n, d[y], e, f));
       return () => h.forEach((p) => p?.());
     };
 });
-var Gi = m((jn) => {
+var Yi = m((Un) => {
   "use strict";
-  Object.defineProperty(jn, "__esModule", { value: !0 });
-  Object.defineProperty(jn, "buildSplineAction", {
+  Object.defineProperty(Un, "__esModule", { value: !0 });
+  Object.defineProperty(Un, "buildSplineAction", {
     enumerable: !0,
     get: function () {
-      return Yl;
+      return eu;
     },
   });
-  var $i = qi(),
-    Ke = ye(),
-    Hl = new Set(["color", "stateName"]),
-    Gl = new Set(["rotationX", "rotationY", "rotationZ"]),
-    Hi = Math.PI / 180;
-  function zl(r, e) {
-    if (!r.spline) return r;
-    let t = r.spline,
-      n = {},
-      i = !1;
-    for (let [o, s] of Object.entries(t)) {
+  var zi = Gi(),
+    Ke = ve(),
+    Zl = new Set(["color", "stateName"]),
+    Ql = new Set(["rotationX", "rotationY", "rotationZ"]),
+    Wi = Math.PI / 180;
+  function Kl(n, e) {
+    if (!n.spline) return n;
+    let t = n.spline,
+      r = {},
+      o = !1;
+    for (let [i, s] of Object.entries(t)) {
       if (!s || typeof s != "object") {
-        n[o] = s;
+        r[i] = s;
         continue;
       }
       let a = s;
-      if (Hl.has(o)) {
+      if (Zl.has(i)) {
         let c = a.from !== void 0 ? (0, Ke.resolveToString)(a.from, e) : void 0,
           l = a.to !== void 0 ? (0, Ke.resolveToString)(a.to, e) : void 0;
-        (c !== a.from || l !== a.to) && (i = !0), (n[o] = { from: c, to: l });
+        (c !== a.from || l !== a.to) && (o = !0), (r[i] = { from: c, to: l });
       } else {
         let c = a.from !== void 0 ? (0, Ke.resolveToNumber)(a.from, e) : void 0,
           l = a.to !== void 0 ? (0, Ke.resolveToNumber)(a.to, e) : void 0,
           u = c !== a.from,
           d = l !== a.to;
-        (u || d) && (i = !0),
-          Gl.has(o)
-            ? (n[o] = {
-                from: c !== void 0 && u ? c * Hi : c,
-                to: l !== void 0 && d ? l * Hi : l,
+        (u || d) && (o = !0),
+          Ql.has(i)
+            ? (r[i] = {
+                from: c !== void 0 && u ? c * Wi : c,
+                to: l !== void 0 && d ? l * Wi : l,
               })
-            : (n[o] = { from: c, to: l });
+            : (r[i] = { from: c, to: l });
       }
     }
-    return i ? { ...r, spline: n } : r;
+    return o ? { ...n, spline: r } : n;
   }
-  function Wl(r, e, t, n, i, o, s) {
-    let a = e.getInstance(r);
-    if (a) return (0, $i.setupAnimation)(a, t, n, i, o, s);
+  function Jl(n, e, t, r, o, i, s) {
+    let a = e.getInstance(n);
+    if (a) return (0, zi.setupAnimation)(a, t, r, o, i, s);
     let c,
       l = () => {
-        let u = e.getInstance(r);
-        u && (c = (0, $i.setupAnimation)(u, t, n, i, o, s)),
-          r.removeEventListener("w-spline-load", l);
+        let u = e.getInstance(n);
+        u && (c = (0, zi.setupAnimation)(u, t, r, o, i, s)),
+          n.removeEventListener("w-spline-load", l);
       };
     return (
-      r.addEventListener("w-spline-load", l),
+      n.addEventListener("w-spline-load", l),
       () => {
-        r.removeEventListener("w-spline-load", l), c?.();
+        n.removeEventListener("w-spline-load", l), c?.();
       }
     );
   }
-  function Yl(r) {
-    r.addAction("spline", {
-      createCustomTween: (e, t, n, i, o, s) => {
+  function eu(n) {
+    n.addAction("spline", {
+      createCustomTween: (e, t, r, o, i, s) => {
         let a = t.tt ?? 0;
-        if (!o.length || !window.Webflow || !n.objectId) return;
+        if (!i.length || !window.Webflow || !r.objectId) return;
         let c = window.Webflow.require?.("spline");
         if (!c) return;
         let l = [];
-        for (let u of o) {
-          let d = zl(n, u),
-            f = Wl(u, c, d, i, e, a, s);
+        for (let u of i) {
+          let d = Kl(r, u),
+            f = Jl(u, c, d, o, e, a, s);
           f && l.push(f);
         }
         if (l.length !== 0)
@@ -7336,58 +7413,58 @@ var Gi = m((jn) => {
     });
   }
 });
-var Zi = m((Un) => {
+var Ji = m(($n) => {
   "use strict";
-  Object.defineProperty(Un, "__esModule", { value: !0 });
-  Object.defineProperty(Un, "buildVariableAction", {
+  Object.defineProperty($n, "__esModule", { value: !0 });
+  Object.defineProperty($n, "buildVariableAction", {
     enumerable: !0,
     get: function () {
-      return Xl;
+      return tu;
     },
   });
-  var Vn = X();
-  function Xl(r) {
-    r.addAction("variable", {
-      createCustomTween: (e, t, n, i, o, s) => {
-        let a = n.variable;
+  var qn = X();
+  function tu(n) {
+    n.addAction("variable", {
+      createCustomTween: (e, t, r, o, i, s) => {
+        let a = r.variable;
         if (!a) return;
         let c = Object.keys(a),
           l = c.length;
         if (l === 0) return;
-        let u = Zl(c),
+        let u = nu(c),
           d = u.length,
           f = new Array(d),
           g = new Array(d);
         for (let v = 0; v < d; v++) {
           let T = u[v].style;
           f[v] = T;
-          let E = new Array(l);
+          let C = new Array(l);
           for (let _ = 0; _ < l; _++) {
             let I = c[_];
-            (E[_] = T.getPropertyValue(I)), T.removeProperty(I);
+            (C[_] = T.getPropertyValue(I)), T.removeProperty(I);
           }
-          g[v] = E;
+          g[v] = C;
         }
         let h = getComputedStyle(document.documentElement),
           p = {};
         for (let v = 0; v < l; v++) {
           let T = c[v],
-            E = a[T];
-          E.startsWith("var(")
-            ? (p[T] = h.getPropertyValue(E.slice(4, -1)).trim() || E)
-            : (p[T] = E);
+            C = a[T];
+          C.startsWith("var(")
+            ? (p[T] = h.getPropertyValue(C.slice(4, -1)).trim() || C)
+            : (p[T] = C);
         }
-        let y = t.tt ?? Vn.TweenType.To,
-          S = s || 0,
-          { force3D: M, ...w } = i,
-          C = { ...p, ...w };
-        for (let v = 0; v < d; v++) Ql(e, y, u[v], C, S);
+        let y = t.tt ?? qn.TweenType.To,
+          E = s || 0,
+          { force3D: M, ...S } = o,
+          w = { ...p, ...S };
+        for (let v = 0; v < d; v++) ru(e, y, u[v], w, E);
         return () => {
           for (let v = 0; v < d; v++) {
             let T = f[v],
-              E = g[v];
+              C = g[v];
             for (let _ = 0; _ < l; _++) {
-              let I = E[_];
+              let I = C[_];
               I ? T.setProperty(c[_], I) : T.removeProperty(c[_]);
             }
           }
@@ -7395,40 +7472,40 @@ var Zi = m((Un) => {
       },
     });
   }
-  function Zl(r) {
+  function nu(n) {
     let e = [document.documentElement];
-    if (r.length === 0) return e;
-    let t = Kl(r) ?? Jl(r);
-    for (let n = 0; n < t.length; n++) e.push(t[n]);
+    if (n.length === 0) return e;
+    let t = iu(n) ?? ou(n);
+    for (let r = 0; r < t.length; r++) e.push(t[r]);
     return e;
   }
-  function Ql(r, e, t, n, i) {
-    e === Vn.TweenType.From
-      ? r.from(t, n, i)
-      : e === Vn.TweenType.Set
-      ? r.set(t, n, i)
-      : r.to(t, n, i);
+  function ru(n, e, t, r, o) {
+    e === qn.TweenType.From
+      ? n.from(t, r, o)
+      : e === qn.TweenType.Set
+      ? n.set(t, r, o)
+      : n.to(t, r, o);
   }
-  function Kl(r) {
+  function iu(n) {
     let e = new Set([document.documentElement]),
       t = [],
-      n = new Map();
+      r = new Map();
     try {
-      let i = document.styleSheets;
-      for (let o = 0; o < i.length; o++) Wi(i[o].cssRules, r, t, e, n);
+      let o = document.styleSheets;
+      for (let i = 0; i < o.length; i++) Zi(o[i].cssRules, n, t, e, r);
       return t;
     } catch {
       return null;
     }
   }
-  function Wi(r, e, t, n, i) {
-    for (let o = 0; o < r.length; o++) {
-      let s = r[o];
+  function Zi(n, e, t, r, o) {
+    for (let i = 0; i < n.length; i++) {
+      let s = n[i];
       if (s instanceof CSSMediaRule) {
         let c = s.conditionText,
-          l = i.get(c);
-        l === void 0 && ((l = matchMedia(c).matches), i.set(c, l)),
-          l && Wi(s.cssRules, e, t, n, i);
+          l = o.get(c);
+        l === void 0 && ((l = matchMedia(c).matches), o.set(c, l)),
+          l && Zi(s.cssRules, e, t, r, o);
         continue;
       }
       if (!(s instanceof CSSStyleRule)) continue;
@@ -7439,279 +7516,279 @@ var Zi = m((Un) => {
             let l = document.querySelectorAll(s.selectorText);
             for (let u = 0; u < l.length; u++) {
               let d = l[u];
-              n.has(d) || (n.add(d), t.push(d));
+              r.has(d) || (r.add(d), t.push(d));
             }
           } catch {}
           break;
         }
     }
   }
-  var Yi = "__ix3__";
-  function Jl(r) {
+  var Qi = "__ix3__";
+  function ou(n) {
     let e = document.documentElement,
       t = document.body,
-      n = [],
-      i = r.length,
-      o = [],
+      r = [],
+      o = n.length,
+      i = [],
       s = [];
-    Xi(e, r, i, o, s), zi(t, r, i, n, o, s);
+    Ki(e, n, o, i, s), Xi(t, n, o, r, i, s);
     let a = document.createTreeWalker(t, NodeFilter.SHOW_ELEMENT),
       c;
-    for (; (c = a.nextNode()); ) zi(c, r, i, n, o, s);
-    for (let l = 0; l < o.length; l++) {
-      let u = o[l].style,
+    for (; (c = a.nextNode()); ) Xi(c, n, o, r, i, s);
+    for (let l = 0; l < i.length; l++) {
+      let u = i[l].style,
         d = s[l];
-      for (let f = 0; f < i; f++) {
+      for (let f = 0; f < o; f++) {
         let g = d[f];
-        g ? u.setProperty(r[f], g) : u.removeProperty(r[f]);
+        g ? u.setProperty(n[f], g) : u.removeProperty(n[f]);
       }
     }
-    return n;
+    return r;
   }
-  function Xi(r, e, t, n, i) {
-    let o = r.style,
+  function Ki(n, e, t, r, o) {
+    let i = n.style,
       s = new Array(t);
     for (let a = 0; a < t; a++) {
       let c = e[a];
-      (s[a] = o.getPropertyValue(c)), o.setProperty(c, Yi);
+      (s[a] = i.getPropertyValue(c)), i.setProperty(c, Qi);
     }
-    n.push(r), i.push(s);
+    r.push(n), o.push(s);
   }
-  function zi(r, e, t, n, i, o) {
-    let s = getComputedStyle(r);
+  function Xi(n, e, t, r, o, i) {
+    let s = getComputedStyle(n);
     for (let a = 0; a < t; a++)
-      if (s.getPropertyValue(e[a]) !== Yi) {
-        n.push(r), Xi(r, e, t, i, o);
+      if (s.getPropertyValue(e[a]) !== Qi) {
+        r.push(n), Ki(n, e, t, o, i);
         return;
       }
   }
 });
-var Qi = m((qn) => {
+var eo = m((Hn) => {
   "use strict";
-  Object.defineProperty(qn, "__esModule", { value: !0 });
-  function eu(r, e) {
-    for (var t in e) Object.defineProperty(r, t, { enumerable: !0, get: e[t] });
+  Object.defineProperty(Hn, "__esModule", { value: !0 });
+  function su(n, e) {
+    for (var t in e) Object.defineProperty(n, t, { enumerable: !0, get: e[t] });
   }
-  eu(qn, {
+  su(Hn, {
     getFirst: function () {
-      return tu;
-    },
-    getSecond: function () {
-      return nu;
-    },
-    pair: function () {
-      return ru;
-    },
-  });
-  var tu = (r) => r[0],
-    nu = (r) => r[1],
-    ru = (r, e) => [r, e];
-});
-var Hn = m(($n) => {
-  "use strict";
-  Object.defineProperty($n, "__esModule", { value: !0 });
-  function iu(r, e) {
-    for (var t in e) Object.defineProperty(r, t, { enumerable: !0, get: e[t] });
-  }
-  iu($n, {
-    elementTargetSelector: function () {
-      return uu;
-    },
-    safeClosest: function () {
-      return cu;
-    },
-    safeGetElementById: function () {
-      return ou;
-    },
-    safeMatches: function () {
-      return lu;
-    },
-    safeQuerySelector: function () {
       return au;
     },
-    safeQuerySelectorAll: function () {
-      return su;
+    getSecond: function () {
+      return cu;
+    },
+    pair: function () {
+      return lu;
     },
   });
-  var Je = je(),
-    ou = (r) => {
+  var au = (n) => n[0],
+    cu = (n) => n[1],
+    lu = (n, e) => [n, e];
+});
+var zn = m((Gn) => {
+  "use strict";
+  Object.defineProperty(Gn, "__esModule", { value: !0 });
+  function uu(n, e) {
+    for (var t in e) Object.defineProperty(n, t, { enumerable: !0, get: e[t] });
+  }
+  uu(Gn, {
+    elementTargetSelector: function () {
+      return mu;
+    },
+    safeClosest: function () {
+      return gu;
+    },
+    safeGetElementById: function () {
+      return du;
+    },
+    safeMatches: function () {
+      return hu;
+    },
+    safeQuerySelector: function () {
+      return pu;
+    },
+    safeQuerySelectorAll: function () {
+      return fu;
+    },
+  });
+  var Je = Ve(),
+    du = (n) => {
       try {
-        let e = document.getElementById(r);
+        let e = document.getElementById(n);
         return e && !(0, Je.isTransientIX3Clone)(e) ? e : null;
       } catch {
         return null;
       }
     },
-    su = (r, e) => {
+    fu = (n, e) => {
       try {
-        let t = e.querySelectorAll(r);
+        let t = e.querySelectorAll(n);
         if (t.length === 0) return [];
-        let n = [];
-        for (let i of t) (0, Je.isTransientIX3Clone)(i) || n.push(i);
-        return n;
+        let r = [];
+        for (let o of t) (0, Je.isTransientIX3Clone)(o) || r.push(o);
+        return r;
       } catch {
         return null;
       }
     },
-    au = (r, e) => {
+    pu = (n, e) => {
       try {
-        let t = e.querySelector(r);
+        let t = e.querySelector(n);
         if (!t) return null;
         if (!(0, Je.isTransientIX3Clone)(t)) return t;
-        let n = e.querySelectorAll(r);
-        for (let i of n) if (!(0, Je.isTransientIX3Clone)(i)) return i;
+        let r = e.querySelectorAll(n);
+        for (let o of r) if (!(0, Je.isTransientIX3Clone)(o)) return o;
         return null;
       } catch {
         return null;
       }
     },
-    cu = (r, e) => {
+    gu = (n, e) => {
       try {
-        return r.closest(e);
+        return n.closest(e);
       } catch {
         return null;
       }
     },
-    lu = (r, e) => {
+    hu = (n, e) => {
       try {
-        return r.matches(e);
+        return n.matches(e);
       } catch {
         return null;
       }
     },
-    uu = (r) => `[data-wf-target*="${CSS.escape(`[${JSON.stringify(r)}`)}"]`;
+    mu = (n) => `[data-wf-target*="${CSS.escape(`[${JSON.stringify(n)}`)}"]`;
 });
-var Ki = m((Gn) => {
+var to = m((Wn) => {
   "use strict";
-  Object.defineProperty(Gn, "__esModule", { value: !0 });
-  Object.defineProperty(Gn, "applyScope", {
+  Object.defineProperty(Wn, "__esModule", { value: !0 });
+  Object.defineProperty(Wn, "applyScope", {
     enumerable: !0,
     get: function () {
-      return fu;
+      return vu;
     },
   });
-  var Q = oe(),
-    et = Hn(),
-    du = je(),
-    W = (r) => r.filter((e) => !(0, du.isTransientIX3Clone)(e)),
-    fu = (r, e) => {
-      let t = W(r);
+  var Q = te(),
+    et = zn(),
+    yu = Ve(),
+    W = (n) => n.filter((e) => !(0, yu.isTransientIX3Clone)(e)),
+    vu = (n, e) => {
+      let t = W(n);
       if (!e) return t;
       if (Array.isArray(e)) {
-        let [n, i] = e,
-          o = [];
-        switch (n) {
+        let [r, o] = e,
+          i = [];
+        switch (r) {
           case Q.TargetScope.FIRST_ANCESTOR:
             for (let s of t) {
-              let a = i ? (0, et.safeClosest)(s, i) : null;
-              a && o.push(a);
+              let a = o ? (0, et.safeClosest)(s, o) : null;
+              a && i.push(a);
             }
-            return W(o);
+            return W(i);
           case Q.TargetScope.FIRST_DESCENDANT:
             for (let s of t) {
-              let a = i ? (0, et.safeQuerySelector)(i, s) : s.firstElementChild;
-              a && o.push(a);
+              let a = o ? (0, et.safeQuerySelector)(o, s) : s.firstElementChild;
+              a && i.push(a);
             }
-            return W(o);
+            return W(i);
           case Q.TargetScope.DESCENDANTS:
             for (let s of t)
-              o.push(...((0, et.safeQuerySelectorAll)(i, s) || []));
-            return W(o);
+              i.push(...((0, et.safeQuerySelectorAll)(o, s) || []));
+            return W(i);
           case Q.TargetScope.ANCESTORS:
             for (let s of t) {
               let a = s.parentElement;
               for (; a; )
-                (!i || (0, et.safeMatches)(a, i)) && o.push(a),
+                (!o || (0, et.safeMatches)(a, o)) && i.push(a),
                   (a = a.parentElement);
             }
-            return W(o);
+            return W(i);
         }
       }
       switch (e) {
         case Q.TargetScope.CHILDREN:
-          return W(t.flatMap((n) => [...n.children]));
+          return W(t.flatMap((r) => [...r.children]));
         case Q.TargetScope.PARENT:
-          return W(t.map((n) => n.parentElement).filter(Boolean));
+          return W(t.map((r) => r.parentElement).filter(Boolean));
         case Q.TargetScope.SIBLINGS:
           return W(
-            t.flatMap((n) =>
-              n.parentElement
-                ? [...n.parentElement.children].filter((i) => i !== n)
+            t.flatMap((r) =>
+              r.parentElement
+                ? [...r.parentElement.children].filter((o) => o !== r)
                 : []
             )
           );
         case Q.TargetScope.NEXT:
-          return W(t.flatMap((n) => n.nextElementSibling || []));
+          return W(t.flatMap((r) => r.nextElementSibling || []));
         case Q.TargetScope.PREVIOUS:
-          return W(t.flatMap((n) => n.previousElementSibling || []));
+          return W(t.flatMap((r) => r.previousElementSibling || []));
         default:
           return t;
       }
     };
 });
-var Ji = m((zn) => {
+var no = m((Yn) => {
   "use strict";
-  Object.defineProperty(zn, "__esModule", { value: !0 });
-  Object.defineProperty(zn, "build", {
+  Object.defineProperty(Yn, "__esModule", { value: !0 });
+  Object.defineProperty(Yn, "build", {
     enumerable: !0,
     get: function () {
-      return pu;
+      return bu;
     },
   });
-  var ve = Qi(),
-    be = Hn(),
-    ne = Ki();
-  function pu(r) {
+  var be = eo(),
+    Te = zn(),
+    re = to();
+  function bu(n) {
     let e = [];
-    r.addTargetResolver("id", {
+    n.addTargetResolver("id", {
       resolve: ([, t]) => {
-        let [n, i] = Array.isArray(t) ? t : [t],
-          o = n ? (0, be.safeGetElementById)(n) : null;
-        return o ? (0, ne.applyScope)([o], i) : e;
+        let [r, o] = Array.isArray(t) ? t : [t],
+          i = r ? (0, Te.safeGetElementById)(r) : null;
+        return i ? (0, re.applyScope)([i], o) : e;
       },
     })
       .addTargetResolver("trigger-only", {
-        resolve: ([, t], { triggerElement: n }) =>
-          n ? (0, ne.applyScope)([n], Array.isArray(t) ? t[1] : void 0) : e,
+        resolve: ([, t], { triggerElement: r }) =>
+          r ? (0, re.applyScope)([r], Array.isArray(t) ? t[1] : void 0) : e,
         isDynamic: !0,
       })
       .addTargetResolver("trigger-only-parent", {
-        resolve: ([, t], { triggerElement: n }) => {
-          if (!n) return e;
-          let i = n.parentElement;
-          return i instanceof HTMLElement
-            ? (0, ne.applyScope)([i], Array.isArray(t) ? t[1] : void 0)
+        resolve: ([, t], { triggerElement: r }) => {
+          if (!r) return e;
+          let o = r.parentElement;
+          return o instanceof HTMLElement
+            ? (0, re.applyScope)([o], Array.isArray(t) ? t[1] : void 0)
             : e;
         },
         isDynamic: !0,
       })
       .addTargetResolver("inst", {
-        resolve: ([, t], { triggerElement: n }) => {
+        resolve: ([, t], { triggerElement: r }) => {
           if (!Array.isArray(t)) return e;
-          let [i, o] = t,
-            s = Array.isArray(i),
-            a = s ? (0, ve.pair)(i[0], i[1]) : (0, ve.pair)(i, o),
-            c = (0, be.safeQuerySelectorAll)(
-              (0, be.elementTargetSelector)(a),
+          let [o, i] = t,
+            s = Array.isArray(o),
+            a = s ? (0, be.pair)(o[0], o[1]) : (0, be.pair)(o, i),
+            c = (0, Te.safeQuerySelectorAll)(
+              (0, Te.elementTargetSelector)(a),
               document
             );
           if (!c?.length) return e;
           let l = [...c];
-          if (!n) return (0, ne.applyScope)(l, s ? o : void 0);
-          let u = n.dataset.wfTarget;
+          if (!r) return (0, re.applyScope)(l, s ? i : void 0);
+          let u = r.dataset.wfTarget;
           if (!u) return l;
           try {
             let d = JSON.parse(u),
-              f = (0, ve.getFirst)(a),
-              g = d.find((h) => (0, ve.getFirst)((0, ve.getFirst)(h)) === f);
+              f = (0, be.getFirst)(a),
+              g = d.find((h) => (0, be.getFirst)((0, be.getFirst)(h)) === f);
             return g
-              ? (0, ne.applyScope)(
+              ? (0, re.applyScope)(
                   l.filter((h) =>
                     (h.dataset.wfTarget || "").includes(
-                      `${JSON.stringify((0, ve.getSecond)(g))}]`
+                      `${JSON.stringify((0, be.getSecond)(g))}]`
                     )
                   ),
-                  s ? o : void 0
+                  s ? i : void 0
                 )
               : e;
           } catch {
@@ -7722,24 +7799,24 @@ var Ji = m((zn) => {
       })
       .addTargetResolver("class", {
         resolve: ([, t]) => {
-          let [n, i] = Array.isArray(t) ? t : [t],
-            o = n ? (0, be.safeQuerySelectorAll)(`.${n}`, document) : null;
-          return o ? (0, ne.applyScope)([...o], i) : e;
+          let [r, o] = Array.isArray(t) ? t : [t],
+            i = r ? (0, Te.safeQuerySelectorAll)(`.${r}`, document) : null;
+          return i ? (0, re.applyScope)([...i], o) : e;
         },
       })
       .addTargetResolver("selector", {
         resolve: ([, t]) => {
-          let [n, i] = Array.isArray(t) ? t : [t],
-            o = n ? (0, be.safeQuerySelectorAll)(n, document) : null;
-          return o ? (0, ne.applyScope)([...o], i) : e;
+          let [r, o] = Array.isArray(t) ? t : [t],
+            i = r ? (0, Te.safeQuerySelectorAll)(r, document) : null;
+          return i ? (0, re.applyScope)([...i], o) : e;
         },
       })
       .addTargetResolver("body", { resolve: () => [document.body] })
       .addTargetResolver("attribute", {
         resolve: ([, t]) => {
-          let [n, i] = Array.isArray(t) ? t : [t],
-            o = n ? (0, be.safeQuerySelectorAll)(n, document) : null;
-          return o ? (0, ne.applyScope)([...o], i) : e;
+          let [r, o] = Array.isArray(t) ? t : [t],
+            i = r ? (0, Te.safeQuerySelectorAll)(r, document) : null;
+          return i ? (0, re.applyScope)([...i], o) : e;
         },
       })
       .addTargetResolver("any-element", { resolve: () => e })
@@ -7748,58 +7825,58 @@ var Ji = m((zn) => {
       });
   }
 });
-var to = m((Wn) => {
+var io = m((Xn) => {
   "use strict";
-  Object.defineProperty(Wn, "__esModule", { value: !0 });
-  Object.defineProperty(Wn, "plugin", {
+  Object.defineProperty(Xn, "__esModule", { value: !0 });
+  Object.defineProperty(Xn, "plugin", {
     enumerable: !0,
     get: function () {
-      return Cu;
+      return _u;
     },
   });
-  var gu = ri(),
-    hu = li(),
-    mu = fi(),
-    eo = Ri(),
-    yu = Gi(),
-    vu = Zi(),
-    bu = Ji(),
-    Tu = X(),
-    wu = oe(),
-    K = new Tu.RuntimeBuilder(wu.CORE_PLUGIN_INFO);
-  (0, gu.build)(K);
-  (0, hu.build)(K);
-  (0, mu.buildLottieAction)(K);
-  (0, eo.buildRiveAction)(K);
-  (0, eo.buildAnimateRiveAction)(K);
-  (0, yu.buildSplineAction)(K);
-  (0, vu.buildVariableAction)(K);
-  (0, bu.build)(K);
-  var Cu = K.buildRuntime();
+  var Tu = si(),
+    wu = fi(),
+    Su = hi(),
+    ro = ki(),
+    Cu = Yi(),
+    Eu = Ji(),
+    Mu = no(),
+    Au = X(),
+    Ou = te(),
+    K = new Au.RuntimeBuilder(Ou.CORE_PLUGIN_INFO);
+  (0, Tu.build)(K);
+  (0, wu.build)(K);
+  (0, Su.buildLottieAction)(K);
+  (0, ro.buildRiveAction)(K);
+  (0, ro.buildAnimateRiveAction)(K);
+  (0, Cu.buildSplineAction)(K);
+  (0, Eu.buildVariableAction)(K);
+  (0, Mu.build)(K);
+  var _u = K.buildRuntime();
 });
-var no = m((Yn) => {
+var oo = m((Zn) => {
   "use strict";
-  Object.defineProperty(Yn, "__esModule", { value: !0 });
-  Object.defineProperty(Yn, "plugin", {
+  Object.defineProperty(Zn, "__esModule", { value: !0 });
+  Object.defineProperty(Zn, "plugin", {
     enumerable: !0,
     get: function () {
-      return Su.plugin;
+      return Iu.plugin;
     },
   });
-  var Su = to();
+  var Iu = io();
 });
-var ro = Jn(Ir()),
-  io = Jn(no());
-async function Eu() {
+var so = tr(xr()),
+  ao = tr(oo());
+async function Ru() {
   try {
-    let r = await ro.IX3.init({ doc: document, win: window });
+    let n = await so.IX3.init({ doc: document, win: window });
     return (
-      await r.registerPlugin(io.plugin),
-      { register: (e, t) => r.register(e, t), destroy: () => r.destroy() }
+      await n.registerPlugin(ao.plugin),
+      { register: (e, t) => n.register(e, t), destroy: () => n.destroy() }
     );
-  } catch (r) {
-    throw (console.error("[Devlink IX3] Engine initialization failed:", r), r);
+  } catch (n) {
+    throw (console.error("[Devlink IX3] Engine initialization failed:", n), n);
   }
 }
-var pf = { createIX3Engine: Eu };
-export { Eu as createIX3Engine, pf as default };
+var Tf = { createIX3Engine: Ru };
+export { Ru as createIX3Engine, Tf as default };

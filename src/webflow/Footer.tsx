@@ -74,7 +74,6 @@ export function Footer({}: FooterProps) {
                   </Block>
                   <Block className={"footer_links-wrap"} tag={"div"}>
                     <Link
-                      block={""}
                       button={false}
                       className={"footer_link"}
                       options={{
@@ -84,7 +83,6 @@ export function Footer({}: FooterProps) {
                       {"Destination Dossiers"}
                     </Link>
                     <Link
-                      block={""}
                       button={false}
                       className={"footer_link hide"}
                       options={{
@@ -97,17 +95,15 @@ export function Footer({}: FooterProps) {
                       </Span>
                     </Link>
                     <Link
-                      block={""}
                       button={false}
                       className={"footer_link"}
                       options={{
                         href: "/the-journal",
                       }}
                     >
-                      {"The Journal (Education)"}
+                      {"The Journal"}
                     </Link>
                     <Link
-                      block={""}
                       button={false}
                       className={"footer_link"}
                       options={{
@@ -126,7 +122,6 @@ export function Footer({}: FooterProps) {
                   </Block>
                   <Block className={"footer_links-wrap"} tag={"div"}>
                     <Link
-                      block={""}
                       button={false}
                       className={"footer_link"}
                       options={{
@@ -136,21 +131,10 @@ export function Footer({}: FooterProps) {
                       {"About the Founder"}
                     </Link>
                     <Link
-                      block={""}
                       button={false}
                       className={"footer_link"}
                       options={{
-                        href: "/the-journal",
-                      }}
-                    >
-                      {"Blog"}
-                    </Link>
-                    <Link
-                      block={""}
-                      button={false}
-                      className={"footer_link"}
-                      options={{
-                        href: "mailto:corporate@vitalvoyagertravel.com",
+                        href: "mailto:corporate@vitalvoyagertravel.com?subject=Contact%20Vital%20Voyager%20%7C%20Website",
                       }}
                     >
                       {"Contact"}
@@ -165,31 +149,31 @@ export function Footer({}: FooterProps) {
                   </Block>
                   <Block className={"footer_links-wrap"} tag={"div"}>
                     <Link
-                      block={""}
                       button={false}
                       className={"footer_link"}
                       options={{
-                        href: "#",
+                        href: "https://cdn.prod.website-files.com/69c58f1c9feb0fd10e618599/6a29659d3ac13f478a05fb7c_85546a3a41de62e920292c35ab12fb69_Vital-Voyager_Privacy-policy.pdf",
+                        target: "_blank",
                       }}
                     >
                       {"Privacy Policy"}
                     </Link>
                     <Link
-                      block={""}
                       button={false}
                       className={"footer_link"}
                       options={{
-                        href: "#",
+                        href: "https://cdn.prod.website-files.com/69c58f1c9feb0fd10e618599/6a2965cd01c6e54dde29f84f_66c4b445a142b7f496974695feecc300_Terms-of-service_Vital-voyager.pdf",
+                        target: "_blank",
                       }}
                     >
                       {"Terms of Service"}
                     </Link>
                     <Link
-                      block={""}
                       button={false}
                       className={"footer_link"}
                       options={{
-                        href: "#",
+                        href: "https://cdn.prod.website-files.com/69c58f1c9feb0fd10e618599/6a2965b69b96622c8f68969b_e330308175f913e9e4550617550a7ea4_Medical-Disclaimer_Vital-Voyager.pdf",
+                        target: "_blank",
                       }}
                     >
                       {"Medical Disclaimer"}

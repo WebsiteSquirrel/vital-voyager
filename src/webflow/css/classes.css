@@ -13,6 +13,10 @@
     margin-right: auto;
     margin-left: auto;
   }
+  .max-width-large {
+    width: 100%;
+    max-width: 48rem;
+  }
   .margin-bottom {
     margin-top: 0rem;
     margin-right: 0rem;
@@ -253,6 +257,14 @@
     padding-right: 0rem;
     padding-left: 0rem;
   }
+  .icon-embed-small {
+    display: flex;
+    width: 2rem;
+    height: 2rem;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
   .button {
     padding: 1rem 2rem;
     border: 1px solid var(--_primitives---colors--gold);
@@ -365,6 +377,14 @@
     background-color: var(--_primitives---colors--gold);
     transform: none;
   }
+  .heading-style-h3 {
+    font-size: 3.25rem;
+    line-height: 1.2;
+    font-weight: 300;
+  }
+  .text-align-center {
+    text-align: center;
+  }
   .text-size-small {
     color: rgba(255, 255, 255, 0.4);
     font-size: 0.875rem;
@@ -394,7 +414,7 @@
   .text-rich-text h4 {
     display: inline-block;
     margin-top: 0.75rem;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.5rem;
     font-size: 1.3rem;
   }
   .text-rich-text h5 {
@@ -436,6 +456,10 @@
   .padding-global {
     padding-right: 5%;
     padding-left: 5%;
+  }
+  .spacer-xsmall {
+    width: 100%;
+    padding-top: 1rem;
   }
   .text-style-tagline {
     display: inline-block;
@@ -682,6 +706,47 @@
     border-radius: 100%;
     object-fit: cover;
   }
+  .contact-modal1_content-wrapper {
+    position: relative;
+    width: 100%;
+    height: auto;
+    max-height: 80vh;
+    max-width: 48rem;
+    padding: 4rem;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: var(--_ui-styles---radius--large);
+    background-color: var(--color-scheme-1--background);
+  }
+  .contact-modal1_component {
+    position: fixed;
+    left: 0%;
+    top: 0%;
+    right: 0%;
+    bottom: 0%;
+    z-index: 99;
+    display: none;
+    width: 100vw;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+  }
+  .contact-modal1_close-button {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+  }
+  .contact-modal1_background-overlay {
+    position: absolute;
+    left: 0%;
+    top: 0%;
+    right: 0%;
+    bottom: 0%;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    background-color: hsla(0, 0%, 0%, 0.56);
+  }
   @media screen and (max-width: 991px) {
     .hide-tablet {
       display: none;
@@ -700,6 +765,9 @@
       padding-top: 0rem;
       padding-right: 0rem;
       padding-left: 0rem;
+    }
+    .heading-style-h3 {
+      font-size: 3rem;
     }
     .menu-icon2_line-bottom {
       width: 24px;
@@ -786,6 +854,12 @@
     .topbar1_menu-dropdown {
       width: 100%;
     }
+    .contact-modal1_content-wrapper {
+      width: 90%;
+      max-width: none;
+      padding-right: 3rem;
+      padding-left: 3rem;
+    }
   }
   @media screen and (max-width: 767px) {
     .margin-bottom {
@@ -806,6 +880,12 @@
     .button.is-newsletter {
       border-top-right-radius: 0px;
       border-bottom-left-radius: 4px;
+    }
+    .heading-style-h3 {
+      font-size: 2.75rem;
+    }
+    .spacer-xsmall {
+      padding-top: 0.75rem;
     }
     .navbar2_component {
       min-height: 4rem;
@@ -839,6 +919,9 @@
       padding-top: 0rem;
       padding-right: 0rem;
       padding-left: 0rem;
+    }
+    .heading-style-h3 {
+      font-size: 2rem;
     }
     .navbar2_logo {
       max-width: 5rem;
