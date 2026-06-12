@@ -1,5 +1,6 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import { getBaseHost } from '../host'
 
 export async function updateSession(request: NextRequest) {
   // Create an initial response
@@ -58,9 +59,7 @@ export async function updateSession(request: NextRequest) {
   // redirect them instantly to the secure dashboard.
   if (user && (path === '/login' || path === '/signup' || path === '/forgot-password')) {
     const basePath = request.nextUrl.basePath || ''
-    const host = request.headers.get('host') || ''
-    const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
-    const baseHost = isLocal ? `http://${host}` : `https://${host}`
+    const baseHost = getBaseHost(request.headers)
     return NextResponse.redirect(`${baseHost}${basePath}/dashboard`)
   }
 

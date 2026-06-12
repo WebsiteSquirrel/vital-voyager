@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { getBaseHost } from '@/lib/host'
 
 export const dynamic = 'force-dynamic'
 
@@ -58,9 +59,7 @@ export async function GET(request: Request) {
     const { error } = await supabase.auth.exchangeCodeForSession(code)
     
     if (!error) {
-      const host = request.headers.get('host') || ''
-      const isLocalEnv = host.includes('localhost') || host.includes('127.0.0.1')
-      const baseHost = isLocalEnv ? origin : `https://${host}`
+      const baseHost = getBaseHost(request.headers)
       
       // Standardize the next parameter: if it's an absolute URL, parse it; otherwise treat it as a relative path
       let redirectUrl: URL
@@ -372,8 +371,6 @@ export async function GET(request: Request) {
   }
 
   // Redirect to an error page if verification fails
-  const host = request.headers.get('host') || ''
-  const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
-  const baseHost = isLocal ? `http://${host}` : `https://${host}`
+  const baseHost = getBaseHost(request.headers)
   return NextResponse.redirect(`${baseHost}/app/auth/auth-code-error`)
 }

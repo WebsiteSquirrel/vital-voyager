@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { getBaseHost } from '@/lib/host'
 import { revalidatePath } from 'next/cache'
 
 export const dynamic = 'force-dynamic'
@@ -114,9 +115,7 @@ export async function POST(request: NextRequest) {
     }
 
     if (action === 'send-reset-email') {
-      const host = request.headers.get('host') || 'localhost:3000'
-      const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
-      const baseHost = isLocal ? `http://${host}` : `https://${host}`
+      const baseHost = getBaseHost(request.headers)
       const redirectTo = `${baseHost}/app/auth/callback?next=/reset-password`
 
       const { error } = await supabase.auth.resetPasswordForEmail(user.email || '', {

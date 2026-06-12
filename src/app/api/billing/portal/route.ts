@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import Stripe from 'stripe'
+import { getBaseHost } from '@/lib/host'
 
 // Initialize Stripe safely
 const stripeSecretKey = process.env.STRIPE_SECRET_KEY || 'sk_test_placeholder_to_prevent_build_crashes'
@@ -87,9 +88,7 @@ export async function POST(request: NextRequest) {
     }
 
     // 3. Define relative origin for redirects
-    const host = request.headers.get('host') || ''
-    const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
-    const origin = isLocal ? `http://${host}` : `https://${host}`
+    const origin = getBaseHost(request.headers)
 
     // 4. Create secure Stripe billing portal session
     const session = await stripe.billingPortal.sessions.create({

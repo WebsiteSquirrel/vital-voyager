@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { headers } from 'next/headers'
+import { getBaseHost } from '@/lib/host'
 
 export const dynamic = 'force-dynamic'
 
@@ -11,9 +12,7 @@ export default async function HomePage() {
   const { data: { user } } = await supabase.auth.getUser()
 
   const headersList = await headers()
-  const host = headersList.get('host') || ''
-  const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
-  const baseHost = isLocal ? `http://${host}` : `https://${host}`
+  const baseHost = getBaseHost(headersList)
   const basePath = '/app'
 
   // 2. If user is authenticated, redirect them to the secure dashboard

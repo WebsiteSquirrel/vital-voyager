@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { headers } from 'next/headers'
+import { getBaseHost } from '@/lib/host'
 import { DEVLINK_SCOPE_CLASS } from '@/webflow/devlinkScope'
 import { Navbar } from '@/webflow/Navbar'
 import { Footer } from '@/webflow/Footer'
@@ -41,9 +42,7 @@ export default async function DashboardPage({
   // 2. Security Gating: If not logged in, redirect to login page immediately
   if (!user) {
     const headersList = await headers()
-    const host = headersList.get('host') || ''
-    const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
-    const baseHost = isLocal ? `http://${host}` : `https://${host}`
+    const baseHost = getBaseHost(headersList)
     const basePath = '/app'
     redirect(`${baseHost}${basePath}/login`)
   }

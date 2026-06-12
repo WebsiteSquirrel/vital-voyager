@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation'
 import { revalidatePath } from 'next/cache'
 import { headers } from 'next/headers'
 import Stripe from 'stripe'
+import { getBaseHost } from '@/lib/host'
 
 // Initialize Stripe safely using environment variables
 const stripeSecretKey = process.env.STRIPE_SECRET_KEY || 'sk_test_placeholder_to_prevent_build_crashes'
@@ -30,9 +31,7 @@ export async function signup(formData: FormData) {
   }
 
   const headersList = await headers()
-  const host = headersList.get('host') || 'localhost:3000'
-  const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
-  const baseHost = isLocal ? `http://${host}` : `https://${host}`
+  const baseHost = getBaseHost(headersList)
   const siteUrl = baseHost
 
   const { data, error } = await supabase.auth.signUp({
@@ -69,9 +68,7 @@ export async function signup(formData: FormData) {
 export async function resendVerificationEmail(email: string) {
   const supabase = await createClient()
   const headersList = await headers()
-  const host = headersList.get('host') || 'localhost:3000'
-  const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
-  const siteUrl = isLocal ? `http://${host}` : `https://${host}`
+  const siteUrl = getBaseHost(headersList)
 
   const { error } = await supabase.auth.resend({
     type: 'signup',
@@ -113,9 +110,7 @@ export async function login(formData: FormData) {
   }
 
   const headersList = await headers()
-  const host = headersList.get('host') || 'localhost:3000'
-  const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
-  const baseHost = isLocal ? `http://${host}` : `https://${host}`
+  const baseHost = getBaseHost(headersList)
   const basePath = '/app'
   redirect(`${baseHost}${basePath}/dashboard`)
 }
@@ -128,9 +123,7 @@ export async function signout() {
   await supabase.auth.signOut()
   
   const headersList = await headers()
-  const host = headersList.get('host') || 'localhost:3000'
-  const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
-  const baseHost = isLocal ? `http://${host}` : `https://${host}`
+  const baseHost = getBaseHost(headersList)
   const basePath = '/app'
   redirect(`${baseHost}${basePath}/login`)
 }
@@ -278,9 +271,7 @@ export async function forgotPassword(formData: FormData) {
   
   // Resolve base host based on incoming headers to support local/webflow redirects
   const headersList = await headers()
-  const host = headersList.get('host') || 'localhost:3000'
-  const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
-  const baseHost = isLocal ? `http://${host}` : `https://${host}`
+  const baseHost = getBaseHost(headersList)
   
   const redirectTo = `${baseHost}/app/auth/callback?next=/reset-password`
 

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import Stripe from 'stripe'
+import { getBaseHost } from '@/lib/host'
 
 // Initialize Stripe safely using environment variables
 const stripeSecretKey = process.env.STRIPE_SECRET_KEY || 'sk_test_placeholder_to_prevent_build_crashes'
@@ -333,9 +334,7 @@ export async function POST(request: NextRequest) {
     }
 
     // 8. Fallback to redirect Stripe checkout session (if card element fails/fallback)
-    const host = request.headers.get('host') || ''
-    const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
-    const origin = isLocal ? `http://${host}` : `https://${host}`
+    const origin = getBaseHost(request.headers)
 
     const sessionParams: any = {
       customer: stripeCustomerId,
