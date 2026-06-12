@@ -29,9 +29,11 @@ export async function signup(formData: FormData) {
     return { error: 'Email and password are required.' }
   }
 
-  // Hardcode siteUrl to the production Webflow URL as requested to ensure verification emails
-  // always contain the production domain instead of localhost redirects.
-  const siteUrl = 'https://vital-voyager-github.webflow.io'
+  const headersList = await headers()
+  const host = headersList.get('host') || 'localhost:3000'
+  const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
+  const baseHost = isLocal ? `http://${host}` : `https://${host}`
+  const siteUrl = baseHost
 
   const { data, error } = await supabase.auth.signUp({
     email,
@@ -52,10 +54,6 @@ export async function signup(formData: FormData) {
     return { error: error.message }
   }
 
-  const headersList = await headers()
-  const host = headersList.get('host') || 'localhost:3000'
-  const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
-  const baseHost = isLocal ? `http://${host}` : 'https://vital-voyager-github.webflow.io'
   const basePath = '/app'
 
   if (data.session) {
@@ -70,7 +68,10 @@ export async function signup(formData: FormData) {
  */
 export async function resendVerificationEmail(email: string) {
   const supabase = await createClient()
-  const siteUrl = 'https://vital-voyager-github.webflow.io'
+  const headersList = await headers()
+  const host = headersList.get('host') || 'localhost:3000'
+  const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
+  const siteUrl = isLocal ? `http://${host}` : `https://${host}`
 
   const { error } = await supabase.auth.resend({
     type: 'signup',
@@ -114,7 +115,7 @@ export async function login(formData: FormData) {
   const headersList = await headers()
   const host = headersList.get('host') || 'localhost:3000'
   const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
-  const baseHost = isLocal ? `http://${host}` : 'https://vital-voyager-github.webflow.io'
+  const baseHost = isLocal ? `http://${host}` : `https://${host}`
   const basePath = '/app'
   redirect(`${baseHost}${basePath}/dashboard`)
 }
@@ -129,7 +130,7 @@ export async function signout() {
   const headersList = await headers()
   const host = headersList.get('host') || 'localhost:3000'
   const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
-  const baseHost = isLocal ? `http://${host}` : 'https://vital-voyager-github.webflow.io'
+  const baseHost = isLocal ? `http://${host}` : `https://${host}`
   const basePath = '/app'
   redirect(`${baseHost}${basePath}/login`)
 }
@@ -279,7 +280,7 @@ export async function forgotPassword(formData: FormData) {
   const headersList = await headers()
   const host = headersList.get('host') || 'localhost:3000'
   const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
-  const baseHost = isLocal ? `http://${host}` : 'https://vital-voyager-github.webflow.io'
+  const baseHost = isLocal ? `http://${host}` : `https://${host}`
   
   const redirectTo = `${baseHost}/app/auth/callback?next=/reset-password`
 

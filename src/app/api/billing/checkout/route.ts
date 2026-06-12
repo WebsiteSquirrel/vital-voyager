@@ -335,7 +335,7 @@ export async function POST(request: NextRequest) {
     // 8. Fallback to redirect Stripe checkout session (if card element fails/fallback)
     const host = request.headers.get('host') || ''
     const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
-    const origin = isLocal ? `http://${host}` : 'https://vital-voyager-github.webflow.io'
+    const origin = isLocal ? `http://${host}` : `https://${host}`
 
     const sessionParams: any = {
       customer: stripeCustomerId,

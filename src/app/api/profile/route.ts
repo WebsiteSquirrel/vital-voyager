@@ -116,7 +116,7 @@ export async function POST(request: NextRequest) {
     if (action === 'send-reset-email') {
       const host = request.headers.get('host') || 'localhost:3000'
       const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
-      const baseHost = isLocal ? `http://${host}` : 'https://vital-voyager-github.webflow.io'
+      const baseHost = isLocal ? `http://${host}` : `https://${host}`
       const redirectTo = `${baseHost}/app/auth/callback?next=/reset-password`
 
       const { error } = await supabase.auth.resetPasswordForEmail(user.email || '', {

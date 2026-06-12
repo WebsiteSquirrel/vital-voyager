@@ -11,7 +11,7 @@ export async function GET() {
   const headersList = await headers()
   const host = headersList.get('host') || 'localhost:3000'
   const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
-  const baseHost = isLocal ? `http://${host}` : 'https://vital-voyager-github.webflow.io'
+  const baseHost = isLocal ? `http://${host}` : `https://${host}`
   
   return NextResponse.redirect(`${baseHost}/app/login`)
 }

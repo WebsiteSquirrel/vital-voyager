@@ -6,7 +6,9 @@ const nextConfig: NextConfig = {
     serverActions: {
       allowedOrigins: [
         "vital-voyager-github.webflow.io",
-        "bde109d2-dc8d-4f81-b51b-7b6f8322770c.wf-app-prod.cosmic.webflow.services"
+        "bde109d2-dc8d-4f81-b51b-7b6f8322770c.wf-app-prod.cosmic.webflow.services",
+        "www.vital-voyager.com",
+        "vital-voyager.com"
       ]
     }
   }

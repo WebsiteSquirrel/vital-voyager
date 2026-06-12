@@ -60,7 +60,7 @@ export async function updateSession(request: NextRequest) {
     const basePath = request.nextUrl.basePath || ''
     const host = request.headers.get('host') || ''
     const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
-    const baseHost = isLocal ? `http://${host}` : 'https://vital-voyager-github.webflow.io'
+    const baseHost = isLocal ? `http://${host}` : `https://${host}`
     return NextResponse.redirect(`${baseHost}${basePath}/dashboard`)
   }
 

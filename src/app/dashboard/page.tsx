@@ -43,7 +43,7 @@ export default async function DashboardPage({
     const headersList = await headers()
     const host = headersList.get('host') || ''
     const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
-    const baseHost = isLocal ? `http://${host}` : 'https://vital-voyager-github.webflow.io'
+    const baseHost = isLocal ? `http://${host}` : `https://${host}`
     const basePath = '/app'
     redirect(`${baseHost}${basePath}/login`)
   }

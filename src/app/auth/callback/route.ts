@@ -7,6 +7,8 @@ export const dynamic = 'force-dynamic'
 const APPROVED_DOMAINS = [
   'vital-voyager-github.webflow.io',
   'bde109d2-dc8d-4f81-b51b-7b6f8322770c.wf-app-prod.cosmic.webflow.services',
+  'www.vital-voyager.com',
+  'vital-voyager.com',
 ]
 
 function isApprovedDomain(url: URL, requestHost: string | null): boolean {
@@ -58,7 +60,7 @@ export async function GET(request: Request) {
     if (!error) {
       const host = request.headers.get('host') || ''
       const isLocalEnv = host.includes('localhost') || host.includes('127.0.0.1')
-      const baseHost = isLocalEnv ? origin : 'https://vital-voyager-github.webflow.io'
+      const baseHost = isLocalEnv ? origin : `https://${host}`
       
       // Standardize the next parameter: if it's an absolute URL, parse it; otherwise treat it as a relative path
       let redirectUrl: URL
@@ -372,6 +374,6 @@ export async function GET(request: Request) {
   // Redirect to an error page if verification fails
   const host = request.headers.get('host') || ''
   const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
-  const baseHost = isLocal ? `http://${host}` : 'https://vital-voyager-github.webflow.io'
+  const baseHost = isLocal ? `http://${host}` : `https://${host}`
   return NextResponse.redirect(`${baseHost}/app/auth/auth-code-error`)
 }
