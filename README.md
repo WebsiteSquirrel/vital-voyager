@@ -4,6 +4,20 @@ Welcome to the **Vital Voyager Portal**—an elite, secure destination health do
 
 ---
 
+## 📚 Documentation
+
+Full technical documentation (architecture, Webflow Cloud install guide, one page per module, client Q&A) is in [`docs/`](./docs), built with VitePress:
+
+```bash
+cd docs
+npm install
+npm run dev   # http://localhost:5173
+```
+
+A single-page version is in [`ARCHITECTURE.md`](./ARCHITECTURE.md).
+
+---
+
 ## 🗺️ Executive Project Overview
 
 ### What is Vital Voyager?
@@ -43,9 +57,13 @@ Vital Voyager is a premium travel health portal that secures, gates, and display
 Here is an overview folder tree of the application:
 ```text
 .
-├── setup_profiles.sql             # SQL script for profiles table & triggers
-├── add_destination_previews.sql   # SQL script for preview ledger table
-├── add_avatar_column.sql          # SQL script for avatar schema update
+├── sql/                           # Supabase SQL scripts, run in order in the SQL Editor
+│   ├── 01_setup_profiles.sql      # profiles table, RLS & signup trigger
+│   ├── 02_add_avatar_column.sql   # profiles.avatar_url
+│   ├── 03_add_destination_previews.sql # preview ledger table
+│   ├── 04_add_is_admin_column.sql # profiles.is_admin
+│   ├── 05_create_leads_table.sql  # lead_emails table
+│   └── 06_lock_admin_flag.sql     # stops members changing is_admin
 ├── public/
 │   └── gating.js                  # Premium gating client script for Webflow
 ├── src/

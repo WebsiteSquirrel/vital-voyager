@@ -32,9 +32,13 @@ vital-voyager-app/
 ├── tsconfig.json                  # TypeScript compiler settings
 ├── wrangler.json                  # Cloudflare pages deployment config
 ├── webflow.json                   # Webflow DevLink configuration
-├── setup_profiles.sql             # SQL script for profiles table & triggers
-├── add_destination_previews.sql   # SQL script for preview ledger table
-├── add_avatar_column.sql          # SQL script for avatar schema update
+├── sql/                           # Supabase SQL scripts, run in order in the SQL Editor
+│   ├── 01_setup_profiles.sql      # profiles table, RLS & signup trigger
+│   ├── 02_add_avatar_column.sql   # profiles.avatar_url
+│   ├── 03_add_destination_previews.sql # preview ledger table
+│   ├── 04_add_is_admin_column.sql # profiles.is_admin
+│   ├── 05_create_leads_table.sql  # lead_emails table
+│   └── 06_lock_admin_flag.sql     # stops members changing is_admin
 ├── public/                        # Static assets served directly
 │   └── gating.js                  # Client-side gating script injected in Webflow
 └── src/
@@ -225,5 +229,5 @@ Keep these rules in mind when modifying or extending the application:
 * [ ] **Domain Abstraction:** Never hardcode domains. Use requests headers or process environment variables to resolve URLs.
 * [ ] **Supabase Meta Limits:** Do **not** save large objects (like Base64 image strings) into user metadata (`raw_user_meta_data`). Set them to null in metadata and store them in the database.
 * [ ] **Auth Gating:** Always use `getUser()` for server-side verification checks. Never rely on `getSession()`.
-* [ ] **Database Integrity:** Ensure `setup_profiles.sql` is updated if database schemas or tables are added or changed.
+* [ ] **Database Integrity:** Add a new numbered script in `sql/` whenever database schemas, tables or policies change.
 * [ ] **Webflow Synchronization:** Keep Next.js routing files separate from the `src/webflow/` folder. All manual changes inside `src/webflow/` will be overwritten by DevLink exports.

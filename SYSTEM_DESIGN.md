@@ -126,7 +126,7 @@ begin
 end;
 $$ language plpgsql;
 ```
-*Migration script:* [setup_profiles.sql](file:///Users/toqeer/Downloads/vital-voyager/setup_profiles.sql)
+*Migration script:* [sql/01_setup_profiles.sql](sql/01_setup_profiles.sql)
 
 ---
 
@@ -144,7 +144,7 @@ Tracks dynamic destination dossier previews unlocked by Explorer tier users.
 * **Select Policy:** `auth.uid() = user_id` (Users can view their own preview ledger).
 * **Insert Policy:** `auth.uid() = user_id` (Users can only register views under their own ID).
 
-*Migration script:* [add_destination_previews.sql](file:///Users/toqeer/Downloads/vital-voyager/add_destination_previews.sql)
+*Migration script:* [sql/03_add_destination_previews.sql](sql/03_add_destination_previews.sql)
 
 ---
 
